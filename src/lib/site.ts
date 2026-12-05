@@ -1,0 +1,132 @@
+// Loads the current site's config and content from sites/<SITE>/.
+// Runs only at build time (static export), so plain fs reads are fine.
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+import { marked } from "marked";
+
+export type NavLink = { label: string; href: string };
+export type CaseType = { value: string; label: string; route: string };
+export type SiteConfig = {
+  id: string;
+  name: string;
+  shortName: string;
+  domain: string;
+  url: string;
+  tagline: string;
+  description: string;
+  locale: string;
+  timezone: string;
+  theme: {
+    colors: Record<string, string>;
+    fonts: { heading: string; body: string };
+    radius: string;
+    hero?: { image: string; alt: string };
+  };
+  nav: NavLink[];
+  cta?: NavLink;
+  modules: {
+    practiceAreas?: { enabled: boolean; title: string };
+    feed?: { enabled: boolean; title: string; intro: string; tags: Record<string, string> };
+    calendar?: { enabled: boolean; title: string; intro: string };
+    contact?: { enabled: boolean; title: string; endpoint: string; caseTypes: CaseType[] };
+    social?: { enabled: boolean; accounts: { network: string; label: string; url: string }[] };
+  };
+  referral?: { name: string; url: string; phone: string; email: string };
+  business: {
+    schemaType: string;
+    legalName: string;
+    attorney?: string;
+    attorneyPhoto?: string;
+    areaServed: string[];
+    areaServedText?: string;
+    address: { street: string; locality: string; region: string; postalCode: string };
+    phone: string;
+    email: string;
+  };
+  legal: { footerNotice: string };
+};
+
+export type Entry = {
+  slug: string;
+  title: string;
+  html: string;
+  data: Record<string, any>;
+};
+
+const SITE = process.env.SITE || "milleresq";
+const siteDir = path.join(process.cwd(), "sites", SITE);
+// Drafts show in previews (INCLUDE_DRAFTS=1) and are left out of production builds.
+export const includeDrafts = process.env.INCLUDE_DRAFTS === "1";
+
+let cached: SiteConfig | null = null;
+export function getSite(): SiteConfig {
+  if (!cached) cached = JSON.parse(fs.readFileSync(path.join(siteDir, "site.json"), "utf8"));
+  return cached!;
+}
+
+function readEntry(file: string): Entry {
+  const raw = fs.readFileSync(file, "utf8");
+  const { data, content } = matter(raw);
+  // gray-matter turns YAML dates into Date objects; keep them as YYYY-MM-DD strings.
+  for (const k of Object.keys(data)) {
+    if (data[k] instanceof Date) data[k] = data[k].toISOString().slice(0, 10);
+  }
+  return {
+    slug: path.basename(file, ".md"),
+    title: data.title ?? path.basename(file, ".md"),
+    html: marked.parse(content, { async: false }) as string,
+    data,
+  };
+}
+
+export function getCollection(name: string): Entry[] {
+  const dir = path.join(siteDir, "content", name);
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => readEntry(path.join(dir, f)))
+    .filter((e) => includeDrafts || !e.data.draft);
+}
+
+export function getEntry(name: string, slug: string): Entry | null {
+  const file = path.join(siteDir, "content", name, `${slug}.md`);
+  if (!fs.existsSync(file)) return null;
+  const e = readEntry(file);
+  if (e.data.draft && !includeDrafts && name !== "pages") return null;
+  return e;
+}
+
+export function getUpdates(): Entry[] {
+  return getCollection("updates").sort((a, b) => String(b.data.date).localeCompare(String(a.data.date)));
+}
+
+export function getPracticeAreas(): Entry[] {
+  return getCollection("practice").sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+}
+
+export type CalendarEvent = { date: string; title: string; tags: string[]; url: string; internal: boolean };
+export function getCalendar(): CalendarEvent[] {
+  const events: CalendarEvent[] = getUpdates()
+    .filter((u) => u.data.effective)
+    .map((u) => ({ date: u.data.effective, title: `Takes effect: ${u.title}`, tags: u.data.tags ?? [], url: `/updates/${u.slug}/`, internal: true }));
+  const file = path.join(siteDir, "calendar.json");
+  if (fs.existsSync(file)) {
+    for (const e of JSON.parse(fs.readFileSync(file, "utf8")).events ?? []) events.push({ tags: [], ...e, internal: false });
+  }
+  return events.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+export function formatDate(iso: string, opts: Intl.DateTimeFormatOptions = { month: "long", day: "numeric", year: "numeric" }) {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString(getSite().locale, { timeZone: "UTC", ...opts });
+}
+
+export function absoluteUrl(p: string) {
+  return new URL(p, getSite().url).toString();
+}
+
+// True when sites/<SITE>/public has this file, so a page can skip an image that hasn't been added yet.
+export function hasPublicFile(p: string) {
+  return fs.existsSync(path.join(siteDir, "public", p.replace(/^\//, "")));
+}

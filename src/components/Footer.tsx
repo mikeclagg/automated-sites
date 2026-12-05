@@ -1,51 +1,30 @@
+import Link from "next/link";
+import { getSite } from "@/lib/site";
+
 export default function Footer() {
+  const site = getSite();
+  const social = site.modules.social?.enabled ? site.modules.social.accounts : [];
   return (
-    <footer className="bg-slate-900 text-white py-12">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Contact Information */}
-          <div>
-            <h3 className="text-xl font-semibold mb-4">Contact Us</h3>
-            <p className="mb-2">Meghan Miller, Esq. at RJ Peters & Associates PC</p>
-            <p className="mb-2">1422 N 2nd St suite 100, Phoenix, AZ 85004</p>
-            <p className="mb-2">Phoenix, AZ 85004</p>
-            <p className="mb-2">Phone: (602) 256-7575</p>
-            <p>Email: meghan@milleresq.com</p>
-          </div>
-
-          {/* Practice Areas */}
-          <div>
-            <h3 className="text-xl font-semibold mb-4">Practice Areas</h3>
-            <ul className="space-y-2">
-              <li>Personal Injury</li>
-              <li>Family Law</li>
-              <li>Criminal Defense</li>
-              <li>Estate Planning</li>
-              <li>Business Law</li>
-            </ul>
-          </div>
-
-          {/* Office Hours */}
-          <div>
-            <h3 className="text-xl font-semibold mb-4">Office Hours</h3>
-            <ul className="space-y-2">
-              <li>Monday: 8:00 AM - 4:00 PM</li>
-              <li>Tuesday: 8:00 AM - 4:00 PM</li>
-              <li>Wednesday: 8:00 AM - 4:00 PM</li>
-              <li>Thursday: 8:00 AM - 4:00 PM</li>
-              <li>Friday: 8:00 AM - 3:00 PM</li>
-            </ul>
-          </div>
+    <footer className="mt-24 bg-ink text-paper/85">
+      <div className="palette-band" aria-hidden="true" />
+      <div className="mx-auto max-w-6xl px-5 py-12 grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
+        <div>
+          <p className="font-heading text-xl text-paper">{site.name}</p>
+          <p className="mt-2 text-sm">{site.tagline}</p>
+          <p className="mt-6 text-xs leading-relaxed text-paper/60 max-w-md">{site.legal.footerNotice}</p>
         </div>
-
-        {/* Bottom Bar */}
-        <div className="mt-8 pt-8 border-t border-gray-700 text-center">
-          <p>© {new Date().getFullYear()} Meghan Miller, Esq. All rights reserved.</p>
-          <p className="mt-2 text-sm text-gray-400">
-            Licensed to practice law in the State of Arizona
-          </p>
+        <nav aria-label="Footer" className="text-sm space-y-2">
+          {site.nav.map((l) => (<Link key={l.href} href={l.href} className="block hover:text-paper">{l.label}</Link>))}
+          {site.cta && <Link href={site.cta.href} className="block hover:text-paper">{site.cta.label}</Link>}
+        </nav>
+        <div className="text-sm space-y-2">
+          <Link href="/legal/disclaimer/" className="block hover:text-paper">Disclaimer</Link>
+          <Link href="/legal/privacy/" className="block hover:text-paper">Privacy</Link>
+          {site.modules.feed?.enabled && <a href="/rss.xml" className="block hover:text-paper">RSS feed</a>}
+          {social.map((s) => (<a key={s.network} href={s.url} className="block hover:text-paper" rel="me noopener">{s.label}</a>))}
         </div>
       </div>
+      <div className="border-t border-paper/10 py-4 text-center text-xs text-paper/50">© {new Date().getFullYear()} {site.business.legalName}</div>
     </footer>
   );
 }

@@ -1,0 +1,107 @@
+{
+  "$comment": "Everything specific to milleresq.com lives in this folder. Shared code lives in src/ and packages/.",
+  "id": "milleresq",
+  "name": "Meghan Miller, Esq.",
+  "shortName": "Miller Esq.",
+  "domain": "milleresq.com",
+  "url": "https://milleresq.com",
+  "tagline": "Wills, probate, estates, and contracts in Arizona",
+  "description": "Meghan Miller, Esq. helps Arizona families with wills, probate, estates, and contracts, and tracks Arizona court rule changes in plain language.",
+  "locale": "en-US",
+  "timezone": "America/Phoenix",
+
+  "theme": {
+    "preset": "editorial",
+    "$palette": "Arizona flag: gold, red, copper, and navy, with cream for section backgrounds.",
+    "colors": {
+      "ink": "#0a1a2f",
+      "paper": "#faf7f2",
+      "surface": "#ffffff",
+      "muted": "#4d5566",
+      "line": "#e6dccb",
+      "accent": "#7a1c1c",
+      "accentInk": "#ffffff",
+      "accentSoft": "#f5e6d6",
+      "highlight": "#d4af37",
+      "copper": "#b5651d",
+      "charcoal": "#1c1c1c"
+    },
+    "fonts": {
+      "heading": "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif",
+      "body": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    },
+    "radius": "6px",
+    "hero": { "image": "/hero.png", "alt": "Camelback Mountain at sunset, Phoenix, Arizona" }
+  },
+
+  "nav": [
+    { "label": "Practice areas", "href": "/practice-areas/" },
+    { "label": "Arizona law updates", "href": "/updates/" },
+    { "label": "Key dates", "href": "/calendar/" },
+    { "label": "About", "href": "/about/" }
+  ],
+  "cta": { "label": "Request a consultation", "href": "/contact/" },
+
+  "modules": {
+    "practiceAreas": { "enabled": true, "title": "Practice areas" },
+    "feed": {
+      "enabled": true,
+      "title": "Arizona law updates",
+      "intro": "Plain-language notes on Arizona court rule and law changes, with links to the official source. Tagged by where they apply.",
+      "tags": {
+        "statewide": "Statewide",
+        "maricopa": "Maricopa County",
+        "pinal": "Pinal County",
+        "probate": "Probate",
+        "family-law": "Family law",
+        "protective-orders": "Protective orders"
+      }
+    },
+    "calendar": {
+      "enabled": true,
+      "title": "Key dates",
+      "intro": "When the rule changes we write about take effect, and deadlines for public comment."
+    },
+    "contact": {
+      "enabled": true,
+      "title": "Request a consultation",
+      "endpoint": "/contact.php",
+      "caseTypes": [
+        { "value": "wills", "label": "Wills and estate planning", "route": "firm" },
+        { "value": "probate", "label": "Probate and estate administration", "route": "firm" },
+        { "value": "contracts", "label": "Contracts", "route": "firm" },
+        { "value": "family", "label": "Divorce, custody, protection orders, alimony, or child support", "route": "referral" },
+        { "value": "other", "label": "Something else", "route": "firm" }
+      ]
+    },
+    "social": {
+      "enabled": true,
+      "accounts": [
+        { "network": "facebook", "label": "Facebook", "url": "https://www.facebook.com/" }
+      ]
+    }
+  },
+
+  "referral": {
+    "name": "RJ Peters & Associates PC",
+    "url": "https://www.familylawaz.com/",
+    "phone": "(602) 256-7575",
+    "email": ""
+  },
+
+  "business": {
+    "schemaType": "LegalService",
+    "legalName": "Meghan Miller, Esq.",
+    "attorney": "Meghan Miller",
+    "attorneyPhoto": "/meghan-miller.jpg",
+    "areaServed": ["Maricopa County, AZ", "Pinal County, AZ", "Arizona"],
+    "areaServedText": "Serving Maricopa and Pinal counties and clients across Arizona.",
+    "address": { "street": "1422 N 2nd St, Unit 100", "locality": "Phoenix", "region": "AZ", "postalCode": "85004" },
+    "phone": "(602) 256-7575",
+    "email": "meghan@milleresq.com"
+  },
+
+  "legal": {
+    "footerNotice": "Attorney advertising. The information on this site is general and is not legal advice. Contacting us does not create an attorney-client relationship. Please do not send confidential information through this site."
+  }
+}

@@ -1,26 +1,37 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Colors and fonts come from sites/<site>/site.json, written as CSS variables in layout.tsx. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--c-ink);
+  --color-paper: var(--c-paper);
+  --color-surface: var(--c-surface);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accentInk);
+  --color-accent-soft: var(--c-accentSoft);
+  --color-highlight: var(--c-highlight, var(--c-accent));
+  --color-copper: var(--c-copper, var(--c-accent));
+  --color-charcoal: var(--c-charcoal, var(--c-ink));
+  --font-heading: var(--f-heading);
+  --font-body: var(--f-body);
+  --radius-site: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { background: var(--c-paper); color: var(--c-ink); }
+body { font-family: var(--f-body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .font-heading { font-family: var(--f-heading); letter-spacing: -0.01em; }
+:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.prose-site { line-height: 1.7; font-size: 1.0625rem; max-width: 68ch; }
+.prose-site > * + * { margin-top: 1em; }
+.prose-site h2 { font-size: 1.5rem; margin-top: 1.8em; line-height: 1.25; }
+.prose-site h3 { font-size: 1.2rem; margin-top: 1.5em; }
+.prose-site a { color: var(--c-accent); text-decoration: underline; text-underline-offset: 3px; }
+.prose-site ul { list-style: disc; padding-left: 1.25em; }
+.prose-site ol { list-style: decimal; padding-left: 1.25em; }
+.prose-site li + li { margin-top: 0.35em; }
+.prose-site em { color: var(--c-muted); }
+
+/* A thin band in the site's palette, used under the header and above the footer. */
+.palette-band { height: 4px; background: linear-gradient(90deg, var(--c-highlight, var(--c-accent)) 0 33.3%, var(--c-accent) 33.3% 66.6%, var(--c-copper, var(--c-accent)) 66.6%); }

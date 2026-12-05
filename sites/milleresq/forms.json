@@ -1,0 +1,14 @@
+{
+  "$comment": "Read by the contact form handler on the server. Copied next to it as a PHP file, never served as JSON.",
+  "routes": {
+    "firm": {
+      "to": "meghan@milleresq.com",
+      "subjectPrefix": "[milleresq.com] "
+    },
+    "referral": {
+      "to": "meghan@milleresq.com",
+      "subjectPrefix": "[milleresq.com, family law for RJ Peters] "
+    }
+  },
+  "from": "no-reply@milleresq.com"
+}
