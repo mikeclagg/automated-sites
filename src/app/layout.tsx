@@ -33,7 +33,7 @@ function jsonLd() {
     telephone: b.phone || undefined,
     email: b.email || undefined,
     address: { "@type": "PostalAddress", streetAddress: b.address.street || undefined, addressLocality: b.address.locality || undefined, addressRegion: b.address.region, postalCode: b.address.postalCode || undefined, addressCountry: "US" },
-    ...(b.attorney ? { employee: { "@type": "Person", name: b.attorney, jobTitle: "Attorney" } } : {}),
+    ...(b.attorney ? { employee: { "@type": "Person", name: b.attorney, jobTitle: "Attorney", image: b.attorneyPhoto ? absoluteUrl(b.attorneyPhoto) : undefined } } : {}),
   };
 }
 

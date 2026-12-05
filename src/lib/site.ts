@@ -37,6 +37,7 @@ export type SiteConfig = {
     schemaType: string;
     legalName: string;
     attorney?: string;
+    attorneyPhoto?: string;
     areaServed: string[];
     areaServedText?: string;
     address: { street: string; locality: string; region: string; postalCode: string };
