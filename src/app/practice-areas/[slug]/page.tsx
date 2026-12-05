@@ -25,7 +25,7 @@ export default async function PracticeArea({ params }: Props) {
         <aside className="self-start rounded-[var(--radius)] border border-line bg-surface p-6 text-sm">
           {entry.data.referral ? (
             <>
-              <p className="font-heading text-lg">Referred to {ref?.name || "our associate practice"}</p>
+              <p className="font-heading text-lg">Handled by {ref?.name || "our partner practice"}</p>
               {ref?.phone && <p className="mt-2">{ref.phone}</p>}
               {ref?.url && <a href={ref.url} className="mt-2 block text-accent underline">Visit their site</a>}
             </>

@@ -12,7 +12,7 @@ export default function Contact() {
     <>
       <PageHeader eyebrow="Contact" title={c.title} lead="Tell us what you need. We reply within one business day." />
       <div className="mx-auto max-w-6xl px-5 py-12 grid gap-12 lg:grid-cols-[1fr_18rem]">
-        <ContactForm endpoint={c.endpoint} caseTypes={c.caseTypes} referralName={site.referral?.name || "our associate practice"} />
+        <ContactForm endpoint={c.endpoint} caseTypes={c.caseTypes} referralName={site.referral?.name || "our partner practice"} />
         <aside className="self-start space-y-3 text-sm text-muted">
           <p className="font-heading text-lg text-ink">{b.legalName}</p>
           {b.phone && <p>{b.phone}</p>}

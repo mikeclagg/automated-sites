@@ -19,6 +19,6 @@ sources:
 
 **What it means for you.** If you are asking for, or responding to, an order of protection after March 1, the forms and steps may differ from what you have seen before.
 
-Protective order cases are handled by our associate practice. [How referrals work](/practice-areas/family-law/).
+Protective order cases are handled through RJ Peters & Associates PC. [How referrals work](/practice-areas/family-law/).
 
 *Draft for review. Check the order before relying on this summary.*

@@ -15,6 +15,6 @@ sources:
 
 **What it means for you.** Until now, the summary consent decree process was available only in certain cases between spouses. Unmarried parents who already agree on parenting time, legal decision-making, and support will have a faster path to a court order.
 
-Family law matters are handled by our associate practice. [How referrals work](/practice-areas/family-law/).
+Family law matters are handled through RJ Peters & Associates PC. [How referrals work](/practice-areas/family-law/).
 
 *Draft for review. Check the order before relying on this summary.*

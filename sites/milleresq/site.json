@@ -79,10 +79,9 @@
   },
 
   "referral": {
-    "$comment": "TODO(Mike): confirm the associate practice. The old site header named RJ Peters & Associates PC.",
-    "name": "our associate practice",
-    "url": "",
-    "phone": "",
+    "name": "RJ Peters & Associates PC",
+    "url": "https://www.familylawaz.com/",
+    "phone": "(602) 256-7575",
     "email": ""
   },
 
@@ -92,8 +91,8 @@
     "attorney": "Meghan Miller",
     "areaServed": ["Maricopa County, AZ", "Pinal County, AZ", "Arizona"],
     "areaServedText": "Serving Maricopa and Pinal counties and clients across Arizona.",
-    "address": { "locality": "", "region": "AZ", "postalCode": "", "street": "" },
-    "phone": "",
+    "address": { "street": "1422 N 2nd St, Unit 100", "locality": "Phoenix", "region": "AZ", "postalCode": "85004" },
+    "phone": "(602) 256-7575",
     "email": ""
   },
 

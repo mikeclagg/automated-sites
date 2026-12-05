@@ -46,7 +46,7 @@ export default function Home() {
               <Link key={p.slug} href={`/practice-areas/${p.slug}/`} className={`group bg-surface p-6 hover:bg-accent-soft/40 ${fillLastRow(i, practice.length)}`}>
                 <h3 className="text-xl group-hover:text-accent">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{p.data.summary}</p>
-                {p.data.referral && <p className="mt-3 text-xs uppercase tracking-wider text-accent">Referred to our associate practice</p>}
+                {p.data.referral && <p className="mt-3 text-xs uppercase tracking-wider text-accent">Handled by {site.referral?.name ?? "our partner practice"}</p>}
               </Link>
             ))}
           </div>
@@ -88,8 +88,8 @@ export default function Home() {
         <section className="mx-auto max-w-6xl px-5 pt-20">
           <div className="rounded-[var(--radius)] bg-accent-soft px-8 py-10 md:flex md:items-center md:justify-between md:gap-8">
             <div>
-              <h2 className="text-2xl md:text-3xl">Not sure where to start?</h2>
-              <p className="mt-2 max-w-xl text-muted">Tell us a little about your situation. We will reply, or connect you with our associate practice for family law matters.</p>
+              <h2 className="text-2xl md:text-3xl">{home?.data.ctaTitle ?? "Get in touch"}</h2>
+              {home?.data.ctaText && <p className="mt-2 max-w-xl text-muted">{home.data.ctaText}</p>}
             </div>
             <Link href={site.cta.href} className="mt-6 inline-block shrink-0 rounded-[var(--radius)] bg-accent px-6 py-3 font-medium text-accent-ink hover:brightness-110 md:mt-0">{site.cta.label}</Link>
           </div>

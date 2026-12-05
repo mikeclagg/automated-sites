@@ -41,7 +41,7 @@ export default function ContactForm({ endpoint, caseTypes, referralName }: Props
           </select>
         </label>
       </div>
-      {isReferral && <p className="rounded-[var(--radius)] bg-accent-soft px-4 py-3 text-sm">Family law matters are handled by {referralName}. We will pass your request straight to them.</p>}
+      {isReferral && <p className="rounded-[var(--radius)] bg-accent-soft px-4 py-3 text-sm">This is handled by {referralName}. We will pass your request straight to them.</p>}
       <label className="block text-sm font-medium">Briefly, how can we help?
         <textarea name="message" rows={5} className={field} placeholder="A sentence or two is enough. Please don't include confidential details yet." />
       </label>
