@@ -1,4 +1,4 @@
-import { getSite, getEntry } from "@/lib/site";
+import { getSite, getEntry, hasPublicFile } from "@/lib/site";
 import PageHeader from "@/components/PageHeader";
 
 export function generateMetadata() {
@@ -12,7 +12,12 @@ export default function About() {
     <>
       <PageHeader eyebrow={getSite().name} title={entry?.title ?? "About"} lead={entry?.data.description} />
       <div className="mx-auto max-w-6xl px-5 py-12">
-        {entry && <div className="prose-site" dangerouslySetInnerHTML={{ __html: entry.html }} />}
+        <div className="grid gap-12 md:grid-cols-[1fr_18rem]">
+          {entry && <div className="prose-site" dangerouslySetInnerHTML={{ __html: entry.html }} />}
+          {entry?.data.photo && hasPublicFile(entry.data.photo) && (
+            <img src={entry.data.photo} alt={entry.data.photoAlt ?? entry.title} className="order-first w-full max-w-xs self-start rounded-[var(--radius)] border border-line md:order-last" />
+          )}
+        </div>
       </div>
     </>
   );

@@ -124,3 +124,8 @@ export function formatDate(iso: string, opts: Intl.DateTimeFormatOptions = { mon
 export function absoluteUrl(p: string) {
   return new URL(p, getSite().url).toString();
 }
+
+// True when sites/<SITE>/public has this file, so a page can skip an image that hasn't been added yet.
+export function hasPublicFile(p: string) {
+  return fs.existsSync(path.join(siteDir, "public", p.replace(/^\//, "")));
+}

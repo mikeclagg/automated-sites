@@ -1,5 +1,7 @@
 ---
 title: About Meghan Miller
+photo: /meghan-miller.jpg
+photoAlt: Portrait of attorney Meghan Miller
 description: Meghan Miller is an Arizona attorney with nearly a decade of experience in civil, criminal, and family law.
 ---
 Meghan Miller is an Arizona attorney with nearly a decade of legal experience. She began her career in both criminal and civil law, which gave her broad courtroom experience, before focusing on family law.
