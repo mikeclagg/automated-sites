@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# automated-sites
 
-## Getting Started
+One shared Next.js template that builds many small static websites. Each site is a folder in `sites/`. Shared code is in `src/` and `packages/`. A fix to the template reaches every site in one PR.
 
-First, run the development server:
+The first site is **milleresq.com** (`sites/milleresq`). Sites like hypedhorror.video and hypedscifi.space are next.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## How it fits together
+
+```
+sites/<site>/
+  site.json        name, domain, theme colors and fonts, nav, which modules are on
+  forms.json       where contact form messages go (read on the server only)
+  calendar.json    extra dates for the Key dates page
+  content/
+    pages/         home.md, about.md
+    practice/      one Markdown file per practice area or service
+    updates/       the feed: one Markdown file per post
+    legal/         disclaimer.md, privacy.md
+  public/          images and other files served as-is
+src/               the shared Next.js template (static export)
+packages/forms/    contact.php, the shared form handler
+packages/hosting/  .htaccess shared by every cPanel vhost
+scripts/           build, build-all, link check
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Modules
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Each site switches modules on in `site.json`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Module | What it adds |
+| --- | --- |
+| `practiceAreas` | `/practice-areas/` and one page per file in `content/practice/` |
+| `feed` | `/updates/`, one page per post, tag pages, and `/rss.xml` |
+| `calendar` | `/calendar/`, built from post `effective` dates plus `calendar.json` |
+| `contact` | `/contact/` and `contact.php`, routing each case type to an address |
+| `social` | Social account links in the footer |
 
-## Learn More
+## Writing an update post
 
-To learn more about Next.js, take a look at the following resources:
+Add a Markdown file to `sites/<site>/content/updates/`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```markdown
+---
+title: "Probate Rule 3(d): non-probate claims need their own pleading"
+date: 2026-12-05          # published
+effective: 2027-01-01     # optional, adds it to Key dates
+tags: [statewide, probate]
+summary: One or two sentences for lists, RSS, and social posts.
+draft: true               # stays off the live site until approved
+sources:
+  - label: "Arizona Supreme Court order R-26-0002"
+    url: "https://www.azcourts.gov/..."
+---
+Body in Markdown.
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Posts with `draft: true` appear only in preview builds. Approving a post means removing that line and merging the PR.
 
-## Deploy on Vercel
+## Building
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm install
+SITE=milleresq npm run dev                   # local preview at http://localhost:3000
+SITE=milleresq INCLUDE_DRAFTS=1 npm run build # preview build, drafts included
+SITE=milleresq npm run build                 # production build -> dist/milleresq/
+SITE=milleresq npm run check                 # find broken internal links in the build
+npm run build:all                            # every site
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`dist/<site>/` is plain static files plus `contact.php` and `.htaccess`. Upload it to the site's cPanel document root.
+
+## Adding a new site
+
+1. Copy `sites/milleresq` to `sites/<new-site>`.
+2. Edit `site.json`: name, domain, colors, fonts, nav, and modules.
+3. Replace the content and `public/` images.
+4. `SITE=<new-site> npm run dev` and check every page.

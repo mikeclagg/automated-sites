@@ -1,0 +1,43 @@
+name: Build sites
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  sites:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.list.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: echo "list=$(ls sites | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: sites
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJson(needs.sites.outputs.list) }}
+    env:
+      SITE: ${{ matrix.site }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Preview build (drafts included)
+        run: INCLUDE_DRAFTS=1 npm run build && npm run check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ matrix.site }}
+          path: dist/${{ matrix.site }}
+          include-hidden-files: true
+      - name: Production build
+        run: npm run build && npm run check

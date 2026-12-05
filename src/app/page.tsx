@@ -1,149 +1,100 @@
-import Header from '@/components/Header'
-import Footer from '@/components/Footer'
+import Link from "next/link";
+import { getSite, getEntry, getPracticeAreas, getUpdates, getCalendar, formatDate } from "@/lib/site";
+import UpdateCard from "@/components/UpdateCard";
+
+// Stretch the last card so the grid has no empty cells (2 columns on tablets, 3 on desktops).
+function fillLastRow(i: number, n: number) {
+  if (i !== n - 1) return "";
+  const sm = n % 2 === 1 ? "sm:col-span-2" : "";
+  const lg = n % 3 === 1 ? "lg:col-span-3" : n % 3 === 2 ? "lg:col-span-2" : "lg:col-span-1";
+  return `${sm} ${lg}`;
+}
 
 export default function Home() {
-  return (
-    <main className="min-h-screen flex flex-col">
-      <Header />
-      
-      {/* Hero Section */}
-      <section className="relative h-[60vh] bg-slate-800 flex items-center" style={{ backgroundImage: 'url(/milleresq-hero-bg.png)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
-        <div className="absolute inset-0 bg-black/50 z-10"></div>
-        <div className="container mx-auto px-4 relative z-20 text-white">
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">
-            Dedicated Legal Representation in Arizona
-          </h1>
-          <p className="text-xl md:text-2xl mb-8 max-w-2xl">
-            Protecting your rights with experience, integrity, and commitment to justice
-          </p>
-          <button className="bg-yellow-600 hover:bg-yellow-700 text-white px-8 py-3 rounded-md text-lg font-semibold transition-colors">
-            Schedule a Consultation
-          </button>
-        </div>
-      </section>
+  const site = getSite();
+  const home = getEntry("pages", "home");
+  const practice = site.modules.practiceAreas?.enabled ? getPracticeAreas() : [];
+  const updates = site.modules.feed?.enabled ? getUpdates().slice(0, 3) : [];
+  const today = new Date().toISOString().slice(0, 10);
+  const upcoming = site.modules.calendar?.enabled ? getCalendar().filter((e) => e.date >= today).slice(0, 4) : [];
+  const hero = site.theme.hero;
 
-      {/* About Section */}
-      <section id="about" className="py-16 bg-white">
-        <div className="container mx-auto px-4">
-          <h2
-            className="text-3xl font-bold mb-8 text-center"
-            style={{ color: '#7A1C1C' }}
-          >
-            About Our Firm
-          </h2>
-          <div className="max-w-3xl mx-auto text-lg text-gray-700">
-            <p className="mb-6">
-              With over 20 years of experience serving the Arizona community, Meghan Miller, Esq.
-              has established herself as a trusted name in legal representation. Our commitment
-              to excellence and client satisfaction sets us apart in the legal field.
-            </p>
-            <p>
-              We understand that legal challenges can be overwhelming. That&apos;s why we provide
-              personalized attention to each case, ensuring our clients receive the dedicated
-              representation they deserve.
-            </p>
+  return (
+    <>
+      <section className="relative isolate overflow-hidden bg-ink text-paper">
+        {hero && <img src={hero.image} alt={hero.alt} className="absolute inset-0 -z-10 h-full w-full object-cover object-[60%_40%] opacity-80" />}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/80 to-ink/10" />
+        <div className="mx-auto max-w-6xl px-5 py-24 md:py-32">
+          <p className="text-xs uppercase tracking-[0.2em] text-accent-soft">{site.tagline}</p>
+          <h1 className="mt-4 max-w-2xl text-4xl md:text-6xl leading-[1.08]">{home?.title ?? site.name}</h1>
+          {home?.data.lead && <p className="mt-6 max-w-xl text-lg text-paper/85 leading-relaxed">{home.data.lead}</p>}
+          <div className="mt-10 flex flex-wrap gap-4">
+            {site.cta && <Link href={site.cta.href} className="rounded-[var(--radius)] bg-accent px-6 py-3 font-medium text-accent-ink hover:brightness-110">{site.cta.label}</Link>}
+            {site.modules.feed?.enabled && <Link href="/updates/" className="rounded-[var(--radius)] border border-paper/40 px-6 py-3 font-medium hover:bg-paper/10">Read Arizona law updates</Link>}
           </div>
         </div>
       </section>
 
-      {/* Practice Areas */}
-      <section id="practice-areas" className="py-16 bg-slate-900 text-white">
-        <div className="container mx-auto px-4">
-          <h2
-            className="text-3xl font-bold mb-12 text-center text-yellow-600"
-          >
-            Our Practice Areas
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Custody / Visitation",
-                description: "We Fight For Your Rights as a Parent. Work with a child custody lawyer and visitation attorney that believes the most important aspect of custody, rather than deciding what legal term to use, is to decide how both parents will share responsibility for the children."
-              },
-              {
-                title: "Family Law",
-                description: "Navigating the complexities of family law with compassion and expertise. Handling family matters with care, including divorce, custody, and support issues."
-              },
-              {
-                title: "Divorce / Annulment",
-                description: "Protecting your rights in divorce. Divorce (dissolution) is the legal process that resolves the very important issues involved when a marriage ends"
-              },
-              {
-                title: "Child Support",
-                description: "Both parents are responsible for the support and well-being of their children. For the non-custodial parent, that includes making regular child support payments. The amount is determined by Arizona child support guidelines."
-              },
-              {
-                title: "Adoption and Guardianships",
-                description: "We help families navigate the legal requirements to ensure a smooth transition.  If you are planning to adopt, talk to one of our family law attorneys today."
-              },
-              {
-                title: "Wills & Trusts",
-                description: "Supporting families with estate planning and asset protection. We help you secure your family's future through proper planning. This includes creating wills, trusts, and other estate planning documents to ensure your wishes are honored."
-              }
-            ].map((area, index) => (
-              <div key={index} className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="text-xl font-semibold mb-3" style={{ color: '#0A1A2F' }}>{area.title}</h3>
-                <p className="text-gray-600">{area.description}</p>
-              </div>
+      {practice.length > 0 && (
+        <section className="mx-auto max-w-6xl px-5 pt-20">
+          <div className="flex items-end justify-between gap-6">
+            <h2 className="text-3xl">{site.modules.practiceAreas!.title}</h2>
+            <Link href="/practice-areas/" className="text-sm text-accent hover:underline">All practice areas</Link>
+          </div>
+          <div className="mt-8 grid gap-px overflow-hidden rounded-[var(--radius)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            {practice.map((p, i) => (
+              <Link key={p.slug} href={`/practice-areas/${p.slug}/`} className={`group bg-surface p-6 hover:bg-accent-soft/40 ${fillLastRow(i, practice.length)}`}>
+                <h3 className="text-xl group-hover:text-accent">{p.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{p.data.summary}</p>
+                {p.data.referral && <p className="mt-3 text-xs uppercase tracking-wider text-accent">Referred to our associate practice</p>}
+              </Link>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Contact Section */}
-      <section id="contact" className="py-16 bg-white">
-        <div className="container mx-auto px-4">
-          <h2
-            className="text-3xl font-bold mb-8 text-center"
-            style={{ color: '#7A1C1C' }}
-          >
-            Contact Us
-          </h2>
-          <div className="bg-white p-6 rounded-lg shadow-md"><h3 className="text-xl font-semibold mb-3" style={{ color: '#0A1A2F' }}>Custody / Visitation</h3><p className="text-gray-600">We Fight For Your Rights as a Parent. Work with a child custody lawyer and visitation attorney that believes the most important aspect of custody, rather than deciding what legal term to use, is to decide how both parents will share responsibility for the children.</p></div>
-          <div className="max-w-xl mx-auto">
-            <form className="space-y-6">
-              <div>
-                <label htmlFor="name" className="block mb-2 font-medium" style={{ color: '#0A1A2F' }}>
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-600"
-                />
-              </div>
-              <div>
-                <label htmlFor="email" className="block mb-2 font-medium" style={{ color: '#0A1A2F' }}>
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-600"
-                />
-              </div>
-              <div>
-                <label htmlFor="message" className="block mb-2 font-medium" style={{ color: '#0A1A2F' }}>
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  rows={4}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-600"
-                ></textarea>
-              </div>
-              <button
-                type="submit"
-                className="w-full bg-yellow-600 hover:bg-yellow-700 text-white px-6 py-3 rounded-md font-semibold transition-colors"
-              >
-                Send Message
-              </button>
-            </form>
+      {updates.length > 0 && (
+        <section className="mx-auto max-w-6xl px-5 pt-20 grid gap-12 lg:grid-cols-[1fr_20rem]">
+          <div>
+            <div className="flex items-end justify-between gap-6">
+              <h2 className="text-3xl">{site.modules.feed!.title}</h2>
+              <Link href="/updates/" className="text-sm text-accent hover:underline">All updates</Link>
+            </div>
+            <p className="mt-3 max-w-2xl text-muted">{site.modules.feed!.intro}</p>
+            <div className="mt-6 border-b border-line">{updates.map((u) => <UpdateCard key={u.slug} entry={u} />)}</div>
           </div>
-        </div>
-      </section>
+          {upcoming.length > 0 && (
+            <aside className="self-start rounded-[var(--radius)] border border-line bg-surface p-6">
+              <h2 className="text-xl">{site.modules.calendar!.title}</h2>
+              <ol className="mt-4 space-y-4">
+                {upcoming.map((e) => (
+                  <li key={e.date + e.title} className="grid grid-cols-[3.5rem_1fr] gap-3">
+                    <span className="text-center leading-tight">
+                      <span className="block text-[0.65rem] uppercase tracking-wider text-accent">{formatDate(e.date, { month: "short" })}</span>
+                      <span className="block font-heading text-2xl">{formatDate(e.date, { day: "numeric" })}</span>
+                      <span className="block text-[0.65rem] text-muted">{formatDate(e.date, { year: "numeric" })}</span>
+                    </span>
+                    <span className="text-sm leading-snug">{e.title}</span>
+                  </li>
+                ))}
+              </ol>
+              <Link href="/calendar/" className="mt-5 inline-block text-sm text-accent hover:underline">See all key dates</Link>
+            </aside>
+          )}
+        </section>
+      )}
 
-      <Footer />
-    </main>
-  )
+      {site.cta && (
+        <section className="mx-auto max-w-6xl px-5 pt-20">
+          <div className="rounded-[var(--radius)] bg-accent-soft px-8 py-10 md:flex md:items-center md:justify-between md:gap-8">
+            <div>
+              <h2 className="text-2xl md:text-3xl">Not sure where to start?</h2>
+              <p className="mt-2 max-w-xl text-muted">Tell us a little about your situation. We will reply, or connect you with our associate practice for family law matters.</p>
+            </div>
+            <Link href={site.cta.href} className="mt-6 inline-block shrink-0 rounded-[var(--radius)] bg-accent px-6 py-3 font-medium text-accent-ink hover:brightness-110 md:mt-0">{site.cta.label}</Link>
+          </div>
+        </section>
+      )}
+    </>
+  );
 }

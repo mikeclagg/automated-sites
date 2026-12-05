@@ -1,0 +1,7 @@
+{
+  "$comment": "Extra dates not tied to an update post. Update posts with an 'effective' date are added automatically.",
+  "events": [
+    { "date": "2027-01-01", "title": "Probate Rule 55(c): probate forms may be changed by administrative order", "tags": ["statewide", "probate"], "url": "https://www.azcourts.gov/rules/Rule-Amendments-from-Recent-Rules-Agenda-s" },
+    { "date": "2027-05-03", "title": "Comment deadline: new Family Law Rule 7.1 (Address Confidentiality Program)", "tags": ["statewide", "family-law"], "url": "https://www.azcourts.gov/rules/Rule-Amendments-from-Recent-Rules-Agenda-s" }
+  ]
+}

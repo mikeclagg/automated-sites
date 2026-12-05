@@ -1,0 +1,8 @@
+{
+  "$comment": "Read by the contact form handler on the server. Copied next to it as a PHP file, never served as JSON. TODO(Mike): fill in real addresses.",
+  "routes": {
+    "firm": { "to": "", "subjectPrefix": "[milleresq.com] " },
+    "referral": { "to": "", "subjectPrefix": "[milleresq.com referral] " }
+  },
+  "from": "no-reply@milleresq.com"
+}
