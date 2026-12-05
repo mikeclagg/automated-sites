@@ -6,6 +6,7 @@ export default function Footer() {
   const social = site.modules.social?.enabled ? site.modules.social.accounts : [];
   return (
     <footer className="mt-24 bg-ink text-paper/85">
+      <div className="palette-band" aria-hidden="true" />
       <div className="mx-auto max-w-6xl px-5 py-12 grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
         <div>
           <p className="font-heading text-xl text-paper">{site.name}</p>

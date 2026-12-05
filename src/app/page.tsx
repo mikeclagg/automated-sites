@@ -25,12 +25,12 @@ export default function Home() {
         {hero && <img src={hero.image} alt={hero.alt} className="absolute inset-0 -z-10 h-full w-full object-cover object-[60%_40%] opacity-80" />}
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/80 to-ink/10" />
         <div className="mx-auto max-w-6xl px-5 py-24 md:py-32">
-          <p className="text-xs uppercase tracking-[0.2em] text-accent-soft">{site.tagline}</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-highlight">{site.tagline}</p>
           <h1 className="mt-4 max-w-2xl text-4xl md:text-6xl leading-[1.08]">{home?.title ?? site.name}</h1>
           {home?.data.lead && <p className="mt-6 max-w-xl text-lg text-paper/85 leading-relaxed">{home.data.lead}</p>}
           <div className="mt-10 flex flex-wrap gap-4">
             {site.cta && <Link href={site.cta.href} className="rounded-[var(--radius)] bg-accent px-6 py-3 font-medium text-accent-ink hover:brightness-110">{site.cta.label}</Link>}
-            {site.modules.feed?.enabled && <Link href="/updates/" className="rounded-[var(--radius)] border border-paper/40 px-6 py-3 font-medium hover:bg-paper/10">Read Arizona law updates</Link>}
+            {site.modules.feed?.enabled && <Link href="/updates/" className="rounded-[var(--radius)] border border-highlight/70 px-6 py-3 font-medium hover:bg-paper/10">Read Arizona law updates</Link>}
           </div>
         </div>
       </section>
@@ -86,7 +86,7 @@ export default function Home() {
 
       {site.cta && (
         <section className="mx-auto max-w-6xl px-5 pt-20">
-          <div className="rounded-[var(--radius)] bg-accent-soft px-8 py-10 md:flex md:items-center md:justify-between md:gap-8">
+          <div className="rounded-[var(--radius)] border-l-4 border-copper bg-accent-soft px-8 py-10 md:flex md:items-center md:justify-between md:gap-8">
             <div>
               <h2 className="text-2xl md:text-3xl">{home?.data.ctaTitle ?? "Get in touch"}</h2>
               {home?.data.ctaText && <p className="mt-2 max-w-xl text-muted">{home.data.ctaText}</p>}

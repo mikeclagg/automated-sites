@@ -4,7 +4,7 @@ import { getSite } from "@/lib/site";
 export default function Header() {
   const site = getSite();
   return (
-    <header className="border-b border-line bg-paper/95 backdrop-blur sticky top-0 z-30">
+    <header className="bg-paper/95 backdrop-blur sticky top-0 z-30">
       <div className="mx-auto max-w-6xl px-5 py-4 flex flex-wrap items-center gap-x-8 gap-y-3">
         <Link href="/" className="mr-auto leading-tight">
           <span className="block font-heading text-[1.45rem] text-ink">{site.name}</span>
@@ -21,6 +21,7 @@ export default function Header() {
           )}
         </nav>
       </div>
+      <div className="palette-band" aria-hidden="true" />
     </header>
   );
 }

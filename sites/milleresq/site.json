@@ -12,15 +12,19 @@
 
   "theme": {
     "preset": "editorial",
+    "$palette": "Arizona flag: gold, red, copper, and navy, with cream for section backgrounds.",
     "colors": {
-      "ink": "#1d2430",
+      "ink": "#0a1a2f",
       "paper": "#faf7f2",
       "surface": "#ffffff",
-      "muted": "#5c6472",
-      "line": "#e4ded4",
-      "accent": "#a8532c",
+      "muted": "#4d5566",
+      "line": "#e6dccb",
+      "accent": "#7a1c1c",
       "accentInk": "#ffffff",
-      "accentSoft": "#f4e6dc"
+      "accentSoft": "#f5e6d6",
+      "highlight": "#d4af37",
+      "copper": "#b5651d",
+      "charcoal": "#1c1c1c"
     },
     "fonts": {
       "heading": "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif",

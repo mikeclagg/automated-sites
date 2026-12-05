@@ -10,6 +10,9 @@
   --color-accent: var(--c-accent);
   --color-accent-ink: var(--c-accentInk);
   --color-accent-soft: var(--c-accentSoft);
+  --color-highlight: var(--c-highlight, var(--c-accent));
+  --color-copper: var(--c-copper, var(--c-accent));
+  --color-charcoal: var(--c-charcoal, var(--c-ink));
   --font-heading: var(--f-heading);
   --font-body: var(--f-body);
   --radius-site: var(--radius);
@@ -29,3 +32,6 @@ h1, h2, h3, .font-heading { font-family: var(--f-heading); letter-spacing: -0.01
 .prose-site ol { list-style: decimal; padding-left: 1.25em; }
 .prose-site li + li { margin-top: 0.35em; }
 .prose-site em { color: var(--c-muted); }
+
+/* A thin band in the site's palette, used under the header and above the footer. */
+.palette-band { height: 4px; background: linear-gradient(90deg, var(--c-highlight, var(--c-accent)) 0 33.3%, var(--c-accent) 33.3% 66.6%, var(--c-copper, var(--c-accent)) 66.6%); }
