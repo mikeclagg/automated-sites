@@ -30,7 +30,7 @@ jobs:
           gh issue create --title "New topics, week of $(date -u +%Y-%m-%d)" --body-file topics.md
       - name: Remember what was reported
         run: |
-          git add sites/*/topics-seen.json
+          git add sites/*/topics-seen.json sites/*/watch
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
