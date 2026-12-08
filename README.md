@@ -33,7 +33,7 @@ Each site switches modules on in `site.json`:
 | `feed` | `/updates/`, one page per post, tag pages, and `/rss.xml` |
 | `calendar` | `/calendar/`, built from post `effective` dates plus `calendar.json` |
 | `contact` | `/contact/` and `contact.php`, routing each case type to an address |
-| `social` | Social account links in the footer |
+| `social` | Social links in the footer, plus social drafts and publishing (see [docs/social.md](docs/social.md)) |
 
 ## Writing an update post
 
@@ -55,6 +55,10 @@ Body in Markdown.
 ```
 
 Posts with `draft: true` appear only in preview builds. Approving a post means removing that line and merging the PR.
+
+## Social posts and topics
+
+See [docs/social.md](docs/social.md). In short: `npm run topics` checks for new source material, `npm run social:drafts` writes social drafts for new posts, and approved drafts are posted to Facebook by a GitHub workflow after merge.
 
 ## Building
 

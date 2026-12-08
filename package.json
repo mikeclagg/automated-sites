@@ -9,7 +9,10 @@
     "build": "node scripts/prepare-site.mjs && next build && node scripts/postbuild.mjs",
     "build:all": "node scripts/build-all.mjs",
     "check": "node scripts/check-site.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "topics": "node scripts/find-topics.mjs",
+    "social:drafts": "node scripts/social-drafts.mjs",
+    "social:publish": "node scripts/social-publish.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

@@ -1,0 +1,43 @@
+name: Publish approved social posts
+
+# Posts drafts in sites/<site>/social/ that are approved, whose update post is
+# published, and whose publishAt time has passed. See docs/social.md.
+on:
+  push:
+    branches: [main]
+    paths: ["sites/*/social/**", "sites/*/content/updates/**", "sites/*/site.json"]
+  schedule:
+    - cron: "0 16 * * *" # daily, 9 AM Arizona time, for drafts with a publishAt time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Publish
+        env:
+          # Each site's token is a repository secret named FACEBOOK_PAGE_TOKEN_<SITE>.
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+        run: node scripts/social-publish.mjs --live
+      - name: Record what was posted
+        if: always()
+        run: |
+          git add sites/*/social
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record published social posts [skip ci]"
+          git push

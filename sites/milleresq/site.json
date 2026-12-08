@@ -9,6 +9,7 @@
   "description": "Meghan Miller, Esq. helps Arizona families with wills, probate, estates, and contracts, and tracks Arizona court rule changes in plain language.",
   "locale": "en-US",
   "timezone": "America/Phoenix",
+  "launched": false,
 
   "theme": {
     "preset": "editorial",
@@ -55,7 +56,15 @@
         "probate": "Probate",
         "family-law": "Family law",
         "protective-orders": "Protective orders"
-      }
+      },
+      "watch": [
+        {
+          "name": "Arizona Supreme Court rule amendments",
+          "url": "https://www.azcourts.gov/rules/Rule-Amendments-from-Recent-Rules-Agenda-s",
+          "parser": "azcourts-rules",
+          "include": "Probate|Family Law|Protective Order|Juvenile"
+        }
+      ]
     },
     "calendar": {
       "enabled": true,
@@ -77,8 +86,11 @@
     "social": {
       "enabled": true,
       "accounts": [
-        { "network": "facebook", "label": "Facebook", "url": "https://www.facebook.com/" }
-      ]
+        { "network": "facebook", "label": "Facebook", "url": "https://www.facebook.com/milleresq/" }
+      ],
+      "draftNetworks": ["facebook", "x", "video"],
+      "hashtags": ["#AZLaw"],
+      "disclaimer": "General information, not legal advice. Attorney advertising."
     }
   },
 
