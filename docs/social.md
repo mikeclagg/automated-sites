@@ -14,6 +14,12 @@ Each update post can go out to social media. Nothing is posted until Mike approv
 3. **Approve.** In the PR, edit the post and the social drafts as needed. To approve, remove `draft: true` from the post and set `approved: true` in the social file. Add `publishAt: 2027-01-02T16:00:00Z` to hold a social post until a set time.
 4. **Publish.** Merging the PR publishes the post on the site. The *Publish approved social posts* workflow then posts the Facebook text with a link to the post, and records the Facebook post id in the social file so it is never posted twice.
 
+## Slideshows
+
+Short-form slideshows (carousels for Facebook and Instagram, photo posts for TikTok) live in `sites/<site>/social/series/*.md`. Each file has a caption, hashtags, the official sources its facts came from, and the date they were checked. Slides are separated by a line with only `---`, the first slide is the cover, and each slide is a `#` heading plus a few short lines or bullets.
+
+Render them in the site's colors with `npm run social:slides -- --site milleresq` (1080x1350) or add `--size story` (1080x1920 for TikTok and Reels). Images go to `out/slides/<site>/<series>/`. The script warns if a slide has too much text to fit. Like other social posts, a series stays `approved: false` until Mike approves it, and is posted by hand for now.
+
 The X post and video script are drafts to post by hand for now. X and TikTok accounts can be added to the workflow later.
 
 Social posts only go out for a site with `"launched": true` in `site.json`, so no one gets a link to a site that isn't live yet.

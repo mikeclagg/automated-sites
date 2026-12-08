@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "topics": "node scripts/find-topics.mjs",
     "social:drafts": "node scripts/social-drafts.mjs",
-    "social:publish": "node scripts/social-publish.mjs"
+    "social:publish": "node scripts/social-publish.mjs",
+    "social:slides": "node scripts/render-slides.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
