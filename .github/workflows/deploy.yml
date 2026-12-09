@@ -5,6 +5,8 @@ name: Deploy sites
 on:
   push:
     branches: [main]
+  # Pull requests from this repository do a dry run: they show what would change, and change nothing.
+  pull_request:
   workflow_dispatch:
     inputs:
       site:
@@ -97,7 +99,7 @@ jobs:
 
       - name: Copy to the server
         env:
-          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+          DRY_RUN: ${{ (inputs.dry_run || github.event_name == 'pull_request') && '--dry-run' || '' }}
         run: |
           # --delete removes pages that no longer exist, but never touches the
           # server's own folders and files listed here.
@@ -107,7 +109,7 @@ jobs:
             -e "$DEPLOY_SSH" "dist/$SITE/" "$DEPLOY_TARGET"
 
       - name: Check the live site
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && github.event_name != 'pull_request' }}
         run: |
           domain=$(jq -r '.domain // empty' "sites/$SITE/site.json")
           [ -n "$domain" ] || exit 0

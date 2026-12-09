@@ -1,6 +1,6 @@
 # Deploying a site to cPanel
 
-The *Deploy sites* workflow (`.github/workflows/deploy.yml`) builds each site with `SITE=<site> npm run build` and copies `dist/<site>/` to the site's document root over SSH with rsync. It runs on every merge to `main`, and you can run it by hand from the Actions tab (pick one site, and tick *dry run* to only list what would change).
+The *Deploy sites* workflow (`.github/workflows/deploy.yml`) builds each site with `SITE=<site> npm run build` and copies `dist/<site>/` to the site's document root over SSH with rsync. It runs on every merge to `main`, does a dry run on every pull request (it lists what would change on the server and changes nothing), and you can run it by hand from the Actions tab (pick one site, and tick *dry run* to only list what would change).
 
 A site is deployed only once its `DEPLOY_PATH_<SITE>` secret exists, so adding a new site to `sites/` never deploys it by accident.
 
