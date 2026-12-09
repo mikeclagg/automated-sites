@@ -83,8 +83,16 @@ jobs:
             /|/home|/home/|"~"|"~/"|.|./) echo "::error::DEPLOY_PATH_$suffix looks like a whole folder, not a document root: $dest"; exit 1 ;;
           esac
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          get DEPLOY_SSH_KEY > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          # Windows copies can carry CR line endings, which OpenSSH rejects.
+          get DEPLOY_SSH_KEY | tr -d '\r' > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
           if [ ! -s ~/.ssh/deploy_key ]; then echo "::error::Missing DEPLOY_SSH_KEY secret"; exit 1; fi
+          if ! ssh-keygen -y -P "" -f ~/.ssh/deploy_key > ~/.ssh/deploy_key.pub 2>/tmp/keyerr; then
+            cat /tmp/keyerr
+            echo "::error::DEPLOY_SSH_KEY isn't a usable private key. Save the whole private file (not the .pub), from -----BEGIN to -----END, with no passphrase."
+            exit 1
+          fi
+          echo "Deploy key fingerprint: $(ssh-keygen -lf ~/.ssh/deploy_key.pub)"
+          echo "Deploy user: $user  host: $host  port: $port"
           known=$(get DEPLOY_KNOWN_HOSTS)
           if [ -n "$known" ]; then
             echo "$known" > ~/.ssh/known_hosts
@@ -98,7 +106,7 @@ jobs:
           fi
           {
             echo "DEPLOY_TARGET=$user@$host:${dest%/}/"
-            echo "DEPLOY_SSH=ssh -i $HOME/.ssh/deploy_key -p $port -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+            echo "DEPLOY_SSH=ssh -i $HOME/.ssh/deploy_key -p $port -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
           } >> "$GITHUB_ENV"
 
       - name: Test the SSH login
@@ -107,7 +115,7 @@ jobs:
             echo "$out" | tail -5
             case "$out" in
               *"Host key verification failed"*) msg="The server's key doesn't match DEPLOY_KNOWN_HOSTS. Run ssh-keyscan again with the same host and port as DEPLOY_HOST." ;;
-              *"Permission denied"*) msg="The server refused the key. Check DEPLOY_USER, and that the key is imported and Authorized in cPanel > SSH Access." ;;
+              *"Permission denied"*) msg="The server refused the key. Compare the fingerprint printed under Set up SSH with ssh-keygen -lf on your .pub file, check DEPLOY_USER, and check the key is Authorized in cPanel > SSH Access." ;;
               *"timed out"*|*"Connection refused"*|*"No route"*) msg="Couldn't connect. Check DEPLOY_HOST and DEPLOY_PORT, and that the host's firewall allows SSH from GitHub." ;;
               *"Could not resolve"*) msg="DEPLOY_HOST isn't a name that resolves. Use the server's IP address." ;;
               *) msg="SSH login failed; see the lines above." ;;
