@@ -25,6 +25,7 @@ The host, user, key, port and known hosts are shared by every site on the same c
    ```
    ssh-keygen -t ed25519 -C "github-deploy" -f automated-sites-deploy -N ""
    ```
+   In Windows PowerShell, write `-N '""'` instead of `-N ""`, or leave `-N` off and press Enter twice at the passphrase prompt.
    This makes `automated-sites-deploy` (private) and `automated-sites-deploy.pub` (public).
 2. In cPanel, open **SSH Access → Manage SSH Keys → Import Key**. Give it a name, paste the contents of `automated-sites-deploy.pub` into the *Public Key* box, and import it.
 3. Back in **Manage SSH Keys**, find the key under *Public Keys* and click **Manage → Authorize**. A key that isn't authorized is refused.
