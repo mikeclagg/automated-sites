@@ -1,0 +1,38 @@
+name: Find new topics
+
+# Weekly check of each site's watched sources (modules.feed.watch in site.json).
+# New items are opened as a GitHub issue to pick update posts from.
+on:
+  schedule:
+    - cron: "0 14 * * 1" # Mondays, 7 AM Arizona time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  topics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/find-topics.mjs --out topics.md
+      - name: Open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s topics.md ]; then echo "Nothing new."; exit 0; fi
+          gh issue create --title "New topics, week of $(date -u +%Y-%m-%d)" --body-file topics.md
+      - name: Remember what was reported
+        run: |
+          git add sites/*/topics-seen.json sites/*/watch
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record reported topics [skip ci]"
+          git push

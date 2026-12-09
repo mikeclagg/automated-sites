@@ -33,7 +33,7 @@ Each site switches modules on in `site.json`:
 | `feed` | `/updates/`, one page per post, tag pages, and `/rss.xml` |
 | `calendar` | `/calendar/`, built from post `effective` dates plus `calendar.json` |
 | `contact` | `/contact/` and `contact.php`, routing each case type to an address |
-| `social` | Social account links in the footer |
+| `social` | Social links in the footer, plus social drafts and publishing (see [docs/social.md](docs/social.md)) |
 
 ## Writing an update post
 
@@ -56,6 +56,10 @@ Body in Markdown.
 
 Posts with `draft: true` appear only in preview builds. Approving a post means removing that line and merging the PR.
 
+## Social posts and topics
+
+See [docs/social.md](docs/social.md). In short: `npm run topics` checks for new source material, `npm run social:drafts` writes social drafts for new posts, and approved drafts are posted to Facebook by a GitHub workflow after merge.
+
 ## Building
 
 ```bash
@@ -67,7 +71,7 @@ SITE=milleresq npm run check                 # find broken internal links in the
 npm run build:all                            # every site
 ```
 
-`dist/<site>/` is plain static files plus `contact.php` and `.htaccess`. Upload it to the site's cPanel document root.
+`dist/<site>/` is plain static files plus `contact.php` and `.htaccess`. The *Deploy sites* workflow copies it to the site's cPanel document root over SSH on every merge to `main`; see [docs/deploy.md](docs/deploy.md) for the secrets and SSH key setup.
 
 ## Adding a new site
 
@@ -75,3 +79,4 @@ npm run build:all                            # every site
 2. Edit `site.json`: name, domain, colors, fonts, nav, and modules.
 3. Replace the content and `public/` images.
 4. `SITE=<new-site> npm run dev` and check every page.
+5. Add its `DEPLOY_PATH_<SITE>` secret to start deploying it (see [docs/deploy.md](docs/deploy.md)).

@@ -1,0 +1,117 @@
+name: Deploy sites
+
+# Builds each site and copies dist/<site> to its cPanel document root over SSH (rsync).
+# A site deploys only once its DEPLOY_PATH_<SITE> secret exists. See docs/deploy.md.
+on:
+  push:
+    branches: [main]
+  # Pull requests from this repository do a dry run: they show what would change, and change nothing.
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      site:
+        description: "Site to deploy (folder name under sites/), or all"
+        default: all
+      dry_run:
+        description: "Only show what would change on the server"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.plan.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+          ONLY: ${{ inputs.site || 'all' }}
+        run: |
+          list=()
+          for s in $(ls sites); do
+            [ "$ONLY" = all ] || [ "$ONLY" = "$s" ] || continue
+            suffix=$(echo "$s" | tr 'a-z-' 'A-Z_')
+            if jq -e --arg k "DEPLOY_PATH_$suffix" 'has($k)' <<<"$SECRETS_JSON" >/dev/null; then
+              list+=("$s")
+            else
+              echo "::notice::Skipping $s: no DEPLOY_PATH_$suffix secret yet."
+            fi
+          done
+          echo "list=$(printf '%s\n' "${list[@]}" | jq -R . | jq -sc 'map(select(. != ""))')" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: plan
+    if: needs.plan.outputs.list != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        site: ${{ fromJson(needs.plan.outputs.list) }}
+    concurrency:
+      group: deploy-${{ matrix.site }}
+      cancel-in-progress: false
+    env:
+      SITE: ${{ matrix.site }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npm run build && npm run check
+
+      - name: Set up SSH
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+        run: |
+          suffix=$(echo "$SITE" | tr 'a-z-' 'A-Z_')
+          # A per-site secret (DEPLOY_HOST_MILLERESQ) wins over the shared one (DEPLOY_HOST).
+          get() { jq -r --arg a "$1_$suffix" --arg b "$1" '.[$a] // .[$b] // empty' <<<"$SECRETS_JSON"; }
+          host=$(get DEPLOY_HOST); user=$(get DEPLOY_USER); port=$(get DEPLOY_PORT); dest=$(get DEPLOY_PATH)
+          port=${port:-22}
+          for v in host user dest; do
+            if [ -z "${!v}" ]; then echo "::error::Missing secret for $v (see docs/deploy.md)"; exit 1; fi
+          done
+          case "$dest" in
+            /|/home|/home/|"~"|"~/"|.|./) echo "::error::DEPLOY_PATH_$suffix looks like a whole folder, not a document root: $dest"; exit 1 ;;
+          esac
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          get DEPLOY_SSH_KEY > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          if [ ! -s ~/.ssh/deploy_key ]; then echo "::error::Missing DEPLOY_SSH_KEY secret"; exit 1; fi
+          known=$(get DEPLOY_KNOWN_HOSTS)
+          if [ -n "$known" ]; then
+            echo "$known" > ~/.ssh/known_hosts
+          else
+            echo "::warning::No DEPLOY_KNOWN_HOSTS secret; trusting the server key seen now. Add it to protect against a spoofed server."
+            ssh-keyscan -p "$port" "$host" > ~/.ssh/known_hosts 2>/dev/null
+          fi
+          {
+            echo "DEPLOY_TARGET=$user@$host:${dest%/}/"
+            echo "DEPLOY_SSH=ssh -i $HOME/.ssh/deploy_key -p $port -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          } >> "$GITHUB_ENV"
+
+      - name: Copy to the server
+        env:
+          DRY_RUN: ${{ (inputs.dry_run || github.event_name == 'pull_request') && '--dry-run' || '' }}
+        run: |
+          # --delete removes pages that no longer exist, but never touches the
+          # server's own folders and files listed here.
+          rsync -rlptz --delete-after --itemize-changes $DRY_RUN \
+            --exclude 'cgi-bin/' --exclude '.well-known/' --exclude 'error_log' \
+            --exclude '.user.ini' --exclude 'php.ini' --exclude '.htpasswd' \
+            -e "$DEPLOY_SSH" "dist/$SITE/" "$DEPLOY_TARGET"
+
+      - name: Check the live site
+        if: ${{ !inputs.dry_run && github.event_name != 'pull_request' }}
+        run: |
+          domain=$(jq -r '.domain // empty' "sites/$SITE/site.json")
+          [ -n "$domain" ] || exit 0
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://$domain/" || true)
+          if [ "$code" = 200 ]; then echo "https://$domain/ answered 200"; else echo "::warning::https://$domain/ answered $code (SSL or DNS may not be set up yet)"; fi

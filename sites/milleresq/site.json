@@ -9,7 +9,7 @@
   "description": "Meghan Miller, Esq. helps Arizona families with wills, probate, estates, and contracts, and tracks Arizona court rule changes in plain language.",
   "locale": "en-US",
   "timezone": "America/Phoenix",
-
+  "launched": false,
   "theme": {
     "preset": "editorial",
     "$palette": "Arizona flag: gold, red, copper, and navy, with cream for section backgrounds.",
@@ -31,19 +31,38 @@
       "body": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
     },
     "radius": "6px",
-    "hero": { "image": "/hero.png", "alt": "Camelback Mountain at sunset, Phoenix, Arizona" }
+    "hero": {
+      "image": "/hero.png",
+      "alt": "Camelback Mountain at sunset, Phoenix, Arizona"
+    }
   },
-
   "nav": [
-    { "label": "Practice areas", "href": "/practice-areas/" },
-    { "label": "Arizona law updates", "href": "/updates/" },
-    { "label": "Key dates", "href": "/calendar/" },
-    { "label": "About", "href": "/about/" }
+    {
+      "label": "Practice areas",
+      "href": "/practice-areas/"
+    },
+    {
+      "label": "Arizona law updates",
+      "href": "/updates/"
+    },
+    {
+      "label": "Key dates",
+      "href": "/calendar/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    }
   ],
-  "cta": { "label": "Request a consultation", "href": "/contact/" },
-
+  "cta": {
+    "label": "Request a consultation",
+    "href": "/contact/"
+  },
   "modules": {
-    "practiceAreas": { "enabled": true, "title": "Practice areas" },
+    "practiceAreas": {
+      "enabled": true,
+      "title": "Practice areas"
+    },
     "feed": {
       "enabled": true,
       "title": "Arizona law updates",
@@ -55,7 +74,61 @@
         "probate": "Probate",
         "family-law": "Family law",
         "protective-orders": "Protective orders"
-      }
+      },
+      "watch": [
+        {
+          "name": "Arizona Supreme Court rule amendments",
+          "url": "https://www.azcourts.gov/rules/Rule-Amendments-from-Recent-Rules-Agenda-s",
+          "parser": "azcourts-rules",
+          "include": "Probate|Family Law|Protective Order|Juvenile|Superior Court|Civil Procedure|Fee"
+        },
+        {
+          "name": "Local rules of the superior courts",
+          "url": "https://www.azcourts.gov/rules/Recent-Amendments/More-Rules/Local-Rules-of-Practice-for-the-Superior-Courts",
+          "parser": "table-rows",
+          "include": "Maricopa|Pinal|All Counties|Statewide"
+        },
+        {
+          "name": "Superior Court filing fees (statewide)",
+          "url": "https://www.azcourts.gov/courtfilingfees/Superior-Court-Filing-Fees",
+          "parser": "tables"
+        },
+        {
+          "name": "Maricopa Clerk filing fees",
+          "url": "https://www.clerkofcourt.maricopa.gov/services/filings/filing-fees",
+          "parser": "tables"
+        },
+        {
+          "name": "Pinal Superior Court filing fees",
+          "url": "https://www.pinalcourtsaz.gov/192/Filing-Fees",
+          "parser": "tables"
+        },
+        {
+          "name": "Maricopa Superior Court news",
+          "url": "https://superiorcourt.maricopa.gov/",
+          "parser": "links",
+          "match": "/posts/press-releases/\\d{4}/"
+        },
+        {
+          "name": "Maricopa Clerk press releases",
+          "url": "https://www.clerkofcourt.maricopa.gov/records/press",
+          "parser": "links",
+          "match": "News/News/\\d+/\\d+",
+          "titleStrip": "^\\d{2}/\\d{2}/\\d{4} [\\d:]+ [AP]M Press Releases\\s*"
+        },
+        {
+          "name": "Pinal Superior Court news",
+          "url": "https://www.pinalcourtsaz.gov/m/newsflash",
+          "parser": "links",
+          "match": "newsflash/Home/Detail/\\d+"
+        },
+        {
+          "name": "News about Maricopa and Pinal superior courts",
+          "url": "https://news.google.com/rss/search?q=%22superior+court%22+(Maricopa+OR+Pinal)+(divorce+OR+custody+OR+%22protective+order%22+OR+%22order+of+protection%22+OR+probate+OR+fees)&hl=en-US&gl=US&ceid=US:en",
+          "parser": "rss",
+          "maxAgeDays": 14
+        }
+      ]
     },
     "calendar": {
       "enabled": true,
@@ -67,40 +140,79 @@
       "title": "Request a consultation",
       "endpoint": "/contact.php",
       "caseTypes": [
-        { "value": "wills", "label": "Wills and estate planning", "route": "firm" },
-        { "value": "probate", "label": "Probate and estate administration", "route": "firm" },
-        { "value": "contracts", "label": "Contracts", "route": "firm" },
-        { "value": "family", "label": "Divorce, custody, protection orders, alimony, or child support", "route": "referral" },
-        { "value": "other", "label": "Something else", "route": "firm" }
+        {
+          "value": "wills",
+          "label": "Wills and estate planning",
+          "route": "firm"
+        },
+        {
+          "value": "probate",
+          "label": "Probate and estate administration",
+          "route": "firm"
+        },
+        {
+          "value": "contracts",
+          "label": "Contracts",
+          "route": "firm"
+        },
+        {
+          "value": "family",
+          "label": "Divorce, custody, protection orders, alimony, or child support",
+          "route": "referral"
+        },
+        {
+          "value": "other",
+          "label": "Something else",
+          "route": "firm"
+        }
       ]
     },
     "social": {
       "enabled": true,
       "accounts": [
-        { "network": "facebook", "label": "Facebook", "url": "https://www.facebook.com/" }
-      ]
+        {
+          "network": "facebook",
+          "label": "Facebook",
+          "url": "https://www.facebook.com/milleresq/"
+        }
+      ],
+      "draftNetworks": [
+        "facebook",
+        "x",
+        "video"
+      ],
+      "hashtags": [
+        "#AZLaw"
+      ],
+      "disclaimer": "General information, not legal advice. Attorney advertising."
     }
   },
-
   "referral": {
     "name": "RJ Peters & Associates PC",
     "url": "https://www.familylawaz.com/",
     "phone": "(602) 256-7575",
     "email": ""
   },
-
   "business": {
     "schemaType": "LegalService",
     "legalName": "Meghan Miller, Esq.",
     "attorney": "Meghan Miller",
     "attorneyPhoto": "/meghan-miller.jpg",
-    "areaServed": ["Maricopa County, AZ", "Pinal County, AZ", "Arizona"],
+    "areaServed": [
+      "Maricopa County, AZ",
+      "Pinal County, AZ",
+      "Arizona"
+    ],
     "areaServedText": "Serving Maricopa and Pinal counties and clients across Arizona.",
-    "address": { "street": "1422 N 2nd St, Unit 100", "locality": "Phoenix", "region": "AZ", "postalCode": "85004" },
+    "address": {
+      "street": "1422 N 2nd St, Unit 100",
+      "locality": "Phoenix",
+      "region": "AZ",
+      "postalCode": "85004"
+    },
     "phone": "(602) 256-7575",
     "email": "meghan@milleresq.com"
   },
-
   "legal": {
     "footerNotice": "Attorney advertising. The information on this site is general and is not legal advice. Contacting us does not create an attorney-client relationship. Please do not send confidential information through this site."
   }
