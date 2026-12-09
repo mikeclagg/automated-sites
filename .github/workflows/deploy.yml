@@ -90,12 +90,32 @@ jobs:
             echo "$known" > ~/.ssh/known_hosts
           else
             echo "::warning::No DEPLOY_KNOWN_HOSTS secret; trusting the server key seen now. Add it to protect against a spoofed server."
-            ssh-keyscan -p "$port" "$host" > ~/.ssh/known_hosts 2>/dev/null
+            ssh-keyscan -T 15 -p "$port" "$host" > ~/.ssh/known_hosts 2>/dev/null || true
+            if [ ! -s ~/.ssh/known_hosts ]; then
+              echo "::error::Could not reach $host on port $port. Check DEPLOY_HOST and DEPLOY_PORT, and that the host's firewall allows SSH from GitHub."
+              exit 1
+            fi
           fi
           {
             echo "DEPLOY_TARGET=$user@$host:${dest%/}/"
             echo "DEPLOY_SSH=ssh -i $HOME/.ssh/deploy_key -p $port -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
           } >> "$GITHUB_ENV"
+
+      - name: Test the SSH login
+        run: |
+          if ! out=$($DEPLOY_SSH -o BatchMode=yes -o ConnectTimeout=20 "${DEPLOY_TARGET%%:*}" 'echo ok; command -v rsync' 2>&1); then
+            echo "$out" | tail -5
+            case "$out" in
+              *"Host key verification failed"*) msg="The server's key doesn't match DEPLOY_KNOWN_HOSTS. Run ssh-keyscan again with the same host and port as DEPLOY_HOST." ;;
+              *"Permission denied"*) msg="The server refused the key. Check DEPLOY_USER, and that the key is imported and Authorized in cPanel > SSH Access." ;;
+              *"timed out"*|*"Connection refused"*|*"No route"*) msg="Couldn't connect. Check DEPLOY_HOST and DEPLOY_PORT, and that the host's firewall allows SSH from GitHub." ;;
+              *"Could not resolve"*) msg="DEPLOY_HOST isn't a name that resolves. Use the server's IP address." ;;
+              *) msg="SSH login failed; see the lines above." ;;
+            esac
+            echo "::error::$msg"; exit 1
+          fi
+          echo "$out"
+          if ! grep -q rsync <<<"$out"; then echo "::error::rsync isn't installed on the server. Ask the host to enable it."; exit 1; fi
 
       - name: Copy to the server
         env:
