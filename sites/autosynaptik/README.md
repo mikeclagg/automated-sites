@@ -1,4 +1,4 @@
-# autosynaptik.com
+# autosynaptik.work
 
 The AutoSynaptik store, built from the "AutoSynaptik website design" canvas (Home, Shop, Creator Shorts pack). Layout: `store`.
 
@@ -24,4 +24,8 @@ SITE=autosynaptik npm run build    # -> dist/autosynaptik/
 4. Add the demo Short (`demo.video` in home.md, file in `public/`) and sample output images (`samples[].image`).
 5. Write the three tips and remove `draft: true`; review the legal pages.
 6. Add social links to `modules.social.accounts`.
-7. Deploy: add the `DEPLOY_PATH_AUTOSYNAPTIK` secret (autosynaptik.com's document root in cPanel). If it's on the same cPanel account as milleresq.com, nothing else is needed; see `docs/deploy.md`. Then run AutoSSL for the domain.
+7. Deploy: add the `DEPLOY_PATH_AUTOSYNAPTIK` secret (autosynaptik.work's document root in cPanel). If it's on the same cPanel account as milleresq.com, nothing else is needed; see `docs/deploy.md`. Then run AutoSSL for the domain.
+
+## Moving to autosynaptik.com later
+
+Change `domain` and `url` in `site.json`, point `DEPLOY_PATH_AUTOSYNAPTIK` at the new domain's document root, and add a 301 redirect from autosynaptik.work in cPanel (Domains → Redirects).

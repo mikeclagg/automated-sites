@@ -4,7 +4,7 @@ import { productHref, type Entry } from "@/lib/site";
 export default function ProductCard({ p, detail = false, heading: H = "h3" }: { p: Entry; detail?: boolean; heading?: "h2" | "h3" }) {
   const d = p.data;
   return (
-    <article className={`flex flex-col gap-3.5 rounded-[20px] border bg-surface p-7 ${d.featured ? "border-accent glow-accent" : "border-line"}`}>
+    <article className={`flex flex-col gap-3.5 rounded-[20px] border bg-surface p-7 ${d.featured ? "border-accent glow-accent" : "border-line glow-highlight"}`}>
       <div className="flex items-center justify-between gap-3">
         <span className="eyebrow text-[13px]">{d.tag}</span>
         {detail && d.when && <span className="text-[13px] leading-[18px] text-muted">{d.when}</span>}

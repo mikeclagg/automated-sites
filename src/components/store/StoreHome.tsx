@@ -49,9 +49,9 @@ export default function StoreHome() {
       {demo && (
         <section className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-14 px-6 py-[88px]">
           {demo.video ? (
-            <video src={demo.video} poster={demo.poster || undefined} controls playsInline preload="metadata" className="mx-auto aspect-[9/16] w-[300px] flex-none rounded-3xl border border-line bg-surface" />
+            <video src={demo.video} poster={demo.poster || undefined} controls playsInline preload="metadata" className="mx-auto aspect-[9/16] w-[300px] flex-none glow-highlight rounded-3xl border border-line bg-surface" />
           ) : (
-            <div className="mx-auto flex aspect-[9/16] w-[300px] flex-none items-center justify-center rounded-3xl border border-line bg-surface p-4 text-center text-muted">{demo.placeholder}</div>
+            <div className="mx-auto flex aspect-[9/16] w-[300px] flex-none items-center justify-center glow-highlight rounded-3xl border border-line bg-surface p-4 text-center text-muted">{demo.placeholder}</div>
           )}
           <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
             {demo.eyebrow && <p className="eyebrow m-0">{demo.eyebrow}</p>}
@@ -92,7 +92,7 @@ export default function StoreHome() {
             </div>
             <div className="grid min-w-0 flex-[2_1_520px] gap-5 [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
               {d.inside.items?.map((it: Item) => (
-                <div key={it.title} className="rounded-2xl border border-line bg-paper p-[22px]">
+                <div key={it.title} className="glow-highlight rounded-2xl border border-line bg-paper p-[22px]">
                   <h3 className="m-0 mb-1.5 font-sub text-xl font-semibold text-accent">{it.title}</h3>
                   <p className="m-0 text-muted">{it.text}</p>
                 </div>
@@ -110,7 +110,7 @@ export default function StoreHome() {
           </div>
           <div className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))]">
             {tips.map((t) => (
-              <Link key={t.slug} href={`/tips/${t.slug}/`} className="flex flex-col gap-2.5 rounded-2xl border border-line bg-surface p-6 text-ink hover:border-accent">
+              <Link key={t.slug} href={`/tips/${t.slug}/`} className="flex flex-col gap-2.5 glow-highlight rounded-2xl border border-line bg-surface p-6 text-ink hover:border-accent">
                 <span className="text-[13px] leading-[18px] text-muted">Tip · {t.data.topic} · {formatDate(t.data.date, { month: "short", day: "numeric" })}</span>
                 <span className="font-sub text-xl font-semibold leading-[26px]">{t.title}</span>
                 <span className="text-sm text-accent">Read the tip</span>

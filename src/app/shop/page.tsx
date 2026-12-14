@@ -26,7 +26,7 @@ export default function Shop() {
           <div className="mx-auto flex max-w-[820px] flex-col gap-3 px-6 pb-[88px] pt-[72px]">
             <h2 id="faq-h" className="m-0 mb-4 text-[40px] leading-[44px]">License, refunds and updates</h2>
             {store.faq.map((f) => (
-              <details key={f.q} className="rounded-[14px] border border-line bg-paper px-5 py-4">
+              <details key={f.q} className="glow-highlight rounded-[14px] border border-line bg-paper px-5 py-4">
                 <summary className="cursor-pointer font-sub text-lg font-semibold">{f.q}</summary>
                 <p className="m-0 mt-3 text-muted">{f.a}</p>
               </details>

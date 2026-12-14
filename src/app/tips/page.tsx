@@ -16,7 +16,7 @@ export default function Tips() {
       {tips.length ? (
         <div className="mt-10 grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))]">
           {tips.map((t) => (
-            <Link key={t.slug} href={`/tips/${t.slug}/`} className="flex flex-col gap-2.5 rounded-2xl border border-line bg-surface p-6 text-ink hover:border-accent">
+            <Link key={t.slug} href={`/tips/${t.slug}/`} className="flex flex-col gap-2.5 glow-highlight rounded-2xl border border-line bg-surface p-6 text-ink hover:border-accent">
               <span className="text-[13px] leading-[18px] text-muted">{t.data.topic} · {formatDate(t.data.date)}</span>
               <span className="font-sub text-xl font-semibold leading-[26px]">{t.title}</span>
               {t.data.summary && <span className="text-muted">{t.data.summary}</span>}
