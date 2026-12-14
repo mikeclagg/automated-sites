@@ -22,7 +22,7 @@ export default async function Product({ params }: Props) {
   const d = p.data;
   const store = getSite().modules.store;
   const bundle = getProducts().find((x) => x.data.category === "bundles" && x.data.featured && x.slug !== p.slug);
-  const card = "rounded-2xl border border-line p-[22px]";
+  const card = "glow-highlight rounded-2xl border border-line p-[22px]";
 
   return (
     <>
@@ -58,9 +58,9 @@ export default async function Product({ params }: Props) {
           </div>
           {d.heroPlaceholder !== undefined || d.heroVideo ? (
             d.heroVideo ? (
-              <video src={d.heroVideo} controls playsInline preload="metadata" className="mx-auto aspect-[9/16] w-[340px] max-w-full flex-[0_1_340px] rounded-[18px] border border-line bg-surface" />
+              <video src={d.heroVideo} controls playsInline preload="metadata" className="mx-auto aspect-[9/16] w-[340px] max-w-full flex-[0_1_340px] glow-highlight rounded-[18px] border border-line bg-surface" />
             ) : (
-              <div className="mx-auto flex aspect-[9/16] w-[340px] max-w-full flex-[0_1_340px] items-center justify-center rounded-[18px] border border-line bg-surface p-4 text-center text-muted">{d.heroPlaceholder}</div>
+              <div className="mx-auto flex aspect-[9/16] w-[340px] max-w-full flex-[0_1_340px] items-center justify-center glow-highlight rounded-[18px] border border-line bg-surface p-4 text-center text-muted">{d.heroPlaceholder}</div>
             )
           ) : null}
         </div>
@@ -107,11 +107,11 @@ export default async function Product({ params }: Props) {
             {d.samples.map((s: { label: string; image?: string }) =>
               s.image ? (
                 <figure key={s.label} className="m-0">
-                  <img src={s.image} alt={s.label} className="aspect-[4/3] w-full rounded-[18px] border border-line object-cover" />
+                  <img src={s.image} alt={s.label} className="aspect-[4/3] w-full glow-highlight rounded-[18px] border border-line object-cover" />
                   <figcaption className="mt-2 text-sm text-muted">{s.label}</figcaption>
                 </figure>
               ) : (
-                <div key={s.label} className="flex aspect-[4/3] w-full items-center justify-center rounded-[18px] border border-line bg-surface p-4 text-center text-muted">{s.label}</div>
+                <div key={s.label} className="flex aspect-[4/3] w-full items-center justify-center glow-highlight rounded-[18px] border border-line bg-surface p-4 text-center text-muted">{s.label}</div>
               ),
             )}
           </div>
@@ -124,7 +124,7 @@ export default async function Product({ params }: Props) {
             <h2 className="m-0 mb-3.5 text-[40px] leading-[44px]">What&apos;s in the zip</h2>
             {d.setup && <p className="m-0 text-muted">{d.setup}</p>}
           </div>
-          <pre className="m-0 min-w-0 flex-[1_1_480px] overflow-x-auto rounded-2xl border border-line bg-surface px-7 py-6 font-mono text-sm leading-6">{d.zip}</pre>
+          <pre className="m-0 min-w-0 flex-[1_1_480px] overflow-x-auto glow-highlight rounded-2xl border border-line bg-surface px-7 py-6 font-mono text-sm leading-6">{d.zip}</pre>
         </section>
       )}
 

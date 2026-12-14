@@ -8,7 +8,7 @@ type Props = { action: string; method?: string; field?: string; label: string; t
 export default function NewsletterForm({ action, method = "post", field = "email", label, thanks, id }: Props) {
   const [done, setDone] = useState(false);
   if (!action) {
-    return <p role="status" className="m-0 max-w-[520px] rounded-2xl border border-line bg-surface px-5 py-3.5 text-muted">Sign-ups open at launch.</p>;
+    return <p role="status" className="m-0 max-w-[520px] glow-highlight rounded-2xl border border-line bg-surface px-5 py-3.5 text-muted">Sign-ups open at launch.</p>;
   }
   if (done) {
     return <p role="status" className="m-0 max-w-[520px] rounded-2xl border border-accent bg-surface px-5 py-3.5">{thanks ?? "Thanks. Check your inbox."}</p>;

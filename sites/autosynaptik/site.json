@@ -20,7 +20,7 @@
       "paper": "#0b0319",
       "surface": "#1b0c33",
       "muted": "#b8a6d9",
-      "line": "#2a1050",
+      "line": "var(--c-highlight)",
       "accent": "#2de2f0",
       "accentInk": "#0b0319",
       "accentSoft": "#1b0c33",
