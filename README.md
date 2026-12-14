@@ -2,7 +2,7 @@
 
 One shared Next.js template that builds many small static websites. Each site is a folder in `sites/`. Shared code is in `src/` and `packages/`. A fix to the template reaches every site in one PR.
 
-Sites so far: **milleresq.com** (`sites/milleresq`, a law firm) and **autosynaptik.work** (`sites/autosynaptik`, a store using the store layout). Sites like hypedhorror.video and hypedscifi.space are next.
+Sites so far: **milleresq.com** (`sites/milleresq`, a law firm), **autosynaptik.work** (`sites/autosynaptik`, a store using the store layout) and **hypedscifi.space** (`sites/hypedscifi`, a daily news dispatch using the dispatch layout). hypedhorror.video and the other dispatch sites are next.
 
 ## How it fits together
 
@@ -36,13 +36,14 @@ Each site switches modules on in `site.json`:
 | `social` | Social links in the footer, plus social drafts and publishing (see [docs/social.md](docs/social.md)) |
 | `store` | `/shop/` with filters and FAQ, and `/shop/<slug>/` for each file in `content/products/` that has no `href` |
 | `tips` | `/tips/` and one page per file in `content/tips/` |
+| `history` | "This day in" calendar on the dispatch home page, from `history.json` |
 | `newsletter` | Email sign-up form (beehiiv) on the home page; set `action` to the provider's form URL |
 
 Routes for modules a site leaves off are removed from its build.
 
 ### Layouts
 
-`"layout": "store"` in `site.json` swaps the home page, header and footer for the store versions in `src/components/store/` (hero with email sign-up, proof strip, demo, packs, newsletter band). The default layout is the law-firm one. Fonts can be self-hosted with `theme.fontFaces` (files in the site's `public/fonts/`), and `theme.fonts.sub` sets the font for labels, buttons and card titles.
+`"layout": "store"` in `site.json` swaps the home page, header and footer for the store versions in `src/components/store/` (hero with email sign-up, proof strip, demo, packs, newsletter band). `"layout": "dispatch"` is the daily news look from hypedscifi.space (`src/components/dispatch/`, styles in `src/app/dispatch.css`): hero and ticker, the newest feed posts as cards with a link to their source, the `history` calendar, and On the radar and watchlist blocks, all written in `content/pages/home.md`. News can be imported with `npm run news:import` (see `sites/hypedscifi/README.md`), and `modules.feed.dispatchJson` also writes `/dispatch.json`. The default layout is the law-firm one. Fonts can be self-hosted with `theme.fontFaces` (files in the site's `public/fonts/`), and `theme.fonts.sub` sets the font for labels, buttons and card titles.
 
 ## Writing an update post
 

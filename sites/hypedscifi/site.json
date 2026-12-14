@@ -1,0 +1,136 @@
+{
+  "$comment": "Everything specific to hypedscifi.space lives in this folder. Shared code lives in src/ and packages/. Ported 2026-12-14 from the hand-built site in E:\\Downloads\\Documents\\HypedScifi\\site.",
+  "id": "hypedscifi",
+  "layout": "dispatch",
+  "name": "Hyped SciFi",
+  "shortName": "Hyped SciFi",
+  "domain": "hypedscifi.space",
+  "url": "https://hypedscifi.space",
+  "tagline": "Signal from tomorrow",
+  "description": "A sharp daily dispatch for people who love where science fiction is going, and remember how it got here.",
+  "shareDescription": "Signal from tomorrow: sci-fi movie news, this day in sci-fi, and a watchlist.",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "launched": true,
+  "theme": {
+    "preset": "dispatch",
+    "$palette": "HypedSciFi design system: deep teal night, neon cyan, ember.",
+    "colors": {
+      "ink": "#f0f8f8",
+      "paper": "#0c1819",
+      "surface": "#1b3739",
+      "muted": "#81abb1",
+      "line": "#4f949a",
+      "accent": "#2fe7e6",
+      "accentInk": "#1b3739",
+      "accentSoft": "#1b3739",
+      "highlight": "#f3916a",
+      "copper": "#834239"
+    },
+    "fonts": {
+      "heading": "'Delirium Neon', 'Arial Narrow', sans-serif",
+      "sub": "'Hacked', 'Arial Black', sans-serif",
+      "body": "'Skyline', Arial, sans-serif"
+    },
+    "fontFaces": [
+      {
+        "family": "Delirium Neon",
+        "src": "/fonts/delirium-neon.ttf"
+      },
+      {
+        "family": "Hacked",
+        "src": "/fonts/hacked.ttf"
+      },
+      {
+        "family": "Skyline",
+        "src": "/fonts/skyline.ttf"
+      }
+    ],
+    "radius": "0px",
+    "wordmark": {
+      "image": "/img/wordmark-plate.png",
+      "alt": "HYPEDSCIFI",
+      "width": 258,
+      "height": 48
+    },
+    "favicon": "/img/favicon.png",
+    "hero": {
+      "image": "/img/editorial.jpg",
+      "alt": "A concrete observatory on a cliff above a teal sea at dusk, a meteor streaking across the sky"
+    }
+  },
+  "nav": [
+    {
+      "label": "News",
+      "href": "/#news"
+    },
+    {
+      "label": "History",
+      "href": "/#history"
+    },
+    {
+      "label": "Videos",
+      "href": "/#videos"
+    },
+    {
+      "label": "Archive",
+      "href": "/updates/"
+    }
+  ],
+  "footer": {
+    "blurbHtml": "A daily dispatch from the edge of imagination. Follow <a href=\"https://x.com/HypedScifi\" rel=\"noopener\">@HypedScifi</a> on X. Hacked typeface: Creative Commons Attribution, <a href=\"https://www.fontspace.com/hacked-font-f28425\" rel=\"noopener\">via FontSpace</a>.",
+    "columns": []
+  },
+  "cta": {
+    "label": "Back to the signal",
+    "href": "/#top"
+  },
+  "modules": {
+    "feed": {
+      "enabled": true,
+      "title": "The news",
+      "eyebrow": "Past dispatches",
+      "intro": "This week at the movies: box office, streaming and the release-date fights worth watching.",
+      "homeCount": 12,
+      "dispatchJson": true,
+      "tags": {
+        "box-office": "Box Office",
+        "streaming": "Streaming",
+        "news": "News"
+      }
+    },
+    "history": {
+      "enabled": true,
+      "title": "This day in sci-fi",
+      "intro": "Every date is a coordinate. Pick one to find a real moment from the long, strange history of science fiction."
+    },
+    "social": {
+      "enabled": true,
+      "accounts": [
+        {
+          "network": "x",
+          "label": "X",
+          "url": "https://x.com/HypedScifi"
+        }
+      ]
+    }
+  },
+  "business": {
+    "schemaType": "NewsMediaOrganization",
+    "legalName": "Hyped SciFi",
+    "areaServed": [
+      "Worldwide"
+    ],
+    "address": {
+      "street": "",
+      "locality": "",
+      "region": "",
+      "postalCode": ""
+    },
+    "phone": "",
+    "email": ""
+  },
+  "legal": {
+    "footerNotice": "News summaries link to their original sources."
+  }
+}

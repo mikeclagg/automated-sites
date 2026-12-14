@@ -40,6 +40,30 @@ for (const [mod, paths] of Object.entries(routes)) {
 }
 if (!fs.existsSync(path.join(siteDir, "content/pages/about.md"))) fs.rmSync(path.join(out, "about"), { recursive: true, force: true });
 
+// Dispatch sites: also publish the news as /dispatch.json, the file the hand-built hypedscifi.space
+// and hypedhorror.video pages read, so anything still reading it keeps working.
+if (config.modules?.feed?.enabled && config.modules.feed.dispatchJson) {
+  const matter = (await import("gray-matter")).default;
+  const dir = path.join(siteDir, "content/updates");
+  const posts = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => ({ slug: f.slice(0, -3), ...matter(fs.readFileSync(path.join(dir, f), "utf8")) })) : [];
+  const ymd = (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v));
+  const items = posts
+    .filter((p) => !p.data.draft)
+    .map((p) => ({
+      id: p.slug,
+      headline: p.data.title,
+      summary: p.data.summary ?? "",
+      category: p.data.category ?? "News",
+      dispatch_date: ymd(p.data.date),
+      published_at: p.data.publishedAt ?? `${ymd(p.data.date)}T12:00:00Z`,
+      source_url: p.data.sources?.[0]?.url ?? "",
+      url: `${config.url}/updates/${p.slug}/`,
+    }))
+    .sort((a, b) => b.published_at.localeCompare(a.published_at));
+  const latest = items.map((i) => i.dispatch_date).sort().pop() ?? null;
+  fs.writeFileSync(path.join(out, "dispatch.json"), JSON.stringify({ dispatch_date: latest, news_items: items }, null, 2) + "\n");
+}
+
 fs.copyFileSync(path.join(root, "packages/hosting/.htaccess"), path.join(out, ".htaccess"));
 
 const dest = path.join(root, "dist", site);

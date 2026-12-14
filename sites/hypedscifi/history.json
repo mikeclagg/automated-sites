@@ -1,0 +1,91 @@
+{
+  "$comment": "This day in sci-fi. One entry per milestone; month and day pick the calendar date. Add source and url when you have them.",
+  "events": [
+    {
+      "month": 11,
+      "day": 23,
+      "year": 1963,
+      "title": "Doctor Who premieres on the BBC",
+      "text": "The first episode of Doctor Who aired on the BBC on November 23, 1963, the start of one of television’s longest-running science fiction series."
+    },
+    {
+      "month": 9,
+      "day": 8,
+      "year": 1966,
+      "title": "Star Trek begins its TV run",
+      "text": "Star Trek first aired on NBC on September 8, 1966, introducing the starship Enterprise to American television."
+    },
+    {
+      "month": 10,
+      "day": 4,
+      "year": 1957,
+      "title": "Sputnik 1 launches",
+      "text": "The Soviet Union launched Sputnik 1 on October 4, 1957, the first artificial satellite and the starting gun of the Space Age."
+    },
+    {
+      "month": 7,
+      "day": 20,
+      "year": 1969,
+      "title": "Apollo 11 lands on the Moon",
+      "text": "Apollo 11’s lunar module touched down on July 20, 1969. A real mission that science fiction had imagined for generations."
+    },
+    {
+      "month": 11,
+      "day": 16,
+      "year": 1977,
+      "title": "Close Encounters of the Third Kind premieres",
+      "text": "Steven Spielberg’s Close Encounters of the Third Kind premiered on November 16, 1977."
+    },
+    {
+      "month": 5,
+      "day": 25,
+      "year": 1977,
+      "title": "Star Wars opens",
+      "text": "Star Wars opened in U.S. theaters on May 25, 1977."
+    },
+    {
+      "month": 5,
+      "day": 25,
+      "year": 1979,
+      "title": "Alien reaches theaters",
+      "text": "Ridley Scott’s Alien opened in U.S. theaters on May 25, 1979."
+    },
+    {
+      "month": 6,
+      "day": 11,
+      "year": 1982,
+      "title": "E.T. the Extra-Terrestrial opens",
+      "text": "E.T. the Extra-Terrestrial opened in U.S. theaters on June 11, 1982."
+    },
+    {
+      "month": 6,
+      "day": 25,
+      "year": 1982,
+      "title": "Blade Runner reaches theaters",
+      "text": "Ridley Scott’s Blade Runner opened in U.S. theaters on June 25, 1982. Its rain-soaked Los Angeles became one of cinema’s most influential futures.",
+      "source": "AFI Catalog",
+      "url": "https://catalog.afi.com/Catalog/moviedetails/56944"
+    },
+    {
+      "month": 10,
+      "day": 26,
+      "year": 1984,
+      "title": "The Terminator arrives",
+      "text": "James Cameron’s The Terminator opened in U.S. theaters on October 26, 1984."
+    },
+    {
+      "month": 7,
+      "day": 3,
+      "year": 1985,
+      "title": "Back to the Future opens",
+      "text": "Back to the Future opened in U.S. theaters on July 3, 1985."
+    },
+    {
+      "month": 3,
+      "day": 31,
+      "year": 1999,
+      "title": "The Matrix opens",
+      "text": "The Matrix opened in U.S. theaters on March 31, 1999."
+    }
+  ]
+}
