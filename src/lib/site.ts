@@ -7,8 +7,14 @@ import { marked } from "marked";
 
 export type NavLink = { label: string; href: string };
 export type CaseType = { value: string; label: string; route: string };
+export type FooterColumn = { title: string; links: NavLink[] };
+export type FaqItem = { q: string; a: string };
 export type SiteConfig = {
   id: string;
+  /** "store" swaps the home page, header and footer for the shop layout (src/components/store). */
+  layout?: "default" | "store";
+  /** The site name split in two for a two-color wordmark, such as ["Auto", "Synaptik"]. */
+  brandParts?: [string, string];
   name: string;
   shortName: string;
   domain: string;
@@ -19,11 +25,14 @@ export type SiteConfig = {
   timezone: string;
   theme: {
     colors: Record<string, string>;
-    fonts: { heading: string; body: string };
+    fonts: { heading: string; body: string; sub?: string };
+    /** Font files in the site's public/ folder, written as @font-face rules. */
+    fontFaces?: { family: string; src: string; weight?: string }[];
     radius: string;
     hero?: { image: string; alt: string };
   };
   nav: NavLink[];
+  footer?: { blurb?: string; columns: FooterColumn[] };
   cta?: NavLink;
   modules: {
     practiceAreas?: { enabled: boolean; title: string };
@@ -31,6 +40,9 @@ export type SiteConfig = {
     calendar?: { enabled: boolean; title: string; intro: string };
     contact?: { enabled: boolean; title: string; endpoint: string; caseTypes: CaseType[] };
     social?: { enabled: boolean; accounts: { network: string; label: string; url: string }[] };
+    store?: { enabled: boolean; title: string; intro: string; checkoutNote?: string; filters?: { id: string; label: string; includes?: string[] }[]; faq?: FaqItem[] };
+    tips?: { enabled: boolean; title: string; intro: string };
+    newsletter?: { enabled: boolean; action: string; method?: string; field?: string; title: string; text: string; starterNote?: string; thanks?: string };
   };
   referral?: { name: string; url: string; phone: string; email: string };
   business: {
@@ -104,6 +116,19 @@ export function getUpdates(): Entry[] {
 
 export function getPracticeAreas(): Entry[] {
   return getCollection("practice").sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+}
+
+export function getProducts(): Entry[] {
+  return getCollection("products").sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+}
+
+/** A product gets its own page at /shop/<slug>/ unless it only links elsewhere (href). */
+export function productHref(p: Entry) {
+  return p.data.href ?? `/shop/${p.slug}/`;
+}
+
+export function getTips(): Entry[] {
+  return getCollection("tips").sort((a, b) => String(b.data.date).localeCompare(String(a.data.date)));
 }
 
 export type CalendarEvent = { date: string; title: string; tags: string[]; url: string; internal: boolean };

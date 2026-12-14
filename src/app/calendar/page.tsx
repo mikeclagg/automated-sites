@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getSite, getCalendar, formatDate } from "@/lib/site";
 import PageHeader from "@/components/PageHeader";
@@ -6,6 +7,7 @@ import Tag from "@/components/Tag";
 export const metadata = { title: "Key dates" };
 
 export default function Calendar() {
+  if (!getSite().modules.calendar?.enabled) notFound();
   const cal = getSite().modules.calendar!;
   const events = getCalendar();
   const months = new Map<string, typeof events>();

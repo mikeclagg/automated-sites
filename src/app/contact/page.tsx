@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { getSite } from "@/lib/site";
 import PageHeader from "@/components/PageHeader";
 import ContactForm from "@/components/ContactForm";
@@ -6,6 +7,7 @@ export const metadata = { title: "Request a consultation" };
 
 export default function Contact() {
   const site = getSite();
+  if (!site.modules.contact?.enabled) notFound();
   const c = site.modules.contact!;
   const b = site.business;
   return (

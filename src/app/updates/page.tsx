@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { getSite, getUpdates } from "@/lib/site";
 import PageHeader from "@/components/PageHeader";
 import UpdateCard from "@/components/UpdateCard";
@@ -6,6 +7,7 @@ import Tag from "@/components/Tag";
 export const metadata = { title: "Arizona law updates" };
 
 export default function Updates() {
+  if (!getSite().modules.feed?.enabled) notFound();
   const feed = getSite().modules.feed!;
   const updates = getUpdates();
   return (
