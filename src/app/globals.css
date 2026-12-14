@@ -41,7 +41,8 @@
 .palette-band { height: 4px; background: linear-gradient(90deg, var(--c-highlight, var(--c-accent)) 0 33.3%, var(--c-accent) 33.3% 66.6%, var(--c-copper, var(--c-accent)) 66.6%); }
 
 /* Store layout (layout: "store" in site.json): neon glows from the site's accent colors. */
-.layout-store h1, .layout-store h2 { font-weight: 400; letter-spacing: 0; }
+.layout-store h1, .layout-store h2 { font-weight: 400; }
+.layout-store :is(h1, h2, h3):not(.font-sub), .layout-store .font-heading { letter-spacing: 5px; }
 .glow-text { text-shadow: 0 0 18px color-mix(in srgb, var(--c-accent) 45%, transparent); }
 .glow-accent { box-shadow: 0 0 40px color-mix(in srgb, var(--c-accent) 25%, transparent); }
 .glow-accent-strong { box-shadow: 0 0 24px color-mix(in srgb, var(--c-accent) 45%, transparent); }
