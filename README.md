@@ -2,7 +2,7 @@
 
 One shared Next.js template that builds many small static websites. Each site is a folder in `sites/`. Shared code is in `src/` and `packages/`. A fix to the template reaches every site in one PR.
 
-Sites so far: **milleresq.com** (`sites/milleresq`, a law firm) and **autosynaptik.com** (`sites/autosynaptik`, a store using the store layout). Sites like hypedhorror.video and hypedscifi.space are next.
+Sites so far: **milleresq.com** (`sites/milleresq`, a law firm) and **autosynaptik.work** (`sites/autosynaptik`, a store using the store layout). Sites like hypedhorror.video and hypedscifi.space are next.
 
 ## How it fits together
 

@@ -6,7 +6,7 @@ A site is deployed only once its `DEPLOY_PATH_<SITE>` secret exists, so adding a
 
 ## Secrets
 
-Each site needs only its own `DEPLOY_PATH_<SITE>` when it lives on the same cPanel account as the others (for example `DEPLOY_PATH_AUTOSYNAPTIK` for autosynaptik.com).
+Each site needs only its own `DEPLOY_PATH_<SITE>` when it lives on the same cPanel account as the others (for example `DEPLOY_PATH_AUTOSYNAPTIK` for autosynaptik.work).
 
 Add these under **Settings → Secrets and variables → Actions → New repository secret**. `<SITE>` is the folder name in capitals, with `-` as `_` (milleresq → `MILLERESQ`).
 
