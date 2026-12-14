@@ -21,6 +21,25 @@ if (config.modules?.contact?.enabled) {
   fs.writeFileSync(path.join(out, "contact-config.php"), php);
 }
 
+// Every route in src/app is built for every site. Remove the ones this site has switched off,
+// so a store doesn't ship an empty practice-areas page and a law site doesn't ship a shop.
+const routes = {
+  practiceAreas: ["practice-areas"],
+  feed: ["updates", "rss.xml"],
+  calendar: ["calendar"],
+  contact: ["contact"],
+  store: ["shop"],
+  tips: ["tips"],
+};
+for (const [mod, paths] of Object.entries(routes)) {
+  if (config.modules?.[mod]?.enabled) continue;
+  for (const p of paths) {
+    fs.rmSync(path.join(out, p), { recursive: true, force: true });
+    fs.rmSync(path.join(out, `${p}.txt`), { force: true });
+  }
+}
+if (!fs.existsSync(path.join(siteDir, "content/pages/about.md"))) fs.rmSync(path.join(out, "about"), { recursive: true, force: true });
+
 fs.copyFileSync(path.join(root, "packages/hosting/.htaccess"), path.join(out, ".htaccess"));
 
 const dest = path.join(root, "dist", site);

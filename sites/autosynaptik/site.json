@@ -1,0 +1,111 @@
+{
+  "$comment": "Everything specific to autosynaptik.com lives in this folder. Shared code lives in src/ and packages/. Built from the 'AutoSynaptik website design' canvas.",
+  "id": "autosynaptik",
+  "layout": "store",
+  "name": "AutoSynaptik",
+  "shortName": "AutoSynaptik",
+  "brandParts": ["Auto", "Synaptik"],
+  "domain": "autosynaptik.com",
+  "url": "https://autosynaptik.com",
+  "tagline": "Tested prompts and Agent Skills for Claude",
+  "description": "Finished, tested Claude workflows for creators and small businesses: Agent Skills, prompts, guides and the real outputs they made.",
+  "locale": "en-US",
+  "timezone": "America/Phoenix",
+  "launched": false,
+  "theme": {
+    "preset": "neon",
+    "$palette": "AutoSynaptik Design System: deep purple night, neon cyan, magenta.",
+    "colors": {
+      "ink": "#f4eeff",
+      "paper": "#0b0319",
+      "surface": "#1b0c33",
+      "muted": "#b8a6d9",
+      "line": "#2a1050",
+      "accent": "#2de2f0",
+      "accentInk": "#0b0319",
+      "accentSoft": "#1b0c33",
+      "highlight": "#ff2d95"
+    },
+    "fonts": {
+      "heading": "'might', system-ui, sans-serif",
+      "sub": "'quicksand', system-ui, sans-serif",
+      "body": "'skyline', system-ui, sans-serif"
+    },
+    "fontFaces": [
+      { "family": "might", "src": "/fonts/might.ttf" },
+      { "family": "quicksand", "src": "/fonts/quicksand.ttf", "weight": "300 700" },
+      { "family": "skyline", "src": "/fonts/skyline.ttf" }
+    ],
+    "radius": "20px",
+    "hero": {
+      "image": "/hero.jpg",
+      "alt": "A neon brain wired with circuit traces, glowing over a dark city skyline"
+    }
+  },
+  "nav": [
+    { "label": "Shop", "href": "/shop/" },
+    { "label": "Tips", "href": "/tips/" },
+    { "label": "About", "href": "/#about" },
+    { "label": "FAQ", "href": "/shop/#faq" }
+  ],
+  "cta": { "label": "Free starter pack", "href": "/#starter" },
+  "footer": {
+    "blurb": "Tested Claude workflows for creators and small businesses.",
+    "columns": [
+      { "title": "Store", "links": [ { "label": "Shop", "href": "/shop/" }, { "label": "Free starter pack", "href": "/#starter" }, { "label": "Tips", "href": "/tips/" } ] },
+      { "title": "Help", "links": [ { "label": "FAQ", "href": "/shop/#faq" }, { "label": "License and refunds", "href": "/legal/license/" }, { "label": "Terms", "href": "/legal/terms/" }, { "label": "Privacy", "href": "/legal/privacy/" } ] }
+    ]
+  },
+  "modules": {
+    "store": {
+      "enabled": true,
+      "title": "Finished workflows, priced as packs",
+      "intro": "Each pack is a zip of tested Agent Skills and prompts, a short guide and the real outputs they made. One-time payment, free updates, 7-day refund.",
+      "checkoutNote": "Secure checkout by Polar. One-time payment, free updates, 7-day refund.",
+      "filters": [
+        { "id": "all", "label": "All" },
+        { "id": "creators", "label": "Creators", "includes": ["creators", "free"] },
+        { "id": "business", "label": "Small business" },
+        { "id": "bundles", "label": "Bundles" }
+      ],
+      "faq": [
+        { "q": "What can I do with a pack?", "a": "Use it for your own work and your own business, as often as you like. Please don't resell or repost the files." },
+        { "q": "What if it isn't for me?", "a": "Ask within 7 days for a full refund. No questions." },
+        { "q": "How do updates work?", "a": "When Claude changes, items are re-tested and re-dated. Buyers get the new zip by email at no charge." },
+        { "q": "Which Claude plan do I need?", "a": "[CONFIRM: the plan each pack is tested on, and whether Agent Skills need a paid plan.]" },
+        { "q": "Is this made by Anthropic?", "a": "No. AutoSynaptik is an independent store and isn't affiliated with or endorsed by Anthropic." }
+      ]
+    },
+    "tips": {
+      "enabled": true,
+      "title": "Free tips",
+      "intro": "Short, tested Claude tips for creators and small businesses. One new tip a week by email."
+    },
+    "newsletter": {
+      "enabled": true,
+      "$action": "The beehiiv subscribe form URL. Empty until the publication exists; the form then says sign-ups open at launch.",
+      "action": "",
+      "method": "post",
+      "field": "email",
+      "title": "One tested workflow a week",
+      "text": "The week's best tips, one free prompt, and what I'm automating next. Free.",
+      "starterNote": "10 tested prompts and one Agent Skill, free. Weekly tips by email. Unsubscribe anytime.",
+      "thanks": "You're in. Check your inbox for the starter pack and your first weekly tip."
+    },
+    "social": {
+      "enabled": true,
+      "accounts": []
+    }
+  },
+  "business": {
+    "schemaType": "OnlineStore",
+    "legalName": "AutoSynaptik",
+    "areaServed": ["Worldwide"],
+    "address": { "street": "", "locality": "", "region": "", "postalCode": "" },
+    "phone": "",
+    "email": ""
+  },
+  "legal": {
+    "footerNotice": "Not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic, PBC."
+  }
+}

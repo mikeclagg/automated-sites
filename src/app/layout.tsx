@@ -3,6 +3,8 @@ import "./globals.css";
 import { getSite, absoluteUrl } from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import StoreHeader from "@/components/store/StoreHeader";
+import StoreFooter from "@/components/store/StoreFooter";
 
 const site = getSite();
 
@@ -17,8 +19,14 @@ export const metadata: Metadata = {
 
 function themeCss() {
   const vars = Object.entries(site.theme.colors).map(([k, v]) => `--c-${k}:${v};`).join("");
-  return `:root{${vars}--f-heading:${site.theme.fonts.heading};--f-body:${site.theme.fonts.body};--radius:${site.theme.radius};}`;
+  const { heading, body, sub } = site.theme.fonts;
+  const faces = (site.theme.fontFaces ?? [])
+    .map((f) => `@font-face{font-family:"${f.family}";src:url("${f.src}");font-display:swap;${f.weight ? `font-weight:${f.weight};` : ""}}`)
+    .join("");
+  return `${faces}:root{${vars}--f-heading:${heading};--f-body:${body};--f-sub:${sub ?? body};--radius:${site.theme.radius};}`;
 }
+
+const isStore = site.layout === "store";
 
 function jsonLd() {
   const b = site.business;
@@ -32,7 +40,7 @@ function jsonLd() {
     areaServed: b.areaServed,
     telephone: b.phone || undefined,
     email: b.email || undefined,
-    address: { "@type": "PostalAddress", streetAddress: b.address.street || undefined, addressLocality: b.address.locality || undefined, addressRegion: b.address.region, postalCode: b.address.postalCode || undefined, addressCountry: "US" },
+    address: b.address.region ? { "@type": "PostalAddress", streetAddress: b.address.street || undefined, addressLocality: b.address.locality || undefined, addressRegion: b.address.region, postalCode: b.address.postalCode || undefined, addressCountry: "US" } : undefined,
     ...(b.attorney ? { employee: { "@type": "Person", name: b.attorney, jobTitle: "Attorney", image: b.attorneyPhoto ? absoluteUrl(b.attorneyPhoto) : undefined } } : {}),
   };
 }
@@ -44,11 +52,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <style dangerouslySetInnerHTML={{ __html: themeCss() }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()) }} />
       </head>
-      <body className="min-h-screen flex flex-col">
+      <body className={`min-h-screen flex flex-col${isStore ? " layout-store" : ""}`}>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:p-2 focus:bg-surface">Skip to content</a>
-        <Header />
+        {isStore ? <StoreHeader /> : <Header />}
         <main id="main" className="flex-1">{children}</main>
-        <Footer />
+        {isStore ? <StoreFooter /> : <Footer />}
       </body>
     </html>
   );

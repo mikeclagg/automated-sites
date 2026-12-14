@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getSite, getEntry, getPracticeAreas, getUpdates, getCalendar, formatDate } from "@/lib/site";
 import UpdateCard from "@/components/UpdateCard";
+import StoreHome from "@/components/store/StoreHome";
 
 // Stretch the last card so the grid has no empty cells (2 columns on tablets, 3 on desktops).
 function fillLastRow(i: number, n: number) {
@@ -12,6 +13,7 @@ function fillLastRow(i: number, n: number) {
 
 export default function Home() {
   const site = getSite();
+  if (site.layout === "store") return <StoreHome />;
   const home = getEntry("pages", "home");
   const practice = site.modules.practiceAreas?.enabled ? getPracticeAreas() : [];
   const updates = site.modules.feed?.enabled ? getUpdates().slice(0, 3) : [];

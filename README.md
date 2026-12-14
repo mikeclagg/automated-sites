@@ -2,7 +2,7 @@
 
 One shared Next.js template that builds many small static websites. Each site is a folder in `sites/`. Shared code is in `src/` and `packages/`. A fix to the template reaches every site in one PR.
 
-The first site is **milleresq.com** (`sites/milleresq`). Sites like hypedhorror.video and hypedscifi.space are next.
+Sites so far: **milleresq.com** (`sites/milleresq`, a law firm) and **autosynaptik.com** (`sites/autosynaptik`, a store using the store layout). Sites like hypedhorror.video and hypedscifi.space are next.
 
 ## How it fits together
 
@@ -34,6 +34,15 @@ Each site switches modules on in `site.json`:
 | `calendar` | `/calendar/`, built from post `effective` dates plus `calendar.json` |
 | `contact` | `/contact/` and `contact.php`, routing each case type to an address |
 | `social` | Social links in the footer, plus social drafts and publishing (see [docs/social.md](docs/social.md)) |
+| `store` | `/shop/` with filters and FAQ, and `/shop/<slug>/` for each file in `content/products/` that has no `href` |
+| `tips` | `/tips/` and one page per file in `content/tips/` |
+| `newsletter` | Email sign-up form (beehiiv) on the home page; set `action` to the provider's form URL |
+
+Routes for modules a site leaves off are removed from its build.
+
+### Layouts
+
+`"layout": "store"` in `site.json` swaps the home page, header and footer for the store versions in `src/components/store/` (hero with email sign-up, proof strip, demo, packs, newsletter band). The default layout is the law-firm one. Fonts can be self-hosted with `theme.fontFaces` (files in the site's `public/fonts/`), and `theme.fonts.sub` sets the font for labels, buttons and card titles.
 
 ## Writing an update post
 

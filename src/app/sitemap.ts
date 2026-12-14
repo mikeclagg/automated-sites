@@ -1,11 +1,17 @@
 import type { MetadataRoute } from "next";
-import { getSite, getUpdates, getPracticeAreas, absoluteUrl } from "@/lib/site";
+import fs from "node:fs";
+import path from "node:path";
+import { getSite, getUpdates, getPracticeAreas, getProducts, getTips, getCollection, absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const m = getSite().modules;
-  const paths = ["/", "/about/", "/legal/disclaimer/", "/legal/privacy/"];
+  const site = getSite();
+  const paths = ["/", ...getCollection("legal").map((e) => `/legal/${e.slug}/`)];
+  if (fs.existsSync(path.join(process.cwd(), "sites", process.env.SITE || site.id, "content/pages/about.md"))) paths.push("/about/");
+  if (m.store?.enabled) paths.push("/shop/", ...getProducts().filter((p) => !p.data.href).map((p) => `/shop/${p.slug}/`));
+  if (m.tips?.enabled) paths.push("/tips/", ...getTips().map((t) => `/tips/${t.slug}/`));
   if (m.contact?.enabled) paths.push("/contact/");
   if (m.calendar?.enabled) paths.push("/calendar/");
   if (m.practiceAreas?.enabled) paths.push("/practice-areas/", ...getPracticeAreas().map((p) => `/practice-areas/${p.slug}/`));
