@@ -9,7 +9,7 @@
   "description": "Meghan Miller, Esq. helps Arizona families with wills, probate, estates, and contracts, and tracks Arizona court rule changes in plain language.",
   "locale": "en-US",
   "timezone": "America/Phoenix",
-  "launched": false,
+  "launched": true,
   "theme": {
     "preset": "editorial",
     "$palette": "Arizona flag: gold, red, copper, and navy, with cream for section backgrounds.",
