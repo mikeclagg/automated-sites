@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./dispatch.css";
 import { getSite, absoluteUrl } from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StoreHeader from "@/components/store/StoreHeader";
 import StoreFooter from "@/components/store/StoreFooter";
+import DispatchHeader from "@/components/dispatch/DispatchHeader";
+import DispatchFooter from "@/components/dispatch/DispatchFooter";
 
 const site = getSite();
 
@@ -12,7 +15,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} | ${site.tagline}`, template: `%s | ${site.name}` },
   description: site.description,
-  openGraph: { siteName: site.name, type: "website", locale: site.locale.replace("-", "_"), images: site.theme.hero ? [site.theme.hero.image] : [] },
+  icons: site.theme.favicon ? { icon: site.theme.favicon } : undefined,
+  openGraph: { siteName: site.name, description: site.shareDescription ?? site.description, type: "website", locale: site.locale.replace("-", "_"), images: site.theme.hero ? [site.theme.hero.image] : [] },
   twitter: { card: "summary_large_image" },
   alternates: site.modules.feed?.enabled ? { types: { "application/rss+xml": "/rss.xml" } } : undefined,
 };
@@ -27,6 +31,7 @@ function themeCss() {
 }
 
 const isStore = site.layout === "store";
+const isDispatch = site.layout === "dispatch";
 
 function jsonLd() {
   const b = site.business;
@@ -49,14 +54,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang={site.locale.split("-")[0]}>
       <head>
+        <meta name="theme-color" content={site.theme.colors.paper} />
         <style dangerouslySetInnerHTML={{ __html: themeCss() }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()) }} />
       </head>
-      <body className={`min-h-screen flex flex-col${isStore ? " layout-store" : ""}`}>
+      <body className={`min-h-screen flex flex-col${isStore ? " layout-store" : ""}${isDispatch ? " layout-dispatch" : ""}`}>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:p-2 focus:bg-surface">Skip to content</a>
-        {isStore ? <StoreHeader /> : <Header />}
+        {isStore ? <StoreHeader /> : isDispatch ? <DispatchHeader /> : <Header />}
         <main id="main" className="flex-1">{children}</main>
-        {isStore ? <StoreFooter /> : <Footer />}
+        {isStore ? <StoreFooter /> : isDispatch ? <DispatchFooter /> : <Footer />}
       </body>
     </html>
   );

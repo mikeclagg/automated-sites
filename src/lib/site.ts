@@ -11,8 +11,9 @@ export type FooterColumn = { title: string; links: NavLink[] };
 export type FaqItem = { q: string; a: string };
 export type SiteConfig = {
   id: string;
-  /** "store" swaps the home page, header and footer for the shop layout (src/components/store). */
-  layout?: "default" | "store";
+  /** "store" swaps the home page, header and footer for the shop layout (src/components/store);
+   *  "dispatch" for the daily news layout (src/components/dispatch). */
+  layout?: "default" | "store" | "dispatch";
   /** The site name split in two for a two-color wordmark, such as ["Auto", "Synaptik"]. */
   brandParts?: [string, string];
   name: string;
@@ -21,6 +22,8 @@ export type SiteConfig = {
   url: string;
   tagline: string;
   description: string;
+  /** Optional shorter text for link previews (Open Graph); description is used when it's missing. */
+  shareDescription?: string;
   locale: string;
   timezone: string;
   theme: {
@@ -30,13 +33,20 @@ export type SiteConfig = {
     fontFaces?: { family: string; src: string; weight?: string }[];
     radius: string;
     hero?: { image: string; alt: string };
+    /** An image wordmark for the header, in place of the site name as text. */
+    wordmark?: { image: string; alt: string; width: number; height: number };
+    favicon?: string;
   };
   nav: NavLink[];
-  footer?: { blurb?: string; columns: FooterColumn[] };
+  /** blurbHtml: the blurb with links, used by the dispatch footer. */
+  footer?: { blurb?: string; blurbHtml?: string; columns: FooterColumn[] };
   cta?: NavLink;
   modules: {
     practiceAreas?: { enabled: boolean; title: string };
-    feed?: { enabled: boolean; title: string; intro: string; tags: Record<string, string> };
+    /** homeCount: posts on the dispatch home page. dispatchJson: also write /dispatch.json (the old hypedscifi/hypedhorror news file). */
+    feed?: { enabled: boolean; title: string; intro: string; eyebrow?: string; tags: Record<string, string>; homeCount?: number; dispatchJson?: boolean };
+    /** "This day in" calendar on the dispatch home page, from sites/<site>/history.json. */
+    history?: { enabled: boolean; title: string; intro: string };
     calendar?: { enabled: boolean; title: string; intro: string };
     contact?: { enabled: boolean; title: string; endpoint: string; caseTypes: CaseType[] };
     social?: { enabled: boolean; accounts: { network: string; label: string; url: string }[] };
@@ -110,8 +120,17 @@ export function getEntry(name: string, slug: string): Entry | null {
   return e;
 }
 
+/** Newest first. Posts on the same day are ordered by publishedAt (a full timestamp) when they have one. */
 export function getUpdates(): Entry[] {
-  return getCollection("updates").sort((a, b) => String(b.data.date).localeCompare(String(a.data.date)));
+  const key = (e: Entry) => `${e.data.date}|${e.data.publishedAt ?? ""}`;
+  return getCollection("updates").sort((a, b) => key(b).localeCompare(key(a)));
+}
+
+export type HistoryEvent = { month: number; day: number; year: number; title: string; text: string; source?: string; url?: string };
+export function getHistory(): HistoryEvent[] {
+  const file = path.join(siteDir, "history.json");
+  if (!fs.existsSync(file)) return [];
+  return JSON.parse(fs.readFileSync(file, "utf8")).events ?? [];
 }
 
 export function getPracticeAreas(): Entry[] {

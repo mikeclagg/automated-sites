@@ -38,7 +38,7 @@ The host, user, key, port and known hosts are shared by every site on the same c
 
 ## What the deploy changes on the server
 
-rsync makes the document root match the build. Pages that no longer exist are removed, but these are never touched: `cgi-bin/`, `.well-known/` (used by AutoSSL), `error_log`, `.user.ini`, `php.ini` and `.htpasswd`. Use a dry run first if the document root holds anything else you want to keep.
+rsync makes the document root match the build. Pages that no longer exist are removed, but these are never touched: `cgi-bin/`, `.well-known/` (used by AutoSSL), `error_log`, `.user.ini`, `php.ini`, `.htpasswd` and `.ftpquota` (cPanel's FTP quota counter). Use a dry run first if the document root holds anything else you want to keep.
 
 After copying, the workflow checks that `https://<domain>/` answers. Until DNS and SSL are set up that check only warns.
 
