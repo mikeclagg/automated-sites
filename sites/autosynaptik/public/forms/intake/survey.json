@@ -1,0 +1,76 @@
+{
+  "id": "ai-migration-intake",
+  "version": 1,
+  "title": "AI migration intake survey",
+  "subtitle": "ChatGPT to Claude",
+  "intro": "About 15 minutes. It tells us which Claude connectors and setup fit your practice, and feeds your migration prompts and cutover checklist.",
+  "confidentiality": "Do not enter client names, case details, or privileged information. This survey is about your tools, not your cases.",
+  "storageNote": "Your answers stay in this browser. Nothing is sent to a server. Download them at the end and send the file to us when you are ready.",
+  "sections": [
+    {
+      "id": "practice", "title": "A. About the practice",
+      "questions": [
+        { "id": "practice_type", "type": "S", "label": "Practice type", "options": ["Solo", "Small firm (2-10)", "Mid firm", "In-house", "Other"], "other": true },
+        { "id": "num_users", "type": "T", "label": "Number of people who will use Claude" },
+        { "id": "practice_areas", "type": "M", "label": "Practice areas", "options": ["Family", "Criminal", "Civil litigation", "Estate", "Immigration", "Business", "Other"], "other": true },
+        { "id": "jurisdictions", "type": "T", "label": "Jurisdictions and courts filed in" },
+        { "id": "staff_shared", "type": "Y", "label": "Do you have staff who need access to the same case files?" }
+      ]
+    },
+    {
+      "id": "software", "title": "B. Office software",
+      "questions": [
+        { "id": "email", "type": "S", "label": "Email", "options": ["Outlook / Microsoft 365", "Gmail / Google Workspace", "Other IMAP", "Other"], "other": true },
+        { "id": "calendar", "type": "S", "label": "Calendar", "options": ["Outlook", "Google Calendar", "Apple", "Other"], "other": true },
+        { "id": "word_processing", "type": "M", "label": "Word processing", "options": ["Microsoft Word", "WordPerfect", "Google Docs", "Other"], "other": true },
+        { "id": "file_storage", "type": "M", "label": "File storage", "options": ["OneDrive", "SharePoint", "Google Drive", "Dropbox", "Local or network drive", "Other"], "other": true },
+        { "id": "case_software", "type": "S", "label": "Practice or case management software, if any", "options": ["Clio", "MyCase", "PracticePanther", "Smokeball", "Filevine", "None", "Other"], "other": true },
+        { "id": "doc_tools", "type": "M", "label": "Document management or e-filing tools", "help": "Include the names of your court e-filing portals.", "options": ["Court e-filing portal", "DocuSign", "Adobe Acrobat", "Other"], "other": true },
+        { "id": "billing", "type": "S", "label": "Billing and time tracking", "options": ["Built into case software", "QuickBooks", "Spreadsheet", "Other"], "other": true },
+        { "id": "devices", "type": "M", "label": "Operating system and devices", "options": ["Windows", "Mac", "iPhone", "Android", "iPad"] },
+        { "id": "source_of_truth", "type": "L", "label": "Which of these is the \"source of truth\" for each case?" }
+      ]
+    },
+    {
+      "id": "ai_use", "title": "C. Current AI use",
+      "questions": [
+        { "id": "ai_tools_paid", "type": "T", "label": "Which AI tools do you pay for today, and what plan?" },
+        { "id": "chatgpt_projects", "type": "T", "label": "How many ChatGPT projects and Custom GPTs do you have?" },
+        { "id": "top_uses", "type": "L", "label": "Top five things you use ChatGPT for" },
+        { "id": "memory_reliance", "type": "S", "label": "Do you rely on ChatGPT memory or custom instructions?", "options": ["Heavily", "A little", "No"] },
+        { "id": "export_date", "type": "T", "label": "Can you export your ChatGPT data (Settings, Data controls, Export)? Date requested" },
+        { "id": "uploaded_files", "type": "Y", "label": "Any files uploaded into ChatGPT projects you still need?", "detail": { "label": "Which files or projects?", "when": "yes" } },
+        { "id": "integrations", "type": "T", "label": "Any plugins, connectors or integrations in ChatGPT you depend on?" }
+      ]
+    },
+    {
+      "id": "caseload", "title": "D. Case load and dossiers",
+      "questions": [
+        { "id": "active_matters", "type": "T", "label": "Approximate number of active matters" },
+        { "id": "closed_matters", "type": "T", "label": "Closed matters you still reference" },
+        { "id": "matter_naming", "type": "T", "label": "How are matters numbered or named today?" },
+        { "id": "dossier_contents", "type": "M", "label": "What belongs in a case dossier for you?", "options": ["Pleadings", "Briefs", "Filings", "Correspondence", "Discovery", "Evidence index", "Deadlines", "Billing notes", "Client communications", "Research memos"], "other": true },
+        { "id": "deadlines", "type": "S", "label": "Where do deadlines live today?", "options": ["Calendar", "Case software", "Paper", "Spreadsheet"], "other": true },
+        { "id": "time_sinks", "type": "L", "label": "Biggest time sinks you want Claude to take on" }
+      ]
+    },
+    {
+      "id": "compliance", "title": "E. Confidentiality and compliance",
+      "questions": [
+        { "id": "ethics_rules", "type": "T", "label": "Applicable ethics rules or bar guidance you follow on AI use" },
+        { "id": "ai_restrictions", "type": "S", "label": "Do any clients or courts restrict AI use or require disclosure?", "options": ["Yes", "No", "Not sure"], "detail": { "label": "Tell us which, in general terms (no client names)" } },
+        { "id": "connector_comfort", "type": "S", "label": "Are you comfortable with cloud connectors reading email and files?", "options": ["Yes", "Only specific folders", "No"] },
+        { "id": "retention", "type": "L", "label": "Required retention and deletion practices" }
+      ]
+    },
+    {
+      "id": "success", "title": "F. Success and timing",
+      "questions": [
+        { "id": "cancel_date", "type": "T", "label": "Target date to cancel the other AI subscription" },
+        { "id": "trust", "type": "L", "label": "What would make you trust Claude enough to cancel?" },
+        { "id": "comfort", "type": "S", "label": "Technical comfort level", "options": ["Low", "Medium", "High"] },
+        { "id": "learning", "type": "S", "label": "Preferred way to learn", "options": ["Live walkthrough", "Written guide", "Short videos"] }
+      ]
+    }
+  ]
+}
