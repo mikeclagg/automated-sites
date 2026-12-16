@@ -106,12 +106,23 @@ jobs:
           fi
           {
             echo "DEPLOY_TARGET=$user@$host:${dest%/}/"
-            echo "DEPLOY_SSH=ssh -i $HOME/.ssh/deploy_key -p $port -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+            # ControlMaster lets the copy reuse the login that the test opens, so each site
+            # makes one SSH connection instead of two. The server drops connections that
+            # arrive in a burst, which is why the last site to connect sometimes timed out.
+            echo "DEPLOY_SSH=ssh -i $HOME/.ssh/deploy_key -p $port -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o ControlMaster=auto -o ControlPath=$HOME/.ssh/cm-%C -o ControlPersist=120"
           } >> "$GITHUB_ENV"
 
       - name: Test the SSH login
         run: |
-          if ! out=$($DEPLOY_SSH -o BatchMode=yes -o ConnectTimeout=20 "${DEPLOY_TARGET%%:*}" 'echo ok; command -v rsync' 2>&1); then
+          # A timed-out connection is usually the server's burst limit, not a wrong setting,
+          # so wait and try again before failing. Other errors fail at once.
+          for wait in 0 20 45; do
+            sleep "$wait"
+            if out=$($DEPLOY_SSH -o BatchMode=yes -o ConnectTimeout=20 "${DEPLOY_TARGET%%:*}" 'echo ok; command -v rsync' 2>&1); then ok=1; break; fi
+            ok=
+            case "$out" in *"timed out"*|*"Connection refused"*|*"Connection reset"*) echo "SSH try failed: $(echo "$out" | tail -1)" ;; *) break ;; esac
+          done
+          if [ -z "$ok" ]; then
             echo "$out" | tail -5
             case "$out" in
               *"Host key verification failed"*) msg="The server's key doesn't match DEPLOY_KNOWN_HOSTS. Run ssh-keyscan again with the same host and port as DEPLOY_HOST." ;;
