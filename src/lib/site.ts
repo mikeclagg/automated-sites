@@ -28,7 +28,7 @@ export type SiteConfig = {
   timezone: string;
   theme: {
     colors: Record<string, string>;
-    fonts: { heading: string; body: string; sub?: string };
+    fonts: { heading: string; body: string; sub?: string; /** Optional font for small headline titles (h3.text-xl); falls back to heading. */ title?: string };
     /** Font files in the site's public/ folder, written as @font-face rules. */
     fontFaces?: { family: string; src: string; weight?: string }[];
     radius: string;

@@ -29,6 +29,7 @@
     },
     "fonts": {
       "heading": "'Delirium Neon', 'Arial Narrow', sans-serif",
+      "title": "'League Gothic Italic', 'Arial Narrow', sans-serif",
       "sub": "'Hacked', 'Arial Black', sans-serif",
       "body": "'Skyline', Arial, sans-serif"
     },
@@ -36,6 +37,10 @@
       {
         "family": "Delirium Neon",
         "src": "/fonts/delirium-neon.ttf"
+      },
+      {
+        "family": "League Gothic Italic",
+        "src": "/fonts/league-gothic-italic.otf"
       },
       {
         "family": "Hacked",
