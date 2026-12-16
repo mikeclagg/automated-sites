@@ -23,11 +23,11 @@ export const metadata: Metadata = {
 
 function themeCss() {
   const vars = Object.entries(site.theme.colors).map(([k, v]) => `--c-${k}:${v};`).join("");
-  const { heading, body, sub } = site.theme.fonts;
+  const { heading, body, sub, title } = site.theme.fonts;
   const faces = (site.theme.fontFaces ?? [])
     .map((f) => `@font-face{font-family:"${f.family}";src:url("${f.src}");font-display:swap;${f.weight ? `font-weight:${f.weight};` : ""}}`)
     .join("");
-  return `${faces}:root{${vars}--f-heading:${heading};--f-body:${body};--f-sub:${sub ?? body};--radius:${site.theme.radius};}`;
+  return `${faces}:root{${vars}--f-heading:${heading};--f-body:${body};--f-sub:${sub ?? body};--f-title:${title ?? heading};--radius:${site.theme.radius};}`;
 }
 
 const isStore = site.layout === "store";
