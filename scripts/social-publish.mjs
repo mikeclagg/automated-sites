@@ -49,8 +49,12 @@ async function api(base, token, action, body) {
     headers: { Authorization: `Bearer ${token}`, ...(body ? { "Content-Type": "application/json" } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   });
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok || !json.ok) throw new Error(`${action}: ${res.status} ${json.error ?? "no JSON answer"}`);
+  const text = await res.text();
+  let json = {};
+  try { json = JSON.parse(text); } catch {}
+  // When the server answers with something that isn't JSON (a PHP warning, an error page), show its start.
+  const snippet = text.replace(/\s+/g, " ").trim().slice(0, 300);
+  if (!res.ok || !json.ok) throw new Error(`${action}: ${res.status} ${json.error ?? `no JSON answer. The server sent: ${snippet || "(empty)"}`}`);
   return json;
 }
 
