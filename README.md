@@ -20,6 +20,7 @@ sites/<site>/
 src/               the shared Next.js template (static export)
 packages/forms/    contact.php, the shared form handler
 packages/hosting/  .htaccess shared by every cPanel vhost
+packages/admin/    PHP backend for the /admin/ post approvals (MySQL), see docs/approvals.md
 scripts/           build, build-all, link check
 ```
 

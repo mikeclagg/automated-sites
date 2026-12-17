@@ -1,15 +1,12 @@
 ---
 update: 2026-12-probate-rule-3d-separate-pleadings
 link: 'https://milleresq.com/updates/2026-12-probate-rule-3d-separate-pleadings/'
-approved: false
-publishAt: null
 networks:
   - facebook
   - x
   - video
-posted: {}
 ---
-<!-- Draft social posts for "Probate Rule 3(d): non-probate claims need their own pleading starting January 1, 2027". Edit any section, then set approved: true. -->
+<!-- Draft social posts for "Probate Rule 3(d): non-probate claims need their own pleading starting January 1, 2027". Edit any section. Approve it on the /admin/ page. -->
 
 ## Facebook
 

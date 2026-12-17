@@ -11,14 +11,14 @@ Each update post can go out to social media. Nothing is posted until Mike approv
 
    Parsers: `azcourts-rules`, `table-rows` (rules tables), `links` (news pages; `match` is a pattern for the article address, `titleStrip` removes boilerplate), `rss` (`maxAgeDays`), and `tables` (fee schedules). A source that can't be read is listed at the end of the issue instead of stopping the run. Test with saved pages: `node scripts/find-topics.mjs --site milleresq --fixtures <folder> --dry-run`, where each page is named after its source (for example `maricopa-clerk-filing-fees.html`).
 2. **Draft the post.** Write the update in `sites/<site>/content/updates/` with `draft: true`, then run `npm run social:drafts`. That adds `sites/<site>/social/<post>.md` with a Facebook post, an X post, and a 30 to 45 second video script. Open a PR. The preview build shows the post.
-3. **Approve.** In the PR, edit the post and the social drafts as needed. To approve, remove `draft: true` from the post and set `approved: true` in the social file. Add `publishAt: 2027-01-02T16:00:00Z` to hold a social post until a set time.
-4. **Publish.** Merging the PR publishes the post on the site. The *Publish approved social posts* workflow then posts the Facebook text with a link to the post, and records the Facebook post id in the social file so it is never posted twice.
+3. **Approve.** Merge the PR (the drafts stay `draft: true`). The publish workflow copies the drafts into the site's database, and they show on the site's `/admin/` page. Press **Read** to review the text, then **Approve** (optionally with a *Hold until* time) or **Reject**. See [approvals.md](approvals.md) for the one-time database setup.
+4. **Publish.** After approval, the *Publish approved social posts* workflow removes `draft: true` from the post, deploys the site, then posts the Facebook text with a link to the post and records the Facebook post id in the database so it is never posted twice. It runs every two hours, after each deploy, and on demand from the Actions tab.
 
 ## Slideshows
 
 Short-form slideshows (carousels for Facebook and Instagram, photo posts for TikTok) live in `sites/<site>/social/series/*.md`. Each file has a caption, hashtags, the official sources its facts came from, and the date they were checked. Slides are separated by a line with only `---`, the first slide is the cover, and each slide is a `#` heading plus a few short lines or bullets.
 
-Render them in the site's colors with `npm run social:slides -- --site milleresq` (1080x1350) or add `--size story` (1080x1920 for TikTok and Reels). Images go to `out/slides/<site>/<series>/`. The script warns if a slide has too much text to fit. Like other social posts, a series stays `approved: false` until Mike approves it, and is posted by hand for now.
+Render them in the site's colors with `npm run social:slides -- --site milleresq` (1080x1350) or add `--size story` (1080x1920 for TikTok and Reels). Images go to `out/slides/<site>/<series>/`. The script warns if a slide has too much text to fit. Like other social posts, a series is approved on `/admin/` and posted by hand for now; press **Mark posted** afterwards.
 
 The X post and video script are drafts to post by hand for now. X and TikTok accounts can be added to the workflow later.
 
@@ -26,7 +26,7 @@ Social posts only go out for a site with `"launched": true` in `site.json`, so n
 
 ## Connecting a Facebook Page (once per site)
 
-The workflow needs a Page access token that can post to the Page.
+The workflow needs a Page access token that can post to the Page. (Approvals themselves need the database setup in [approvals.md](approvals.md).)
 
 1. As an admin of the Page, go to [Meta for Developers](https://developers.facebook.com/apps/), create an app of the **Business** type, and add the **Facebook Login for Business** product.
 2. In the [Graph API Explorer](https://developers.facebook.com/tools/explorer/), choose the app, then **Get User Access Token** with the `pages_show_list`, `pages_read_engagement`, and `pages_manage_posts` permissions.
@@ -34,4 +34,4 @@ The workflow needs a Page access token that can post to the Page.
 4. With that long-lived token, call `GET /me/accounts` in the Explorer. The `access_token` next to the Page is a Page token that does not expire.
 5. In GitHub, go to **Settings → Secrets and variables → Actions** and add a repository secret named `FACEBOOK_PAGE_TOKEN_MILLERESQ` (use the site folder name in capitals for other sites).
 
-Run the workflow by hand from the Actions tab to test it. Without `--live`, `npm run social:publish` only shows what would be posted.
+Run the workflow by hand from the Actions tab to test it. Without `--live`, `npm run social:publish` only shows what would be posted (it needs `SOCIAL_API_TOKEN_<SITE>` in the environment).

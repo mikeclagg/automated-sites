@@ -175,59 +175,8 @@ export function hasPublicFile(p: string) {
   return fs.existsSync(path.join(siteDir, "public", p.replace(/^\//, "")));
 }
 
-// ---- Admin status list (/admin/) ----
-export type AdminRow = {
-  kind: "update" | "series";
-  slug: string;
-  title: string;
-  date?: string;
-  postDraft: boolean | null; // null for series, which have no site post
-  approved: boolean;
-  publishAt?: string;
-  facebook?: { id: string; at: string };
-  postFile?: string;
-  socialFile: string;
-};
-
-/** Every social draft and slideshow series for this site, drafts included. Null when the site has no social folder. */
-export function getAdminRows(): AdminRow[] | null {
-  const socialDir = path.join(siteDir, "social");
-  if (!fs.existsSync(socialDir)) return null;
-  const rel = (...p: string[]) => ["sites", SITE, ...p].join("/");
-  const updatesDir = path.join(siteDir, "content", "updates");
-  const rows: AdminRow[] = [];
-  for (const f of fs.readdirSync(socialDir).filter((f) => f.endsWith(".md")).sort().reverse()) {
-    const { data } = matter(fs.readFileSync(path.join(socialDir, f), "utf8"));
-    const slug = String(data.update ?? f.replace(/\.md$/, ""));
-    const postPath = path.join(updatesDir, `${slug}.md`);
-    const post = fs.existsSync(postPath) ? matter(fs.readFileSync(postPath, "utf8")).data : null;
-    const date = post?.date instanceof Date ? post.date.toISOString().slice(0, 10) : post?.date;
-    rows.push({
-      kind: "update",
-      slug,
-      title: post?.title ?? slug,
-      date,
-      postDraft: post ? !!post.draft : true,
-      approved: !!data.approved,
-      publishAt: data.publishAt ? String(data.publishAt instanceof Date ? data.publishAt.toISOString() : data.publishAt) : undefined,
-      facebook: data.posted?.facebook,
-      postFile: post ? rel("content", "updates", `${slug}.md`) : undefined,
-      socialFile: rel("social", f),
-    });
-  }
-  const seriesDir = path.join(socialDir, "series");
-  if (fs.existsSync(seriesDir)) {
-    for (const f of fs.readdirSync(seriesDir).filter((f) => f.endsWith(".md")).sort()) {
-      const { data } = matter(fs.readFileSync(path.join(seriesDir, f), "utf8"));
-      rows.push({
-        kind: "series",
-        slug: f.replace(/\.md$/, ""),
-        title: data.title ?? f,
-        postDraft: null,
-        approved: !!data.approved,
-        socialFile: rel("social", "series", f),
-      });
-    }
-  }
-  return rows;
+// ---- Admin approvals page (/admin/) ----
+/** True when the site has social drafts, so the /admin/ approvals page ships. Approval state lives in the database. */
+export function hasSocialDrafts() {
+  return fs.existsSync(path.join(siteDir, "social"));
 }

@@ -1,15 +1,12 @@
 ---
 update: 2026-12-family-rule-45-2-unmarried-parents
 link: 'https://milleresq.com/updates/2026-12-family-rule-45-2-unmarried-parents/'
-approved: false
-publishAt: null
 networks:
   - facebook
   - x
   - video
-posted: {}
 ---
-<!-- Draft social posts for "Summary consent decrees open to unmarried parents on January 1, 2027". Edit any section, then set approved: true. -->
+<!-- Draft social posts for "Summary consent decrees open to unmarried parents on January 1, 2027". Edit any section. Approve it on the /admin/ page. -->
 
 ## Facebook
 

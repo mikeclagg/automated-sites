@@ -1,6 +1,5 @@
 ---
 title: "Three ways an Arizona divorce can end"
-approved: false
 format: slideshow
 caption: "An Arizona divorce ends one of three ways: by agreement, by default, or by a judge's decision after a contested case. Here's what each looks like. Family law questions? RJ Peters & Associates PC, (602) 256-7575."
 hashtags: ["#AZLaw", "#ArizonaDivorce", "#MaricopaCounty", "#PinalCounty"]
