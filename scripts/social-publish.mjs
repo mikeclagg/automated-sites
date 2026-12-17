@@ -1,25 +1,31 @@
-// Publishes approved social drafts (sites/<site>/social/*.md) to each site's Facebook Page.
-// A draft is posted when all of these hold:
-//   - the site has "launched": true in site.json, so the link works
-//   - the draft has approved: true, and the update post itself is not a draft
-//   - publishAt is empty or in the past
-//   - it has not been posted to that network yet (posted.facebook is empty)
-// After posting, the post id is written back into the draft so it is never posted twice.
+// Publishes approved social posts. Approval lives in the site's MySQL database
+// (packages/admin, set up per docs/approvals.md), not in GitHub.
 //
-//   node scripts/social-publish.mjs           dry run: shows what would be posted
-//   node scripts/social-publish.mjs --live    really posts
+// For each launched site that has sites/<site>/social/ and a SOCIAL_API_TOKEN_<SITE> secret:
+//   1. sync     copies every draft (sites/<site>/social/*.md and series/*.md) into the database.
+//               New drafts start as pending. Editing a draft's text clears an earlier approval.
+//   2. queue    asks the database for approved update posts that are due (publishAt is empty or past).
+//   3. publish  an approved post whose site update is still `draft: true` gets that line removed
+//               (the workflow commits it and starts a deploy). Once the update is live, the Facebook
+//               post goes out and its id is saved in the database, so it is never posted twice.
 //
-// Tokens: FACEBOOK_PAGE_TOKEN_<SITE> (for example FACEBOOK_PAGE_TOKEN_MILLERESQ), either
-// as an environment variable or inside SECRETS_JSON (GitHub Actions passes toJSON(secrets)).
+//   node scripts/social-publish.mjs           dry run: shows the queue, changes nothing
+//   node scripts/social-publish.mjs --live    syncs, un-drafts and posts
+//
+// Secrets: SOCIAL_API_TOKEN_<SITE> and FACEBOOK_PAGE_TOKEN_<SITE>, as environment variables or
+// inside SECRETS_JSON (GitHub Actions passes toJSON(secrets)). SOCIAL_API_BASE overrides the site URL (tests).
+// With --live, writes `undrafted=<site> <site>` to $GITHUB_OUTPUT when the workflow should commit and deploy.
 import fs from "node:fs";
 import path from "node:path";
-import { listSites, loadSite, updates, readMd, writeMd, arg } from "./lib/sites.mjs";
+import crypto from "node:crypto";
+import { listSites, loadSite, updates, readMd, arg } from "./lib/sites.mjs";
 
 const live = !!arg("live");
 const GRAPH = `${process.env.GRAPH_API_BASE || "https://graph.facebook.com"}/${process.env.GRAPH_API_VERSION || "v27.0"}`;
 const secrets = process.env.SECRETS_JSON ? JSON.parse(process.env.SECRETS_JSON) : {};
 const secret = (name) => process.env[name] || secrets[name];
 const envName = (site) => site.toUpperCase().replace(/[^A-Z0-9]/g, "_");
+const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
 
 function section(content, heading) {
   const m = content.match(new RegExp(`^## ${heading}\\s*\\n([\\s\\S]*?)(?=^## |(?![\\s\\S]))`, "m"));
@@ -37,41 +43,115 @@ async function postToFacebook(token, message, link) {
   return json.id;
 }
 
-let posted = 0, failed = 0;
-for (const site of listSites()) {
-  const { dir, config } = loadSite(site);
+async function api(base, token, action, body) {
+  const res = await fetch(`${base}/social-api.php?action=${action}`, {
+    method: body ? "POST" : "GET",
+    headers: { Authorization: `Bearer ${token}`, ...(body ? { "Content-Type": "application/json" } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json.ok) throw new Error(`${action}: ${res.status} ${json.error ?? "no JSON answer"}`);
+  return json;
+}
+
+/** Every draft in the repo, shaped for the database. */
+function collectDrafts(site, dir, config) {
+  const rel = (...p) => ["sites", site, ...p].join("/");
+  const drafts = new Map(updates(site).map((u) => [u.slug, !!u.data.draft]));
+  const out = [];
   const socialDir = path.join(dir, "social");
-  if (!fs.existsSync(socialDir)) continue;
-  if (!config.launched) { console.log(`${site}: not launched yet, skipping.`); continue; }
-
-  const published = new Set(updates(site).filter((u) => !u.data.draft).map((u) => u.slug));
-  const token = secret(`FACEBOOK_PAGE_TOKEN_${envName(site)}`);
-
   for (const f of fs.readdirSync(socialDir).filter((f) => f.endsWith(".md")).sort()) {
-    const file = path.join(socialDir, f);
-    const { data, content } = readMd(file);
-    const name = `${site}/${f}`;
-    if (!data.approved) continue;
-    if (!published.has(data.update)) { console.log(`${name}: its update post is still a draft, waiting.`); continue; }
-    if (data.publishAt && new Date(data.publishAt) > new Date()) { console.log(`${name}: scheduled for ${data.publishAt}.`); continue; }
-    if (!(data.networks ?? []).includes("facebook") || data.posted?.facebook) continue;
-
-    const message = section(content, "Facebook");
-    if (!message) { console.log(`${name}: no Facebook section, skipping.`); continue; }
-    if (!live) { console.log(`${name}: would post to Facebook (${message.length} characters) with link ${data.link}`); continue; }
-    if (!token) { console.log(`${name}: no FACEBOOK_PAGE_TOKEN_${envName(site)} set, skipping.`); failed++; continue; }
-
-    try {
-      const id = await postToFacebook(token, message, data.link);
-      data.posted = { ...(data.posted ?? {}), facebook: { id, at: new Date().toISOString() } };
-      writeMd(file, data, content);
-      console.log(`${name}: posted to Facebook as ${id}.`);
-      posted++;
-    } catch (err) {
-      console.error(`${name}: ${err.message}`);
-      failed++;
+    const { data, content } = readMd(path.join(socialDir, f));
+    const slug = String(data.update ?? f.replace(/\.md$/, ""));
+    const post = updates(site).find((u) => u.slug === slug);
+    const facebook = section(content, "Facebook"), x = section(content, "X"), video = section(content, "Video script");
+    out.push({
+      kind: "update", slug, title: post?.data.title ?? slug, link: data.link, file: rel("social", f),
+      networks: data.networks ?? ["facebook"], facebook, x, video, postDraft: drafts.get(slug) ?? true,
+      publishAt: data.publishAt ? String(data.publishAt instanceof Date ? data.publishAt.toISOString() : data.publishAt) : null,
+      contentHash: sha(JSON.stringify([post?.data.title, data.link, facebook, x, video, data.networks])),
+    });
+  }
+  const seriesDir = path.join(socialDir, "series");
+  if (fs.existsSync(seriesDir)) {
+    for (const f of fs.readdirSync(seriesDir).filter((f) => f.endsWith(".md")).sort()) {
+      const { data, content } = readMd(path.join(seriesDir, f));
+      out.push({
+        kind: "series", slug: f.replace(/\.md$/, ""), title: data.title ?? f, link: null, file: rel("social", "series", f),
+        networks: [], facebook: [data.caption, (data.hashtags ?? []).join(" ")].filter(Boolean).join("\n\n"), x: "", video: "",
+        postDraft: false, publishAt: null, contentHash: sha(JSON.stringify([data, content])),
+      });
     }
   }
+  return out;
 }
-console.log(live ? `Posted ${posted}, failed ${failed}.` : "Dry run, nothing posted.");
+
+/** The first line `draft: true` inside the front matter, removed without touching anything else. */
+function removeDraftLine(file) {
+  const raw = fs.readFileSync(file, "utf8");
+  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!m || !/^draft:\s*true\s*$/m.test(m[1])) return false;
+  const front = m[1].replace(/^draft:\s*true\s*\r?\n?/m, "").replace(/\n+$/, "");
+  fs.writeFileSync(file, raw.replace(m[0], `---\n${front}\n---`));
+  return true;
+}
+
+async function isLive(url) {
+  try { return (await fetch(url, { redirect: "follow" })).ok; } catch { return false; }
+}
+
+let posted = 0, failed = 0;
+const undrafted = [];
+for (const site of listSites()) {
+  const { dir, config } = loadSite(site);
+  if (!fs.existsSync(path.join(dir, "social"))) continue;
+  if (!config.launched) { console.log(`${site}: not launched yet, skipping.`); continue; }
+  const apiToken = secret(`SOCIAL_API_TOKEN_${envName(site)}`);
+  if (!apiToken) { console.log(`${site}: no SOCIAL_API_TOKEN_${envName(site)} secret yet, so approvals are not connected. Skipping (see docs/approvals.md).`); continue; }
+  const base = (process.env.SOCIAL_API_BASE || config.url).replace(/\/$/, "");
+  const fbToken = secret(`FACEBOOK_PAGE_TOKEN_${envName(site)}`);
+
+  try {
+    if (live) {
+      const r = await api(base, apiToken, "sync", { posts: collectDrafts(site, dir, config) });
+      console.log(`${site}: synced (${r.added} new, ${r.updated} changed, ${r.approvalsCleared} approvals cleared).`);
+    }
+    const { posts } = await api(base, apiToken, "queue");
+    if (!posts.length) { console.log(`${site}: nothing approved and due.`); continue; }
+
+    for (const q of posts) {
+      const name = `${site}/${q.slug}`;
+      const file = path.join(dir, "content", "updates", `${q.slug}.md`);
+      const isDraft = fs.existsSync(file) && !!readMd(file).data.draft;
+      if (isDraft) {
+        if (!live) { console.log(`${name}: approved. Would publish the site post (remove draft: true).`); continue; }
+        if (removeDraftLine(file)) { undrafted.push(site); console.log(`${name}: approved. Site post published; waiting for the deploy before posting to Facebook.`); }
+        continue;
+      }
+      if (!q.networks.includes("facebook") || q.facebookPostId) continue;
+      if (!q.facebook) { console.log(`${name}: no Facebook text, skipping.`); continue; }
+      if (!live) { console.log(`${name}: would post to Facebook (${q.facebook.length} characters) with link ${q.link}`); continue; }
+      if (!(await isLive(q.link))) { console.log(`${name}: ${q.link} is not live yet, will try on the next run.`); continue; }
+      if (!fbToken) { console.log(`${name}: no FACEBOOK_PAGE_TOKEN_${envName(site)} set, skipping.`); failed++; continue; }
+      let id;
+      try { id = await postToFacebook(fbToken, q.facebook, q.link); }
+      catch (err) { console.error(`${name}: ${err.message}`); failed++; continue; }
+      console.log(`${name}: posted to Facebook as ${id}.`);
+      posted++;
+      // The post is out. Make sure the database hears about it, or the next run would post it again.
+      let saved = false;
+      for (let i = 0; i < 4 && !saved; i++) {
+        try { await api(base, apiToken, "posted", { slug: q.slug, facebookId: id }); saved = true; }
+        catch (err) { console.error(`${name}: could not record Facebook id ${id} (${err.message}); retrying.`); await new Promise((r) => setTimeout(r, 2000 * (i + 1))); }
+      }
+      if (!saved) { console.error(`::error::${name} was posted to Facebook as ${id} but not recorded. Mark it posted in /admin/ before the next run.`); failed++; }
+    }
+  } catch (err) {
+    console.error(`${site}: ${err.message}`);
+    failed++;
+  }
+}
+
+if (process.env.GITHUB_OUTPUT && undrafted.length) fs.appendFileSync(process.env.GITHUB_OUTPUT, `undrafted=${[...new Set(undrafted)].join(" ")}\n`);
+console.log(live ? `Posted ${posted}, failed ${failed}.` : "Dry run, nothing changed.");
 process.exit(failed ? 1 : 0);

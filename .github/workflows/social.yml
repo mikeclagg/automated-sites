@@ -1,17 +1,24 @@
 name: Publish approved social posts
 
-# Posts drafts in sites/<site>/social/ that are approved, whose update post is
-# published, and whose publishAt time has passed. See docs/social.md.
+# Approvals live in the site's MySQL database (the /admin/ page), not in GitHub. This job
+# copies new drafts into the database, then publishes what was approved: it removes
+# `draft: true` from the site post, starts a deploy, and once the post is live (the deploy
+# finishing runs this again) posts it to Facebook. See docs/approvals.md.
 on:
   push:
     branches: [main]
     paths: ["sites/*/social/**", "sites/*/content/updates/**", "sites/*/site.json"]
+  workflow_run:
+    workflows: ["Deploy sites"]
+    types: [completed]
+    branches: [main]
   schedule:
-    - cron: "0 16 * * *" # daily, 9 AM Arizona time, for drafts with a publishAt time
+    - cron: "15 */2 * * *" # every two hours, to pick up approvals and posts held until a set time
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write # to start a deploy after a post is published
 
 concurrency:
   group: social-publish
@@ -19,25 +26,40 @@ concurrency:
 
 jobs:
   publish:
+    # A deploy that failed has nothing new to post.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Publish
+      - name: Sync drafts and publish what is approved
+        id: publish
         env:
-          # Each site's token is a repository secret named FACEBOOK_PAGE_TOKEN_<SITE>.
+          # Each site needs SOCIAL_API_TOKEN_<SITE> and FACEBOOK_PAGE_TOKEN_<SITE> repository secrets.
           SECRETS_JSON: ${{ toJSON(secrets) }}
         run: node scripts/social-publish.mjs --live
-      - name: Record what was posted
+      - name: Commit posts that were published
         if: always()
         run: |
-          git add sites/*/social
+          git add sites/*/content/updates
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Record published social posts [skip ci]"
+          git commit -m "Publish approved posts [skip ci]"
+          git pull --rebase origin main
           git push
+      - name: Deploy the sites that got a new post
+        if: always() && steps.publish.outputs.undrafted != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITES: ${{ steps.publish.outputs.undrafted }}
+        run: |
+          for s in $SITES; do
+            gh workflow run deploy.yml --ref main -f site="$s"
+          done

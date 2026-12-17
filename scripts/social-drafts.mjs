@@ -1,7 +1,7 @@
 // Writes social media drafts for update posts that don't have them yet:
 // sites/<site>/social/<post-slug>.md with a Facebook post, an X post, and a
 // short-form video script (TikTok, Reels, Shorts). Edit the drafts freely, then
-// set `approved: true` to let scripts/social-publish.mjs post them.
+// approve them on the site's /admin/ page (see docs/approvals.md).
 //
 //   node scripts/social-drafts.mjs                       every site, every post without drafts
 //   node scripts/social-drafts.mjs --site milleresq --slug <post-slug> [--force]
@@ -65,12 +65,9 @@ function draft(config, post) {
     data: {
       update: post.slug,
       link: url,
-      approved: false,
-      publishAt: null,
       networks: config.modules?.social?.draftNetworks ?? ["facebook", "x", "video"],
-      posted: {},
     },
-    content: `<!-- Draft social posts for "${d.title}". Edit any section, then set approved: true. -->\n\n## Facebook\n\n${facebook}\n\n## X\n\n${x}\n\n## Video script\n\n${video}\n`,
+    content: `<!-- Draft social posts for "${d.title}". Edit any section. Approve it on the /admin/ page. -->\n\n## Facebook\n\n${facebook}\n\n## X\n\n${x}\n\n## Video script\n\n${video}\n`,
   };
 }
 

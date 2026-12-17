@@ -1,6 +1,5 @@
 ---
 title: "Protective orders in Arizona"
-approved: false
 format: slideshow
 caption: "Arizona has three kinds of protective orders, and an order of protection costs nothing to file or serve. Here's how they work in Maricopa and Pinal counties. Family law questions? RJ Peters & Associates PC, (602) 256-7575."
 hashtags: ["#AZLaw", "#ProtectiveOrder", "#MaricopaCounty", "#PinalCounty"]

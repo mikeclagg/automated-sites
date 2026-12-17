@@ -1,6 +1,5 @@
 ---
 title: "An Arizona divorce timeline"
-approved: false
 format: slideshow
 caption: "How long does a divorce take in Arizona? At least 60 days after your spouse is served, and often longer. Here's the timeline. Family law questions? RJ Peters & Associates PC, (602) 256-7575."
 hashtags: ["#AZLaw", "#ArizonaDivorce", "#MaricopaCounty", "#PinalCounty"]

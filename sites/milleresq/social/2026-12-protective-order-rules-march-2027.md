@@ -1,15 +1,12 @@
 ---
 update: 2026-12-protective-order-rules-march-2027
 link: 'https://milleresq.com/updates/2026-12-protective-order-rules-march-2027/'
-approved: false
-publishAt: null
 networks:
   - facebook
   - x
   - video
-posted: {}
 ---
-<!-- Draft social posts for "Protective order procedures change March 1, 2027". Edit any section, then set approved: true. -->
+<!-- Draft social posts for "Protective order procedures change March 1, 2027". Edit any section. Approve it on the /admin/ page. -->
 
 ## Facebook
 
