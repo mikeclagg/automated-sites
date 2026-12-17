@@ -31,6 +31,11 @@ const routes = {
   store: ["shop"],
   tips: ["tips"],
 };
+// The admin status list only ships for sites that have social drafts.
+if (!fs.existsSync(path.join(siteDir, "social"))) {
+  fs.rmSync(path.join(out, "admin"), { recursive: true, force: true });
+  fs.rmSync(path.join(out, "admin.txt"), { force: true });
+}
 for (const [mod, paths] of Object.entries(routes)) {
   if (config.modules?.[mod]?.enabled) continue;
   for (const p of paths) {

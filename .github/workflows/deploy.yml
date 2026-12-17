@@ -144,7 +144,7 @@ jobs:
           # server's own folders and files listed here.
           rsync -rlptz --delete-after --itemize-changes $DRY_RUN \
             --exclude 'cgi-bin/' --exclude '.well-known/' --exclude 'error_log' \
-            --exclude '.user.ini' --exclude 'php.ini' --exclude '.htpasswd' --exclude '.ftpquota' \
+            --exclude '.user.ini' --exclude 'php.ini' --exclude '.htpasswd' --exclude '.ftpquota' --exclude 'admin/.htaccess' \
             -e "$DEPLOY_SSH" "dist/$SITE/" "$DEPLOY_TARGET"
 
       - name: Check the live site
