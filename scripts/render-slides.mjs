@@ -4,7 +4,8 @@
 //   node scripts/render-slides.mjs --site milleresq                  all series, 1080x1350 (Facebook, Instagram)
 //   node scripts/render-slides.mjs --site milleresq --size story     1080x1920 (TikTok, Reels, Stories)
 //   node scripts/render-slides.mjs --site milleresq --series divorce-timeline
-//   node scripts/render-slides.mjs --site milleresq --design dark    classic | dark | light | bold | paper (default: the pick from /admin/, else classic)
+//   node scripts/render-slides.mjs --site milleresq --samples        4 sample slides per design for /admin/
+//   node scripts/render-slides.mjs --site milleresq --design dark    classic | dark | light | bold | paper (default: the pick from /admin/, else paper on paper-style sites, else classic)
 //
 // Output: out/slides/<site>/<series>[-story]/01.png, 02.png, ...
 // Needs Playwright with Chromium (npx playwright install chromium on a new machine).
@@ -27,6 +28,7 @@ const choicesFile = path.join(root, "out", "choices", `${site}.json`);
 if (fs.existsSync(choicesFile)) picked = Object.fromEntries(JSON.parse(fs.readFileSync(choicesFile, "utf8")).filter((x) => x.kind === "series" && x.design).map((x) => [x.slug, x.design]));
 
 const { dir, config } = loadSite(site);
+const defaultDesign = config.theme.style === "paper" ? "paper" : "classic";
 const c = config.theme.colors;
 const fonts = config.theme.fonts;
 const disclaimer = config.modules?.social?.disclaimer ?? "";
@@ -98,7 +100,7 @@ function paperPage(slide, n, total, design) {
 }
 
 function page(slide, n, total, design) {
-  if (design === "paper" || config.theme.style === "paper") return paperPage(slide, n, total, design);
+  if (design === "paper") return paperPage(slide, n, total, design);
   const d = DESIGNS[design] ?? DESIGNS.classic;
   const cover = d.dark(n);
   const first = n === 1;
@@ -141,9 +143,27 @@ if (!chromium) {
 const browser = await chromium.launch();
 const tab = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
 
+// --samples: the first four slides of the first slideshow in every design, as JPEGs for the /admin/ gallery
+// (sites/<site>/public/admin/samples/<design>/1.jpg ... 4.jpg). Run it again after changing a design.
+if (arg("samples")) {
+  const { content } = readMd(path.join(seriesDir, files[0]));
+  const slides = content.split(/^---\s*$/m).map((s) => s.trim()).filter(Boolean);
+  for (const design of Object.keys(DESIGNS)) {
+    const out = path.join(dir, "public", "admin", "samples", design);
+    fs.mkdirSync(out, { recursive: true });
+    for (const i of [0, 1, 2, 3]) {
+      await tab.setContent(page(slides[i], i + 1, slides.length, design), { waitUntil: "load" });
+      await tab.screenshot({ path: path.join(out, `${i + 1}.jpg`), type: "jpeg", quality: 82 });
+    }
+    console.log(`samples: ${design}`);
+  }
+  await browser.close();
+  process.exit(0);
+}
+
 for (const f of files) {
   const { content } = readMd(path.join(seriesDir, f));
-  const design = typeof arg("design") === "string" ? arg("design") : picked[path.basename(f, ".md")] ?? "classic";
+  const design = typeof arg("design") === "string" ? arg("design") : picked[path.basename(f, ".md")] ?? defaultDesign;
   if (!DESIGNS[design]) throw new Error(`Unknown design "${design}". Use: ${Object.keys(DESIGNS).join(", ")}`);
   const slides = content.split(/^---\s*$/m).map((s) => s.trim()).filter(Boolean);
   const name = path.basename(f, ".md") + (sizeName === "story" ? "-story" : "");
