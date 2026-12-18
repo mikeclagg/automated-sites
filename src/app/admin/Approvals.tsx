@@ -5,8 +5,13 @@ type Post = {
   id: number; kind: "update" | "series"; slug: string; title: string; link: string | null; file: string | null;
   networks: string[]; facebook: string | null; x: string | null; video: string | null; postDraft: boolean;
   status: "pending" | "approved" | "rejected"; publishAt: string | null; decidedBy: string | null; decidedAt: string | null;
+  design: string | null; voice: string | null; music: string | null;
   note: string | null; facebookPostId: string | null; facebookPostedAt: string | null; manualPostedAt: string | null;
 };
+
+type Choice = { id: string; label: string };
+type Choices = { voices: Choice[]; music: Choice[]; designs: Choice[] };
+type Pick = { design: string; voice: string; music: string };
 
 const REPO = "https://github.com/mikeclagg/automated-sites";
 const API = "/admin/api.php";
@@ -26,13 +31,14 @@ function describe(p: Post, tz: string): { label: string; tone: string } {
 const toIso = (v: string) => (v ? new Date(v).toISOString() : null);
 const toLocal = (iso: string | null) => (iso ? new Date(new Date(iso).getTime() - new Date(iso).getTimezoneOffset() * 60000).toISOString().slice(0, 16) : "");
 
-export default function Approvals({ timezone }: { timezone: string }) {
+export default function Approvals({ timezone, choices }: { timezone: string; choices: Choices }) {
   const [posts, setPosts] = useState<Post[] | null>(null);
   const [user, setUser] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState<number | null>(null);
   const [open, setOpen] = useState<number | null>(null);
   const [when, setWhen] = useState<Record<number, string>>({});
+  const [picks, setPicks] = useState<Record<number, Partial<Pick>>>({});
 
   const load = useCallback(async () => {
     try {
@@ -56,6 +62,22 @@ export default function Approvals({ timezone }: { timezone: string }) {
       const res = await fetch(API, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-Admin": "1" }, body: JSON.stringify(body) });
       const j = await res.json();
       if (!j.ok) throw new Error(j.error ?? "That did not work.");
+      await load();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function saveOptions(p: Post) {
+    setBusy(p.id);
+    try {
+      const v = { design: p.design ?? "", voice: p.voice ?? "", music: p.music ?? "", ...picks[p.id] };
+      const res = await fetch(API, { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-Admin": "1" }, body: JSON.stringify({ id: p.id, action: "set_options", ...v }) });
+      const j = await res.json();
+      if (!j.ok) throw new Error(j.error ?? "That did not work.");
+      setPicks((x) => { const { [p.id]: _gone, ...rest } = x; return rest; });
       await load();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -88,6 +110,19 @@ export default function Approvals({ timezone }: { timezone: string }) {
                   {p.note && <span className="block text-xs text-muted">Note: {p.note}</span>}
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
+                  {(choices.voices.length > 0 || choices.music.length > 0 || choices.designs.length > 0) && !final && (
+                    <div className="flex flex-wrap items-end gap-3">
+                      {([["design", "Slide design", choices.designs], ["voice", "Voice", choices.voices], ["music", "Music", choices.music]] as const).map(([key, label, list]) => list.length > 0 && (
+                        <label key={key} className="text-xs text-muted">{label}
+                          <select className="ml-1 rounded border border-line bg-surface px-2 py-1 text-sm text-ink" value={picks[p.id]?.[key] ?? p[key] ?? ""} onChange={(e) => setPicks({ ...picks, [p.id]: { ...picks[p.id], [key]: e.target.value } })}>
+                            <option value="">Default</option>
+                            {list.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+                          </select>
+                        </label>
+                      ))}
+                      {picks[p.id] && <button className={btn} disabled={busy === p.id} onClick={() => saveOptions(p)}>Save choices</button>}
+                    </div>
+                  )}
                   {!final && p.status !== "approved" && (
                     <>
                       {p.kind === "update" && (

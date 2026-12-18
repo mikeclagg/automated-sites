@@ -37,6 +37,18 @@ if ($action === 'mark_posted') {
     log_event((int)$row['id'], $user, 'marked_posted', $note);
     reply(200, ['ok' => true]);
 }
+if ($action === 'set_options') {
+    // Slide design, voice and music for the video. Ids only; the page offers the site's own lists.
+    $vals = [];
+    foreach (['design', 'voice', 'music'] as $k) {
+        $v = trim((string)($b[$k] ?? ''));
+        if ($v !== '' && !preg_match('/^[A-Za-z0-9_-]{1,64}$/', $v)) reply(400, ['ok' => false, 'error' => "Bad $k choice."]);
+        $vals[$k] = $v === '' ? null : $v;
+    }
+    $pdo->prepare('UPDATE social_posts SET design = ?, voice = ?, music = ?, updated_at = ? WHERE id = ?')->execute([$vals['design'], $vals['voice'], $vals['music'], $now, $row['id']]);
+    log_event((int)$row['id'], $user, 'set_options', json_encode($vals));
+    reply(200, ['ok' => true]);
+}
 if (!in_array($action, ['approve', 'reject', 'reset'], true)) reply(400, ['ok' => false, 'error' => 'Unknown action.']);
 if ($row['facebook_post_id'] && $action !== 'approve') reply(409, ['ok' => false, 'error' => 'Already posted to Facebook; it cannot be changed here.']);
 if ($action === 'approve' && $row['facebook_post_id']) reply(409, ['ok' => false, 'error' => 'Already posted.']);

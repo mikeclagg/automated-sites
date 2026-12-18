@@ -1,5 +1,6 @@
 // Loads the current site's config and content from sites/<SITE>/.
 // Runs only at build time (static export), so plain fs reads are fine.
+import defaults from "../../packages/social-options.json";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -49,7 +50,7 @@ export type SiteConfig = {
     history?: { enabled: boolean; title: string; intro: string };
     calendar?: { enabled: boolean; title: string; intro: string };
     contact?: { enabled: boolean; title: string; endpoint: string; caseTypes: CaseType[] };
-    social?: { enabled: boolean; accounts: { network: string; label: string; url: string }[] };
+    social?: { enabled: boolean; accounts: { network: string; label: string; url: string }[]; voices?: { id: string; label: string; voiceId?: string }[]; music?: { id: string; label: string }[]; designs?: { id: string; label: string }[] };
     store?: { enabled: boolean; title: string; intro: string; checkoutNote?: string; filters?: { id: string; label: string; includes?: string[] }[]; faq?: FaqItem[] };
     tips?: { enabled: boolean; title: string; intro: string };
     newsletter?: { enabled: boolean; action: string; method?: string; field?: string; title: string; text: string; starterNote?: string; thanks?: string };
@@ -179,4 +180,11 @@ export function hasPublicFile(p: string) {
 /** True when the site has social drafts, so the /admin/ approvals page ships. Approval state lives in the database. */
 export function hasSocialDrafts() {
   return fs.existsSync(path.join(siteDir, "social"));
+}
+
+export type Choice = { id: string; label: string };
+/** The pickers shown on /admin/: voices come from the site's config, music and designs default to the shared lists. */
+export function socialChoices(): { voices: Choice[]; music: Choice[]; designs: Choice[] } {
+  const s = getSite().modules?.social;
+  return { voices: s?.voices ?? [], music: s?.music ?? defaults.music, designs: s?.designs ?? defaults.designs };
 }

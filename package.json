@@ -13,6 +13,7 @@
     "topics": "node scripts/find-topics.mjs",
     "social:drafts": "node scripts/social-drafts.mjs",
     "social:publish": "node scripts/social-publish.mjs",
+    "social:choices": "node scripts/social-choices.mjs",
     "social:slides": "node scripts/render-slides.mjs",
     "news:import": "node scripts/import-news.mjs"
   },
