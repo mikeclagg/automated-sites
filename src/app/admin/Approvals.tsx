@@ -59,8 +59,12 @@ type Post = {
   note: string | null; facebookPostId: string | null; facebookPostedAt: string | null; manualPostedAt: string | null;
 };
 
-type Choice = { id: string; label: string };
+type Choice = { id: string; label: string; legacyIds?: string[] };
 type Choices = { voices: Choice[]; music: Choice[]; designs: Choice[] };
+/** A saved choice may hold an older id (e.g. a voice name); show it as the current option. */
+function canonical(list: Choice[], v: string) {
+  return list.find((c) => c.id === v || c.legacyIds?.includes(v))?.id ?? v;
+}
 type Pick = { design: string; voice: string; music: string };
 
 const REPO = "https://github.com/mikeclagg/automated-sites";
@@ -164,7 +168,7 @@ export default function Approvals({ timezone, choices }: { timezone: string; cho
                     <div className="flex flex-wrap items-end gap-3">
                       {([["design", "Slide design", choices.designs], ["voice", "Voice", choices.voices], ["music", "Music", choices.music]] as const).map(([key, label, list]) => list.length > 0 && (
                         <label key={key} className="text-xs text-muted">{label}
-                          <select className="ml-1 rounded border border-line bg-surface px-2 py-1 text-sm text-ink" value={picks[p.id]?.[key] ?? p[key] ?? ""} onChange={(e) => setPicks({ ...picks, [p.id]: { ...picks[p.id], [key]: e.target.value } })}>
+                          <select className="ml-1 rounded border border-line bg-surface px-2 py-1 text-sm text-ink" value={canonical(list, picks[p.id]?.[key] ?? p[key] ?? "")} onChange={(e) => setPicks({ ...picks, [p.id]: { ...picks[p.id], [key]: e.target.value } })}>
                             <option value="">Default</option>
                             {list.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
                           </select>

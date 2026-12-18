@@ -65,7 +65,7 @@ Until the `SOCIAL_API_TOKEN_<SITE>` secret exists the workflow skips that site a
 
 Each draft on `/admin/` has three pickers: **Slide design**, **Voice** and **Music**. Press **Save choices** after changing them. The choices are stored in the database with the draft (editing the draft's text does not clear them, and they do not change the approval).
 
-- **Voices** are listed per site in `sites/<site>/site.json` under `modules.social.voices` (`id`, `label`, ElevenLabs `voiceId`). milleresq.com has Juniper, Brands - Caty and Brands - Alessandra. A site with no list shows no voice picker.
+- **Voices** are listed per site in `sites/<site>/site.json` under `modules.social.voices` (`id`, `label`, ElevenLabs `voiceId`; the `id` is the ElevenLabs voice id itself, and optional `legacyIds` map older saved names to it). milleresq.com has Juniper - Biz Casual, Caty  -Wry and Aless -Warm. A site with no list shows no voice picker.
 - **Music** (Inspired, EDM, Professional, Somber) and **slide designs** (classic, dark, light, bold, paper) default to `packages/social-options.json`. A site can replace either list with `modules.social.music` or `modules.social.designs`.
 - `npm run social:slides` uses the saved design after `npm run social:choices -- --site <site>` has downloaded the choices (needs `SOCIAL_API_TOKEN_<SITE>`). `--design <name>` overrides it.
 - `npm run social:choices -- --site milleresq --shorts <folder of shorts>` also writes `voice_id`, `music` and `design` into each matching `short.json` (the spec id equals the post slug or ends with `-<slug>`). The short builder already reads `voice_id`; it must map `music` to a background-bed folder and may read `design`.
