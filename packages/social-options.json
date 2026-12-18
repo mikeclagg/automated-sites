@@ -33,6 +33,10 @@
     {
       "id": "bold",
       "label": "Bold (accent-color cover)"
+    },
+    {
+      "id": "paper",
+      "label": "Paper craft (layered cut paper)"
     }
   ]
 }

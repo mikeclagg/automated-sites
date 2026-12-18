@@ -4,7 +4,7 @@
 //   node scripts/render-slides.mjs --site milleresq                  all series, 1080x1350 (Facebook, Instagram)
 //   node scripts/render-slides.mjs --site milleresq --size story     1080x1920 (TikTok, Reels, Stories)
 //   node scripts/render-slides.mjs --site milleresq --series divorce-timeline
-//   node scripts/render-slides.mjs --site milleresq --design dark    classic | dark | light | bold (default: the pick from /admin/, else classic)
+//   node scripts/render-slides.mjs --site milleresq --design dark    classic | dark | light | bold | paper (default: the pick from /admin/, else classic)
 //
 // Output: out/slides/<site>/<series>[-story]/01.png, 02.png, ...
 // Needs Playwright with Chromium (npx playwright install chromium on a new machine).
@@ -41,6 +41,7 @@ const DESIGNS = {
   dark: { dark: () => true },
   light: { dark: () => false },
   bold: { dark: (n) => n === 1, boldCover: true },
+  paper: { dark: (n) => n === 1 }, // paper-craft sheets with the classic colors, whatever the site theme
 };
 
 // Paper-craft version (theme.style "paper"): layered cut-paper sheets with deckled edges, soft shadows,
@@ -97,7 +98,7 @@ function paperPage(slide, n, total, design) {
 }
 
 function page(slide, n, total, design) {
-  if (config.theme.style === "paper") return paperPage(slide, n, total, design);
+  if (design === "paper" || config.theme.style === "paper") return paperPage(slide, n, total, design);
   const d = DESIGNS[design] ?? DESIGNS.classic;
   const cover = d.dark(n);
   const first = n === 1;
