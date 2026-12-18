@@ -28,7 +28,7 @@ export default function ContactForm({ endpoint, caseTypes, referralName }: Props
     return <div role="status" className="rounded-[var(--radius)] border border-line bg-surface p-8"><h2 className="text-2xl">Thank you.</h2><p className="mt-2 text-muted">Your request was sent{isReferral ? ` to ${referralName}` : ""}. Expect a reply within one business day.</p></div>;
   }
 
-  const field = "mt-1 block w-full rounded-[var(--radius)] border border-line bg-surface px-3 py-2.5 focus:border-accent";
+  const field = "paper-field mt-1 block w-full rounded-[var(--radius)] border border-line bg-surface px-3 py-2.5 focus:border-accent";
   return (
     <form onSubmit={onSubmit} className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
@@ -47,7 +47,7 @@ export default function ContactForm({ endpoint, caseTypes, referralName }: Props
       </label>
       <label className="hidden" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       {state === "error" && <p role="alert" className="text-sm text-red-700">{error}</p>}
-      <button type="submit" disabled={state === "sending"} className="rounded-[var(--radius)] bg-accent px-6 py-3 font-medium text-accent-ink hover:brightness-110 disabled:opacity-60">
+      <button type="submit" disabled={state === "sending"} className="paper-btn rounded-[var(--radius)] bg-accent px-6 py-3 font-medium text-accent-ink hover:brightness-110 disabled:opacity-60">
         {state === "sending" ? "Sending…" : "Send request"}
       </button>
       <p className="text-xs text-muted">Sending this form does not create an attorney-client relationship.</p>

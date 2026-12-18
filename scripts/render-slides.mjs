@@ -12,6 +12,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { marked } from "marked";
 import { loadSite, readMd, arg, root } from "./lib/sites.mjs";
+import { deckle, grain } from "./lib/paper.mjs";
 
 const site = arg("site");
 if (typeof site !== "string") throw new Error("Pass --site <name>");
@@ -30,7 +31,59 @@ if (!files.length) throw new Error(`No slideshow scripts found in ${seriesDir}`)
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
+// Paper-craft version (theme.style "paper"): layered cut-paper sheets with deckled edges, soft shadows,
+// paper grain and a folded corner. Same content, same colors.
+function paperPage(slide, n, total) {
+  const cover = n === 1;
+  const big = height > 1500;
+  const inset = 44, sheetW = width - inset * 2, sheetH = height - inset * 2 - 6;
+  const fold = 96;
+  const sheet = deckle(sheetW, sheetH, n * 7 + 1, { amp: 4, step: 20, fold });
+  const under1 = deckle(sheetW, sheetH, n * 7 + 2, { amp: 6, step: 26 });
+  const under2 = deckle(sheetW, sheetH, n * 7 + 3, { amp: 6, step: 30 });
+  const sheetBg = cover ? c.ink : c.surface;
+  const fg = cover ? c.paper : c.ink;
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: ${width}px; height: ${height}px; overflow: hidden; }
+  body { font-family: ${fonts.body}; background: ${c.paper}; color: ${fg}; position: relative; }
+  body::before { content: ""; position: absolute; inset: 0; background-image: ${grain(0.05)}; mix-blend-mode: multiply; z-index: 9; pointer-events: none; }
+  .layer { position: absolute; left: ${inset}px; top: ${inset}px; width: ${sheetW}px; height: ${sheetH}px; }
+  .shadow { filter: drop-shadow(0 3px 2px rgba(10,26,47,.22)) drop-shadow(0 14px 18px rgba(10,26,47,.20)); }
+  .under2 { transform: rotate(-1.6deg) translate(-6px, 6px); } .under2 i { background: ${cover ? c.highlight : c.copper}; }
+  .under1 { transform: rotate(1.2deg) translate(8px, 2px); } .under1 i { background: ${cover ? c.accent : c.accentSoft}; }
+  .layer i { display: block; width: 100%; height: 100%; }
+  .under2 i { clip-path: ${under2}; } .under1 i { clip-path: ${under1}; }
+  .sheet { clip-path: ${sheet}; background: ${sheetBg}; display: flex; flex-direction: column; padding: ${big ? 120 : 84}px 72px 52px; }
+  .fold { position: absolute; top: 0; right: 0; width: ${fold}px; height: ${fold}px;
+    background: linear-gradient(225deg, transparent 50%, ${cover ? c.highlight : c.accentSoft} 50%); filter: drop-shadow(-3px 3px 3px rgba(10,26,47,.28)); }
+  .bar { height: 14px; width: 160px; background: ${cover ? c.highlight : c.accent}; margin-bottom: 48px; clip-path: ${deckle(160, 14, n, { amp: 2, step: 12 })}; }
+  main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 36px; }
+  h1 { font-family: ${fonts.heading}; font-weight: 700; line-height: 1.08; letter-spacing: -0.01em;
+    font-size: ${cover ? 100 : 74}px; color: ${fg}; margin-bottom: 40px; }
+  p, li { font-size: ${cover ? 44 : 42}px; line-height: 1.38; color: ${cover ? c.highlight : c.charcoal}; }
+  p + p { margin-top: 28px; }
+  ul { list-style: none; }
+  li { padding-left: 48px; position: relative; margin-bottom: 24px; }
+  li::before { content: ""; position: absolute; left: 0; top: 20px; width: 22px; height: 22px; background: ${c.copper}; transform: rotate(8deg); box-shadow: 2px 2px 0 ${c.highlight}; }
+  strong { color: ${cover ? c.paper : c.accent}; }
+  footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px;
+    border-top: 4px dashed ${cover ? c.highlight : c.line}; padding-top: 24px; font-size: 25px; color: ${cover ? c.paper : c.muted}; }
+  footer b { font-family: ${fonts.heading}; font-size: 32px; color: ${cover ? c.highlight : c.ink}; display: block; margin-bottom: 6px; }
+  .num { font-size: 30px; white-space: nowrap; font-weight: 600; color: ${cover ? c.highlight : c.accent}; }
+  </style></head><body>
+  <div class="layer shadow under2"><i></i></div>
+  <div class="layer shadow under1"><i></i></div>
+  <div class="layer shadow"><div class="sheet" style="height:100%">
+    <div class="bar"></div>
+    <main>${marked.parse(slide)}</main>
+    <footer><div><b>${esc(config.name)}</b>${esc(config.domain ?? "")} · ${esc(disclaimer)}</div><div class="num">${n} / ${total}</div></footer>
+  </div><div class="fold"></div></div>
+  </body></html>`;
+}
+
 function page(slide, n, total) {
+  if (config.theme.style === "paper") return paperPage(slide, n, total);
   const cover = n === 1;
   const big = height > 1500;
   return `<!doctype html><html><head><meta charset="utf-8"><style>

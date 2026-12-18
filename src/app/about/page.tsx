@@ -15,7 +15,7 @@ export default function About() {
         <div className="grid gap-12 md:grid-cols-[1fr_18rem]">
           {entry && <div className="prose-site" dangerouslySetInnerHTML={{ __html: entry.html }} />}
           {entry?.data.photo && hasPublicFile(entry.data.photo) && (
-            <img src={entry.data.photo} alt={entry.data.photoAlt ?? entry.title} className="order-first w-full max-w-xs self-start rounded-[var(--radius)] border border-line md:order-last" />
+            <img src={entry.data.photo} alt={entry.data.photoAlt ?? entry.title} className="paper-photo order-first w-full max-w-xs self-start rounded-[var(--radius)] border border-line md:order-last" />
           )}
         </div>
       </div>

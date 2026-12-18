@@ -15,7 +15,7 @@ export default function Updates() {
       <PageHeader eyebrow={feed.eyebrow ?? "Commentary"} title={feed.title} lead={feed.intro} />
       <div className="mx-auto max-w-6xl px-5 py-10">
         <div className="flex flex-wrap items-center gap-2"><span className="text-sm text-muted mr-1">Filter:</span>{Object.keys(feed.tags).map((t) => <Tag key={t} tag={t} />)}</div>
-        <div className="mt-6 border-b border-line">
+        <div className="paper-list mt-6 border-b border-line">
           {updates.length ? updates.map((u) => <UpdateCard key={u.slug} entry={u} />) : <p className="py-10 text-muted">No updates published yet.</p>}
         </div>
       </div>

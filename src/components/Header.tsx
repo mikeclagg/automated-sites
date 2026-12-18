@@ -4,7 +4,7 @@ import { getSite } from "@/lib/site";
 export default function Header() {
   const site = getSite();
   return (
-    <header className="bg-paper/95 backdrop-blur sticky top-0 z-30">
+    <header className="paper-header bg-paper/95 backdrop-blur sticky top-0 z-30">
       <div className="mx-auto max-w-6xl px-5 py-4 flex flex-wrap items-center gap-x-8 gap-y-3">
         <Link href="/" className="mr-auto leading-tight">
           <span className="block font-heading text-[1.45rem] text-ink">{site.name}</span>
@@ -15,7 +15,7 @@ export default function Header() {
             <Link key={l.href} href={l.href} className="text-ink/80 hover:text-accent">{l.label}</Link>
           ))}
           {site.cta && (
-            <Link href={site.cta.href} className="rounded-[var(--radius)] bg-accent px-4 py-2 font-medium text-accent-ink hover:brightness-110">
+            <Link href={site.cta.href} className="paper-btn rounded-[var(--radius)] bg-accent px-4 py-2 font-medium text-accent-ink hover:brightness-110">
               {site.cta.label}
             </Link>
           )}
