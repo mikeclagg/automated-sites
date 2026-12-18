@@ -68,7 +68,8 @@ export default function Approvals({ timezone }: { timezone: string }) {
   if (!posts) return <p className="text-muted">Loading…</p>;
   if (!posts.length) return <p className="text-muted">No drafts yet. They appear here after the next publish run syncs them.</p>;
 
-  const btn = "rounded border border-line px-3 py-1.5 text-sm hover:border-ink disabled:opacity-50";
+  const btn = "rounded-[var(--radius)] border border-accent bg-transparent px-4 py-2 text-sm font-medium text-accent hover:bg-accent hover:text-accent-ink disabled:opacity-50";
+  const btnPrimary = "rounded-[var(--radius)] border border-accent bg-accent px-4 py-2 text-sm font-medium text-accent-ink hover:brightness-110 disabled:opacity-50";
   return (
     <div>
       {error && <p role="alert" className="mb-4 text-accent">{error}</p>}
@@ -94,7 +95,7 @@ export default function Approvals({ timezone }: { timezone: string }) {
                           <input type="datetime-local" className="ml-1 rounded border border-line px-2 py-1 text-sm text-ink" value={when[p.id] ?? toLocal(p.publishAt)} onChange={(e) => setWhen({ ...when, [p.id]: e.target.value })} />
                         </label>
                       )}
-                      <button className={`${btn} bg-accent text-accentInk`} disabled={busy === p.id} onClick={() => act(p, "approve")}>Approve</button>
+                      <button className={btnPrimary} disabled={busy === p.id} onClick={() => act(p, "approve")}>Approve</button>
                     </>
                   )}
                   {!final && p.status !== "rejected" && <button className={btn} disabled={busy === p.id} onClick={() => act(p, "reject")}>Reject</button>}
