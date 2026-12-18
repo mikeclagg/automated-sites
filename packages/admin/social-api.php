@@ -62,6 +62,16 @@ if ($action === 'sync' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     reply(200, ['ok' => true, 'added' => $added, 'updated' => $updated, 'approvalsCleared' => $reset]);
 }
 
+if ($action === 'choices' && $_SERVER['REQUEST_METHOD'] === 'GET') {
+    // Slide design, voice and music picked on /admin/, for the short and slideshow builders.
+    $st = $pdo->prepare('SELECT slug, kind, design, voice, music, status FROM social_posts WHERE site = ? AND gone = 0 AND (design IS NOT NULL OR voice IS NOT NULL OR music IS NOT NULL)');
+    $st->execute([$site]);
+    reply(200, ['ok' => true, 'choices' => array_map(fn($r) => [
+        'slug' => preg_replace('#^[a-z]+/#', '', $r['slug']), 'kind' => $r['kind'], 'status' => $r['status'],
+        'design' => $r['design'], 'voice' => $r['voice'], 'music' => $r['music'],
+    ], $st->fetchAll())]);
+}
+
 if ($action === 'queue' && $_SERVER['REQUEST_METHOD'] === 'GET') {
     $st = $pdo->prepare("SELECT * FROM social_posts WHERE site = ? AND kind = 'update' AND status = 'approved' AND gone = 0 AND (publish_at IS NULL OR publish_at <= ?) ORDER BY created_at");
     $st->execute([$site, now_utc()]);

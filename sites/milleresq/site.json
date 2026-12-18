@@ -181,6 +181,12 @@
         "x",
         "video"
       ],
+      "$voices": "Narration voices offered on /admin/ for slideshows and shorts. voiceId is the ElevenLabs voice id. Each site lists its own. Optional music and designs lists replace the defaults in packages/social-options.json.",
+      "voices": [
+        { "id": "juniper", "label": "Juniper", "voiceId": "aMSt68OGf4xUZAnLpTU8" },
+        { "id": "brands-caty", "label": "Brands - Caty", "voiceId": "54Cze5LrTSyLgbO6Fhlc" },
+        { "id": "brands-alessandra", "label": "Brands - Alessandra", "voiceId": "ZghUpjl7YBiyT1L4X9B7" }
+      ],
       "hashtags": [
         "#AZLaw"
       ],

@@ -92,6 +92,9 @@ function ensure_schema(PDO $pdo): void {
         updated_at DATETIME NOT NULL,
         UNIQUE (site, slug)
     )$tail");
+    // Per-post video choices (slide design, voice, music), added after the first release.
+    try { $pdo->query('SELECT design, voice, music FROM social_posts LIMIT 0'); }
+    catch (Throwable $e) { foreach (['design', 'voice', 'music'] as $col) { try { $pdo->exec("ALTER TABLE social_posts ADD COLUMN $col VARCHAR(64) NULL"); } catch (Throwable $e2) {} } }
     $pdo->exec("CREATE TABLE IF NOT EXISTS social_post_events (
         id $id,
         post_id INT NOT NULL,
@@ -130,6 +133,7 @@ function row_out(array $r): array {
         'facebook' => $r['facebook_text'], 'x' => $r['x_text'], 'video' => $r['video_text'],
         'postDraft' => (bool)$r['post_draft'], 'status' => $r['status'],
         'publishAt' => to_iso($r['publish_at']), 'decidedBy' => $r['decided_by'], 'decidedAt' => to_iso($r['decided_at']),
+        'design' => $r['design'] ?? null, 'voice' => $r['voice'] ?? null, 'music' => $r['music'] ?? null,
         'note' => $r['note'], 'facebookPostId' => $r['facebook_post_id'], 'facebookPostedAt' => to_iso($r['facebook_posted_at']),
         'manualPostedAt' => to_iso($r['manual_posted_at']),
     ];
