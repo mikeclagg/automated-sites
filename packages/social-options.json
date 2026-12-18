@@ -1,0 +1,38 @@
+{
+  "music": [
+    {
+      "id": "inspired",
+      "label": "Inspired"
+    },
+    {
+      "id": "edm",
+      "label": "EDM"
+    },
+    {
+      "id": "professional",
+      "label": "Professional"
+    },
+    {
+      "id": "somber",
+      "label": "Somber"
+    }
+  ],
+  "designs": [
+    {
+      "id": "classic",
+      "label": "Classic (dark cover, light slides)"
+    },
+    {
+      "id": "dark",
+      "label": "Dark (all slides dark)"
+    },
+    {
+      "id": "light",
+      "label": "Light (all slides light)"
+    },
+    {
+      "id": "bold",
+      "label": "Bold (accent-color cover)"
+    }
+  ]
+}
