@@ -1,6 +1,56 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 
+// Sample slides per design: public/admin/samples/<design>/1.jpg to 4.jpg (npm run social:slides -- --site <site> --samples).
+const SAMPLES = [1, 2, 3, 4];
+
+export function DesignSamples({ designs }: { designs: { id: string; label: string }[] }) {
+  const [zoom, setZoom] = useState<{ id: string; n: number } | null>(null);
+  const [missing, setMissing] = useState<Record<string, boolean>>({});
+  const step = useCallback((d: number) => setZoom((z) => (z ? { id: z.id, n: ((z.n - 1 + d + 4) % 4) + 1 } : z)), []);
+  useEffect(() => {
+    if (!zoom) return;
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setZoom(null); if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [zoom, step]);
+  const shown = designs.filter((d) => !missing[d.id]);
+  if (!shown.length) return null;
+  const label = designs.find((d) => d.id === zoom?.id)?.label;
+  return (
+    <section aria-label="Slide design samples" className="mb-8">
+      <h2 className="mb-3 text-sm font-medium uppercase tracking-wide text-muted">Slide design samples</h2>
+      <div className="flex flex-wrap gap-x-8 gap-y-5">
+        {shown.map((d) => (
+          <figure key={d.id}>
+            <figcaption className="mb-1 text-xs text-muted">{d.label}</figcaption>
+            <div className="flex gap-2">
+              {SAMPLES.map((n) => (
+                <button key={n} type="button" aria-label={`Enlarge ${d.label}, slide ${n}`} onClick={() => setZoom({ id: d.id, n })} className="block overflow-hidden rounded border border-line hover:border-accent">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/admin/samples/${d.id}/${n}.jpg`} alt={`${d.label}, slide ${n}`} width={72} height={90} loading="lazy" className="block h-[90px] w-[72px] object-cover" onError={() => n === 1 && setMissing((m) => ({ ...m, [d.id]: true }))} />
+                </button>
+              ))}
+            </div>
+          </figure>
+        ))}
+      </div>
+      {zoom && (
+        <div role="dialog" aria-modal="true" aria-label={`${label}, slide ${zoom.n}`} className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-black/80 p-4" onClick={() => setZoom(null)}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/admin/samples/${zoom.id}/${zoom.n}.jpg`} alt={`${label}, slide ${zoom.n}`} className="max-h-[85vh] max-w-full rounded shadow-xl" onClick={(e) => e.stopPropagation()} />
+          <div className="flex items-center gap-3 text-sm text-white" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="rounded border border-white/60 px-3 py-1 hover:bg-white/20" onClick={() => step(-1)}>Previous</button>
+            <span>{label}, slide {zoom.n} of 4</span>
+            <button type="button" className="rounded border border-white/60 px-3 py-1 hover:bg-white/20" onClick={() => step(1)}>Next</button>
+            <button type="button" className="rounded border border-white/60 px-3 py-1 hover:bg-white/20" onClick={() => setZoom(null)}>Close</button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
 type Post = {
   id: number; kind: "update" | "series"; slug: string; title: string; link: string | null; file: string | null;
   networks: string[]; facebook: string | null; x: string | null; video: string | null; postDraft: boolean;
