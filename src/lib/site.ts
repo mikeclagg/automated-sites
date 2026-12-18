@@ -28,6 +28,8 @@ export type SiteConfig = {
   locale: string;
   timezone: string;
   theme: {
+    /** "paper" turns on the cut-paper craft look (src/app/paper.css): layered sheets, soft shadows, torn edges, paper grain. Other sites ignore it. */
+    style?: "paper";
     colors: Record<string, string>;
     fonts: { heading: string; body: string; sub?: string; /** Optional font for small headline titles (h3.text-xl); falls back to heading. */ title?: string };
     /** Font files in the site's public/ folder, written as @font-face rules. */

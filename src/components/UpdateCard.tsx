@@ -6,7 +6,7 @@ import Tag from "./Tag";
 export default function UpdateCard({ entry }: { entry: Entry }) {
   const d = entry.data;
   return (
-    <article className="border-t border-line py-6 grid gap-2 md:grid-cols-[10rem_1fr] md:gap-8">
+    <article className="paper-card border-t border-line py-6 grid gap-2 md:grid-cols-[10rem_1fr] md:gap-8">
       <div className="text-sm text-muted">
         <time dateTime={d.date}>{formatDate(d.date)}</time>
         {d.effective && <p className="mt-1 text-accent">Effective {formatDate(d.effective, { month: "short", day: "numeric", year: "numeric" })}</p>}

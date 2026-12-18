@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./dispatch.css";
+import "./paper.css";
 import { getSite, absoluteUrl } from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -58,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <style dangerouslySetInnerHTML={{ __html: themeCss() }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()) }} />
       </head>
-      <body className={`min-h-screen flex flex-col${isStore ? " layout-store" : ""}${isDispatch ? " layout-dispatch" : ""}`}>
+      <body className={`min-h-screen flex flex-col${isStore ? " layout-store" : ""}${isDispatch ? " layout-dispatch" : ""}${site.theme.style === "paper" ? " style-paper" : ""}`}>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:p-2 focus:bg-surface">Skip to content</a>
         {isStore ? <StoreHeader /> : isDispatch ? <DispatchHeader /> : <Header />}
         <main id="main" className="flex-1">{children}</main>

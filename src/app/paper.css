@@ -1,0 +1,98 @@
+/* Paper-craft look. Turned on per site with "theme": { "style": "paper" } in site.json, which adds
+   the class "style-paper" to <body>. Every rule is scoped to that class, so other sites are unaffected.
+   Colors always come from the site's palette variables; nothing here changes text colors, so contrast is the same as before. */
+
+.style-paper {
+  --paper-shadow-1: 0 1px 1px rgba(10, 26, 47, 0.16);
+  --paper-shadow-2: 0 10px 18px -8px rgba(10, 26, 47, 0.28);
+  --edge-b: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='14' viewBox='0 0 320 14' preserveAspectRatio='none'><path d='M0 0H320V8L309 10L296 5L281 11L270 7L253 12L241 6L226 11L209 5L196 10L181 6L163 12L150 7L134 11L119 5L104 10L90 6L73 12L61 7L44 11L30 5L16 10L0 7Z'/></svg>");
+  --edge-t: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='14' viewBox='0 0 320 14' preserveAspectRatio='none'><path d='M0 14H320V6L309 4L296 9L281 3L270 7L253 2L241 8L226 3L209 9L196 4L181 8L163 2L150 7L134 3L119 9L104 4L90 8L73 2L61 7L44 3L30 9L16 4L0 7Z'/></svg>");
+  background-color: var(--c-paper); position: relative;
+}
+/* Paper grain over the whole page. */
+.style-paper::before {
+  content: ""; position: absolute; inset: 0; z-index: 60; pointer-events: none; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Header: a sheet pinned over the page, with a ribbon of torn strips under it. */
+.style-paper header.paper-header { background: var(--c-paper); backdrop-filter: none; filter: drop-shadow(0 4px 5px rgba(10, 26, 47, 0.18)); }
+.style-paper .palette-band {
+  height: 14px; margin-bottom: -4px;
+  background: linear-gradient(90deg, var(--c-highlight, var(--c-accent)) 0 33.3%, var(--c-accent) 33.3% 66.6%, var(--c-copper, var(--c-accent)) 66.6%);
+  -webkit-mask: var(--edge-b) 0 0 / 320px 14px repeat-x; mask: var(--edge-b) 0 0 / 320px 14px repeat-x;
+}
+
+/* Buttons: a red sheet with a gold sheet peeking out underneath, pressed down on click. */
+.style-paper .paper-btn {
+  border-radius: 3px; position: relative; transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: 3px 3px 0 var(--c-highlight), 4px 6px 8px -2px rgba(10, 26, 47, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.style-paper .paper-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--c-highlight), 6px 9px 10px -2px rgba(10, 26, 47, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22); filter: none; }
+.style-paper .paper-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--c-highlight), 1px 2px 3px rgba(10, 26, 47, 0.4); }
+.style-paper .paper-btn-alt { background: var(--c-paper); color: var(--c-ink); border: 0; box-shadow: 3px 3px 0 var(--c-copper), 4px 6px 8px -2px rgba(0, 0, 0, 0.5); }
+.style-paper .paper-btn-alt:hover { background: var(--c-paper); box-shadow: 4px 4px 0 var(--c-copper), 6px 9px 10px -2px rgba(0, 0, 0, 0.5); }
+
+/* Hero: dark paper, with cut-paper ridges layered along the bottom. */
+.style-paper .paper-hero { box-shadow: inset 0 -10px 30px -10px rgba(0, 0, 0, 0.5); }
+.style-paper .paper-ridges { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(70px, 12vw, 150px); z-index: 0; pointer-events: none; }
+.style-paper .paper-ridges path { filter: drop-shadow(0 -4px 5px rgba(0, 0, 0, 0.35)); }
+
+/* Cards: a sheet with a cut, folded corner. The shadow follows the cut shape. */
+.style-paper .paper-card {
+  position: relative; isolation: isolate; border: 0; background: none; border-radius: 0;
+  filter: drop-shadow(0 1px 1px rgba(10, 26, 47, 0.25)) drop-shadow(0 8px 10px rgba(10, 26, 47, 0.14));
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.style-paper .paper-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c-surface);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+}
+.style-paper .paper-card::after {
+  content: ""; position: absolute; top: 0; right: 0; width: 22px; height: 22px; z-index: -1;
+  background: linear-gradient(225deg, transparent 50%, var(--c-accent-soft, #f5e6d6) 50%);
+  filter: drop-shadow(-1px 1px 1px rgba(10, 26, 47, 0.3));
+}
+.style-paper a.paper-card:hover { transform: translateY(-3px) rotate(-0.25deg); filter: drop-shadow(0 1px 1px rgba(10, 26, 47, 0.25)) drop-shadow(0 14px 14px rgba(10, 26, 47, 0.2)); }
+
+/* Practice-area grid: separate sheets instead of one ruled table. */
+.style-paper .paper-grid { gap: 1.25rem; background: none; border: 0; overflow: visible; border-radius: 0; }
+.style-paper .paper-grid > .paper-card:nth-child(3n + 2) { margin-top: 0.4rem; }
+.style-paper .paper-grid > .paper-card:hover { background: none; }
+
+/* Update list: each item is its own sheet. */
+.style-paper .paper-list { border: 0; display: grid; gap: 1rem; }
+.style-paper .paper-list > .paper-card { padding: 1.5rem 1.75rem; border: 0; }
+
+/* Call-to-action band: three stacked sheets, slightly rotated, with a torn left edge strip. */
+.style-paper .paper-cta {
+  position: relative; border: 0; border-radius: 3px; background: var(--c-accent-soft);
+  box-shadow: 0 1px 2px rgba(10, 26, 47, 0.25), 6px 6px 0 -1px var(--c-highlight), 6px 6px 3px -1px rgba(10, 26, 47, 0.3), 12px 12px 0 -2px var(--c-copper), 12px 12px 6px -2px rgba(10, 26, 47, 0.3);
+}
+
+/* Page title banner: a paper strip with a torn bottom edge. */
+.style-paper .paper-pageheader { position: relative; border: 0; background: var(--c-surface); filter: drop-shadow(0 4px 4px rgba(10, 26, 47, 0.2)); margin-bottom: 14px; }
+.style-paper .paper-pageheader::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -13px; height: 14px; background: var(--c-surface);
+  -webkit-mask: var(--edge-b) 0 0 / 320px 14px repeat-x; mask: var(--edge-b) 0 0 / 320px 14px repeat-x;
+}
+
+/* Tags: small paper labels. */
+.style-paper .paper-tag { border: 0; border-radius: 2px; background: var(--c-accent-soft); box-shadow: 0 1px 1px rgba(10, 26, 47, 0.22); }
+
+/* Form fields: slips of paper cut into the page. */
+.style-paper .paper-field { border-radius: 2px; border-color: var(--c-line); box-shadow: inset 0 2px 3px rgba(10, 26, 47, 0.1); }
+
+/* Photos: printed and set down with a white border. */
+.style-paper .paper-photo { border: 0; border-radius: 1px; outline: 10px solid #fff; outline-offset: -1px; box-shadow: 0 0 0 11px #fff, 0 10px 18px 6px rgba(10, 26, 47, 0.3); transform: rotate(1.2deg); margin: 12px; width: calc(100% - 24px); }
+
+/* Footer: a navy sheet with a torn top edge, over a layered gold, red and copper strip. */
+.style-paper .paper-footer { position: relative; isolation: isolate; margin-top: 7rem; }
+.style-paper .paper-footer .palette-band { position: absolute; left: 0; right: 0; top: -31px; height: 32px; margin: 0; z-index: -1; -webkit-mask: var(--edge-t) 100px 0 / 320px 14px repeat-x, linear-gradient(#000 0 0) 0 14px / 100% 18px no-repeat; mask: var(--edge-t) 100px 0 / 320px 14px repeat-x, linear-gradient(#000 0 0) 0 14px / 100% 18px no-repeat; }
+.style-paper .paper-footer::before { content: ""; position: absolute; left: 0; right: 0; top: -13px; height: 14px; background: var(--c-ink); -webkit-mask: var(--edge-t) 0 0 / 320px 14px repeat-x; mask: var(--edge-t) 0 0 / 320px 14px repeat-x; filter: drop-shadow(0 -3px 3px rgba(0, 0, 0, 0.25)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .style-paper .paper-btn, .style-paper .paper-card { transition: none; }
+  .style-paper a.paper-card:hover, .style-paper .paper-btn:hover, .style-paper .paper-btn:active { transform: none; }
+}
+@media print { .style-paper::before { display: none; } }
