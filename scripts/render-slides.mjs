@@ -35,17 +35,27 @@ const files = fs.readdirSync(seriesDir).filter((f) => f.endsWith(".md") && (type
 if (!files.length) throw new Error(`No slideshow scripts found in ${seriesDir}`);
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+// Designs: which slides use the dark treatment (cover colors), and the cover's top bar.
+const DESIGNS = {
+  classic: { dark: (n) => n === 1 },
+  dark: { dark: () => true },
+  light: { dark: () => false },
+  bold: { dark: (n) => n === 1, boldCover: true },
+};
+
 // Paper-craft version (theme.style "paper"): layered cut-paper sheets with deckled edges, soft shadows,
 // paper grain and a folded corner. Same content, same colors.
-function paperPage(slide, n, total) {
-  const cover = n === 1;
+function paperPage(slide, n, total, design) {
+  const d = DESIGNS[design] ?? DESIGNS.classic;
+  const cover = d.dark(n);
+  const first = n === 1;
   const big = height > 1500;
   const inset = 44, sheetW = width - inset * 2, sheetH = height - inset * 2 - 6;
   const fold = 96;
   const sheet = deckle(sheetW, sheetH, n * 7 + 1, { amp: 4, step: 20, fold });
   const under1 = deckle(sheetW, sheetH, n * 7 + 2, { amp: 6, step: 26 });
   const under2 = deckle(sheetW, sheetH, n * 7 + 3, { amp: 6, step: 30 });
-  const sheetBg = cover ? c.ink : c.surface;
+  const sheetBg = d.boldCover && first ? c.accent : cover ? c.ink : c.surface;
   const fg = cover ? c.paper : c.ink;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -64,8 +74,8 @@ function paperPage(slide, n, total) {
   .bar { height: 14px; width: 160px; background: ${cover ? c.highlight : c.accent}; margin-bottom: 48px; clip-path: ${deckle(160, 14, n, { amp: 2, step: 12 })}; }
   main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 36px; }
   h1 { font-family: ${fonts.heading}; font-weight: 700; line-height: 1.08; letter-spacing: -0.01em;
-    font-size: ${cover ? 100 : 74}px; color: ${fg}; margin-bottom: 40px; }
-  p, li { font-size: ${cover ? 44 : 42}px; line-height: 1.38; color: ${cover ? c.highlight : c.charcoal}; }
+    font-size: ${first ? 100 : 74}px; color: ${fg}; margin-bottom: 40px; }
+  p, li { font-size: ${first ? 44 : 42}px; line-height: 1.38; color: ${cover ? c.highlight : c.charcoal}; }
   p + p { margin-top: 28px; }
   ul { list-style: none; }
   li { padding-left: 48px; position: relative; margin-bottom: 24px; }
@@ -86,9 +96,11 @@ function paperPage(slide, n, total) {
   </body></html>`;
 }
 
-function page(slide, n, total) {
-  if (config.theme.style === "paper") return paperPage(slide, n, total);
-  const cover = n === 1;
+function page(slide, n, total, design) {
+  if (config.theme.style === "paper") return paperPage(slide, n, total, design);
+  const d = DESIGNS[design] ?? DESIGNS.classic;
+  const cover = d.dark(n);
+  const first = n === 1;
   const big = height > 1500;
   return `<!doctype html><html><head><meta charset="utf-8"><style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
