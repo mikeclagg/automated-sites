@@ -182,11 +182,11 @@
         "x",
         "video"
       ],
-      "$voices": "Narration voices offered on /admin/ for slideshows and shorts. voiceId is the ElevenLabs voice id. Each site lists its own. Optional music and designs lists replace the defaults in packages/social-options.json.",
+      "$voices": "Narration voices offered on /admin/ for slideshows and shorts. id and voiceId are both the ElevenLabs voice id (the id is what /admin/ stores). legacyIds are older names that saved drafts may still hold. Each site lists its own. Optional music and designs lists replace the defaults in packages/social-options.json.",
       "voices": [
-        { "id": "juniper", "label": "Juniper", "voiceId": "aMSt68OGf4xUZAnLpTU8" },
-        { "id": "brands-caty", "label": "Brands - Caty", "voiceId": "54Cze5LrTSyLgbO6Fhlc" },
-        { "id": "brands-alessandra", "label": "Brands - Alessandra", "voiceId": "ZghUpjl7YBiyT1L4X9B7" }
+        { "id": "aMSt68OGf4xUZAnLpTU8", "label": "Juniper - Biz Casual", "voiceId": "aMSt68OGf4xUZAnLpTU8", "legacyIds": ["juniper"] },
+        { "id": "54Cze5LrTSyLgbO6Fhlc", "label": "Caty  -Wry", "voiceId": "54Cze5LrTSyLgbO6Fhlc", "legacyIds": ["brands-caty"] },
+        { "id": "ZghUpjl7YBiyT1L4X9B7", "label": "Aless -Warm", "voiceId": "ZghUpjl7YBiyT1L4X9B7", "legacyIds": ["brands-alessandra"] }
       ],
       "hashtags": [
         "#AZLaw"

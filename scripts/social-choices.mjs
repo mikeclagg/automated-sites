@@ -36,7 +36,7 @@ if (typeof shorts === "string") {
     const spec = JSON.parse(fs.readFileSync(file, "utf8"));
     const c = json.choices.find((x) => spec.id === x.slug || String(spec.id).endsWith(`-${x.slug}`));
     if (!c) continue;
-    const voice = voices.find((v) => v.id === c.voice);
+    const voice = voices.find((v) => v.id === c.voice || v.legacyIds?.includes(c.voice));
     if (c.voice && !voice?.voiceId) console.warn(`  ${spec.id}: voice "${c.voice}" is not in ${site}/site.json; left unchanged.`);
     if (voice?.voiceId) spec.voice_id = voice.voiceId;
     if (c.music) spec.music = c.music;
