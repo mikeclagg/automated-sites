@@ -1,5 +1,5 @@
 {
-  "$comment": "Everything specific to himbo.news lives in this folder. Brand: black, teal #68CAC6, white (HNN rebrand 2026-12-18). Satire network: every page must read as parody. Fonts: League Gothic is not bundled yet; add it to public/fonts and theme.fontFaces when available.",
+  "$comment": "Everything specific to himbo.news lives in this folder. Brand: black, teal #68CAC6, white (HNN rebrand 2026-12-18). Stays in character: only the hero says it is not real news. Fonts: League Gothic is not bundled yet; add it to public/fonts and theme.fontFaces when available.",
   "id": "himbo",
   "layout": "dispatch",
   "name": "Himbo News Network",
@@ -7,8 +7,8 @@
   "domain": "himbo.news",
   "url": "https://himbo.news",
   "tagline": "All Hasan. All the time. None of it true.",
-  "description": "Himbo News Network (HNN) is a satire news network about streamer Hasan Piker and the streamer-drama world around him. Real smoove, not real news.",
-  "shareDescription": "HNN: all Hasan, all the time, none of it true. A parody news network. Not real news.",
+  "description": "Himbo News Network (HNN): 24-hour coverage of the most important man in America. Real smoove, not real news.",
+  "shareDescription": "HNN: all Hasan, all the time, none of it true. Real smoove, not real news.",
   "locale": "en-US",
   "timezone": "America/New_York",
   "launched": false,
@@ -44,7 +44,7 @@
     { "label": "Archive", "href": "/updates/" }
   ],
   "footer": {
-    "blurbHtml": "Himbo News Network is satire. Nothing here is real news, and we are not affiliated with Hasan Piker in any way. Brock Hollister is a fictional anchor.",
+    "blurbHtml": "Himbo News Network. All Hasan. All the time.",
     "columns": []
   },
   "cta": { "label": "Back to the broadcast", "href": "/#top" },
@@ -52,8 +52,8 @@
     "feed": {
       "enabled": true,
       "title": "The broadcast",
-      "eyebrow": "Breaking, allegedly",
-      "intro": "Dispatches from the HNN newsroom. Everything invented is meant to be obviously invented.",
+      "eyebrow": "Breaking",
+      "intro": "Dispatches from the HNN newsroom. Straight from the HNN newsroom.",
       "homeCount": 12,
       "dispatchJson": false,
       "tags": { "breaking": "HNN Breaking", "data-desk": "Data Desk", "hollister-report": "The Hollister Report" }
@@ -63,11 +63,11 @@
   },
   "business": {
     "schemaType": "NewsMediaOrganization",
-    "legalName": "Himbo News Network (Parody)",
+    "legalName": "Himbo News Network",
     "areaServed": ["Worldwide"],
     "address": { "street": "", "locality": "", "region": "", "postalCode": "" },
     "phone": "",
     "email": ""
   },
-  "legal": { "footerNotice": "HNN is satire. Not real news." }
+  "legal": { "footerNotice": "" }
 }
