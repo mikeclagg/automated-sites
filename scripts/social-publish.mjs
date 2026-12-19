@@ -43,19 +43,39 @@ async function postToFacebook(token, message, link) {
   return json.id;
 }
 
-async function api(base, token, action, body) {
+// The host sometimes answers a request from GitHub's servers with its own "checking your browser"
+// page (HTML that reloads itself after 5 seconds) or a 503 while its database is busy. In both cases
+// social-api.php never ran, so nothing was written and the call is safe to repeat. Wait and try again;
+// if the host still won't answer, the error is marked `retryLater` so the run can try at the next schedule.
+const RETRY_WAIT_MS = Number(process.env.SOCIAL_API_RETRY_MS ?? 15000);
+const RETRY_STATUSES = new Set([502, 503, 504]);
+
+async function apiOnce(base, token, action, body) {
   const res = await fetch(`${base}/social-api.php?action=${action}`, {
     method: body ? "POST" : "GET",
     headers: { Authorization: `Bearer ${token}`, ...(body ? { "Content-Type": "application/json" } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   });
   const text = await res.text();
-  let json = {};
+  let json = null;
   try { json = JSON.parse(text); } catch {}
-  // When the server answers with something that isn't JSON (a PHP warning, an error page), show its start.
+  if (res.ok && json?.ok) return json;
+  // When the server answers with something that isn't JSON (a host check page, a PHP warning, an error page), show its start.
   const snippet = text.replace(/\s+/g, " ").trim().slice(0, 300);
-  if (!res.ok || !json.ok) throw new Error(`${action}: ${res.status} ${json.error ?? `no JSON answer. The server sent: ${snippet || "(empty)"}`}`);
-  return json;
+  const err = new Error(`${action}: ${res.status} ${json?.error ?? `no JSON answer. The server sent: ${snippet || "(empty)"}`}`);
+  err.retryLater = !json || RETRY_STATUSES.has(res.status);
+  throw err;
+}
+
+async function api(base, token, action, body, tries = 4) {
+  for (let i = 1; ; i++) {
+    try { return await apiOnce(base, token, action, body); }
+    catch (err) {
+      if (!err.retryLater || i >= tries) throw err;
+      console.log(`${action}: the host did not answer properly (${err.message.slice(0, 120)}). Trying again (${i + 1} of ${tries}).`);
+      await new Promise((r) => setTimeout(r, RETRY_WAIT_MS * i));
+    }
+  }
 }
 
 /** Every draft in the repo, shaped for the database. */
@@ -151,6 +171,11 @@ for (const site of listSites()) {
       if (!saved) { console.error(`::error::${name} was posted to Facebook as ${id} but not recorded. Mark it posted in /admin/ before the next run.`); failed++; }
     }
   } catch (err) {
+    if (err.retryLater) {
+      // Nothing was synced or posted, and the schedule runs again in two hours, so don't fail the run.
+      console.log(`::warning::${site}: the site's host kept answering with a check page or a busy error (${err.message.slice(0, 200)}). Nothing changed; the next run will try again.`);
+      continue;
+    }
     console.error(`${site}: ${err.message}`);
     failed++;
   }
