@@ -1,0 +1,73 @@
+{
+  "$comment": "Everything specific to himbo.news lives in this folder. Brand: black, teal #68CAC6, white (HNN rebrand 2026-12-18). Satire network: every page must read as parody. Fonts: League Gothic is not bundled yet; add it to public/fonts and theme.fontFaces when available.",
+  "id": "himbo",
+  "layout": "dispatch",
+  "name": "Himbo News Network",
+  "shortName": "HNN",
+  "domain": "himbo.news",
+  "url": "https://himbo.news",
+  "tagline": "All Hasan. All the time. None of it true.",
+  "description": "Himbo News Network (HNN) is a satire news network about streamer Hasan Piker and the streamer-drama world around him. Real smoove, not real news.",
+  "shareDescription": "HNN: all Hasan, all the time, none of it true. A parody news network. Not real news.",
+  "locale": "en-US",
+  "timezone": "America/New_York",
+  "launched": false,
+  "theme": {
+    "preset": "dispatch",
+    "$palette": "HNN: black ground, himbo teal accent, white text. No red, blue or gold.",
+    "colors": {
+      "ink": "#ffffff",
+      "paper": "#000000",
+      "surface": "#0b1b1c",
+      "muted": "#9fc9c7",
+      "line": "#2c5a58",
+      "accent": "#68cac6",
+      "accentInk": "#000000",
+      "accentSoft": "#0b1b1c",
+      "highlight": "#68cac6",
+      "copper": "#2c5a58"
+    },
+    "fonts": {
+      "heading": "'League Gothic', Impact, 'Arial Narrow', sans-serif",
+      "title": "'League Gothic', Impact, 'Arial Narrow', sans-serif",
+      "sub": "'League Gothic', Impact, 'Arial Narrow', sans-serif",
+      "body": "'Helvetica Neue', Arial, sans-serif"
+    },
+    "radius": "0px",
+    "wordmark": { "image": "/img/wordmark.png", "alt": "HNN, Himbo News Network", "width": 103, "height": 48 },
+    "favicon": "/img/favicon.png",
+    "hero": { "image": "/img/hero.jpg", "alt": "The HNN logo over a teal dot-halftone portrait" }
+  },
+  "nav": [
+    { "label": "News", "href": "/#news" },
+    { "label": "Videos", "href": "/#videos" },
+    { "label": "Archive", "href": "/updates/" }
+  ],
+  "footer": {
+    "blurbHtml": "Himbo News Network is satire. Nothing here is real news, and we are not affiliated with Hasan Piker in any way. Brock Hollister is a fictional anchor.",
+    "columns": []
+  },
+  "cta": { "label": "Back to the broadcast", "href": "/#top" },
+  "modules": {
+    "feed": {
+      "enabled": true,
+      "title": "The broadcast",
+      "eyebrow": "Breaking, allegedly",
+      "intro": "Dispatches from the HNN newsroom. Everything invented is meant to be obviously invented.",
+      "homeCount": 12,
+      "dispatchJson": false,
+      "tags": { "breaking": "HNN Breaking", "data-desk": "Data Desk", "hollister-report": "The Hollister Report" }
+    },
+    "history": { "enabled": false, "title": "", "intro": "" },
+    "social": { "enabled": false, "accounts": [] }
+  },
+  "business": {
+    "schemaType": "NewsMediaOrganization",
+    "legalName": "Himbo News Network (Parody)",
+    "areaServed": ["Worldwide"],
+    "address": { "street": "", "locality": "", "region": "", "postalCode": "" },
+    "phone": "",
+    "email": ""
+  },
+  "legal": { "footerNotice": "HNN is satire. Not real news." }
+}
