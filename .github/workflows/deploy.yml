@@ -26,7 +26,7 @@ jobs:
     outputs:
       list: ${{ steps.plan.outputs.list }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - id: plan
         env:
           SECRETS_JSON: ${{ toJSON(secrets) }}
@@ -58,8 +58,8 @@ jobs:
     env:
       SITE: ${{ matrix.site }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm

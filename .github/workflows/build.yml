@@ -11,7 +11,7 @@ jobs:
     outputs:
       list: ${{ steps.list.outputs.list }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - id: list
         run: echo "list=$(ls sites | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
 
@@ -25,8 +25,8 @@ jobs:
     env:
       SITE: ${{ matrix.site }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
