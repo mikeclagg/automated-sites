@@ -4,6 +4,7 @@
 //   POST ?action=sync    {posts:[...]}  copy the drafts from the repo into the database
 //   GET  ?action=queue                  approved posts that are due
 //   POST ?action=posted  {slug, facebookId}  record a Facebook post
+//   POST ?action=posted  {slug, platform: youtube|tiktok, id}  record a YouTube or TikTok post
 require __DIR__ . '/social-lib.php';
 
 $site = site_id();
@@ -29,14 +30,19 @@ if ($action === 'sync' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $st = $pdo->prepare('SELECT * FROM social_posts WHERE site = ? AND slug = ?');
         $st->execute([$site, $key]);
         $row = $st->fetch();
+        $prevExtra = $row ? extra_get($row) : [];
+        $extra = json_encode(array_filter([
+            'youtube' => (string)($p['youtube'] ?? ''), 'tiktok' => (string)($p['tiktok'] ?? ''), 'videoUrl' => $p['videoUrl'] ?? null,
+            'ids' => $prevExtra['ids'] ?? null,
+        ], fn($v) => $v !== '' && $v !== null && $v !== []), JSON_UNESCAPED_SLASHES);
         $vals = [
             mb_substr((string)($p['title'] ?? $slug), 0, 400), $p['link'] ?? null, $p['file'] ?? null,
             implode(',', array_map('strval', $p['networks'] ?? [])), $p['facebook'] ?? null, $p['x'] ?? null, $p['video'] ?? null,
-            (string)($p['contentHash'] ?? ''), empty($p['postDraft']) ? 0 : 1,
+            (string)($p['contentHash'] ?? ''), empty($p['postDraft']) ? 0 : 1, $extra,
         ];
         if (!$row) {
-            $pdo->prepare('INSERT INTO social_posts (title, link, source_file, networks, facebook_text, x_text, video_text, content_hash, post_draft, site, kind, slug, status, publish_at, created_at, updated_at)
-                           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+            $pdo->prepare('INSERT INTO social_posts (title, link, source_file, networks, facebook_text, x_text, video_text, content_hash, post_draft, extra, site, kind, slug, status, publish_at, created_at, updated_at)
+                           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
                 ->execute([...$vals, $site, $kind, $key, 'pending', to_utc($p['publishAt'] ?? null), $now, $now]);
             log_event((int)$pdo->lastInsertId(), $actor, 'synced', 'New draft from the repo');
             $added++;
@@ -45,11 +51,11 @@ if ($action === 'sync' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $changed = $row['content_hash'] !== (string)($p['contentHash'] ?? '');
         $status = $row['status'];
         // Editing the text after approval clears the approval, unless it already went out.
-        if ($changed && $status === 'approved' && !$row['facebook_post_id'] && !$row['manual_posted_at']) {
+        if ($changed && $status === 'approved' && !$row['facebook_post_id'] && !$row['manual_posted_at'] && empty(extra_get($row)['ids'])) {
             $status = 'pending';
             $reset++;
         }
-        $pdo->prepare('UPDATE social_posts SET title=?, link=?, source_file=?, networks=?, facebook_text=?, x_text=?, video_text=?, content_hash=?, post_draft=?, status=?, gone=0, updated_at=? WHERE id=?')
+        $pdo->prepare('UPDATE social_posts SET title=?, link=?, source_file=?, networks=?, facebook_text=?, x_text=?, video_text=?, content_hash=?, post_draft=?, extra=?, status=?, gone=0, updated_at=? WHERE id=?')
             ->execute([...$vals, $status, $now, $row['id']]);
         if ($status !== $row['status']) log_event((int)$row['id'], $actor, 'approval_cleared', 'The draft text changed after approval');
         elseif ($changed) log_event((int)$row['id'], $actor, 'synced', 'Draft text changed');
@@ -75,7 +81,11 @@ if ($action === 'choices' && $_SERVER['REQUEST_METHOD'] === 'GET') {
 if ($action === 'queue' && $_SERVER['REQUEST_METHOD'] === 'GET') {
     $st = $pdo->prepare("SELECT * FROM social_posts WHERE site = ? AND kind = 'update' AND status = 'approved' AND gone = 0 AND (publish_at IS NULL OR publish_at <= ?) ORDER BY created_at");
     $st->execute([$site, now_utc()]);
-    $rows = array_values(array_filter($st->fetchAll(), fn($r) => $r['post_draft'] || (in_array('facebook', explode(',', $r['networks'])) && !$r['facebook_post_id'])));
+    $rows = array_values(array_filter($st->fetchAll(), function ($r) {
+        if ($r['post_draft']) return true;
+        $nets = explode(',', $r['networks']); $ids = extra_get($r)['ids'] ?? [];
+        return (in_array('facebook', $nets) && !$r['facebook_post_id']) || (in_array('youtube', $nets) && empty($ids['youtube'])) || (in_array('tiktok', $nets) && empty($ids['tiktok']));
+    }));
     reply(200, ['ok' => true, 'posts' => array_map('row_out', $rows)]);
 }
 
@@ -84,6 +94,14 @@ if ($action === 'posted' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $st = $pdo->prepare('SELECT id FROM social_posts WHERE site = ? AND slug = ?');
     $st->execute([$site, 'update/' . (string)($b['slug'] ?? '')]);
     $row = $st->fetch();
+    $platform = (string)($b['platform'] ?? '');
+    if ($row && in_array($platform, ['youtube', 'tiktok'], true) && (string)($b['id'] ?? '') !== '') {
+        $full = $pdo->prepare('SELECT * FROM social_posts WHERE id = ?'); $full->execute([$row['id']]);
+        $ex = extra_get($full->fetch()); $ex['ids'][$platform] = (string)$b['id'];
+        $pdo->prepare('UPDATE social_posts SET extra = ?, updated_at = ? WHERE id = ?')->execute([json_encode($ex, JSON_UNESCAPED_SLASHES), now_utc(), $row['id']]);
+        log_event((int)$row['id'], $actor, "posted_$platform", (string)$b['id']);
+        reply(200, ['ok' => true]);
+    }
     $fb = (string)($b['facebookId'] ?? '');
     if (!$row || $fb === '') reply(400, ['ok' => false, 'error' => 'Unknown post or missing facebookId.']);
     $pdo->prepare('UPDATE social_posts SET facebook_post_id = ?, facebook_posted_at = ?, updated_at = ? WHERE id = ?')->execute([$fb, now_utc(), now_utc(), $row['id']]);

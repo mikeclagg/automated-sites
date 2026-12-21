@@ -95,6 +95,9 @@ function ensure_schema(PDO $pdo): void {
     // Per-post video choices (slide design, voice, music), added after the first release.
     try { $pdo->query('SELECT design, voice, music FROM social_posts LIMIT 0'); }
     catch (Throwable $e) { foreach (['design', 'voice', 'music'] as $col) { try { $pdo->exec("ALTER TABLE social_posts ADD COLUMN $col VARCHAR(64) NULL"); } catch (Throwable $e2) {} } }
+    // YouTube/TikTok text, the video URL and the ids those platforms returned (JSON), added later.
+    try { $pdo->query('SELECT extra FROM social_posts LIMIT 0'); }
+    catch (Throwable $e) { try { $pdo->exec("ALTER TABLE social_posts ADD COLUMN extra $text NULL"); } catch (Throwable $e2) {} }
     $pdo->exec("CREATE TABLE IF NOT EXISTS social_post_events (
         id $id,
         post_id INT NOT NULL,
@@ -136,5 +139,13 @@ function row_out(array $r): array {
         'design' => $r['design'] ?? null, 'voice' => $r['voice'] ?? null, 'music' => $r['music'] ?? null,
         'note' => $r['note'], 'facebookPostId' => $r['facebook_post_id'], 'facebookPostedAt' => to_iso($r['facebook_posted_at']),
         'manualPostedAt' => to_iso($r['manual_posted_at']),
+        'youtube' => extra_get($r)['youtube'] ?? '', 'tiktok' => extra_get($r)['tiktok'] ?? '', 'videoUrl' => extra_get($r)['videoUrl'] ?? null,
+        'platformIds' => (object)(extra_get($r)['ids'] ?? []),
     ];
+}
+
+/** The JSON `extra` column as an array. */
+function extra_get(array $r): array {
+    $d = json_decode((string)($r['extra'] ?? ''), true);
+    return is_array($d) ? $d : [];
 }
