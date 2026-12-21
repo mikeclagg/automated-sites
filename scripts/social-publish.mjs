@@ -19,6 +19,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { listSites, loadSite, updates, readMd, arg } from "./lib/sites.mjs";
+import { downloadVideo, postToYouTube, postToTikTok, TIKTOK_MAX_BYTES } from "./lib/social-platforms.mjs";
 
 const live = !!arg("live");
 const GRAPH = `${process.env.GRAPH_API_BASE || "https://graph.facebook.com"}/${process.env.GRAPH_API_VERSION || "v27.0"}`;
@@ -88,12 +89,13 @@ function collectDrafts(site, dir, config) {
     const { data, content } = readMd(path.join(socialDir, f));
     const slug = String(data.update ?? f.replace(/\.md$/, ""));
     const post = updates(site).find((u) => u.slug === slug);
+    const youtube = section(content, "YouTube"), tiktok = section(content, "TikTok");
     const facebook = section(content, "Facebook"), x = section(content, "X"), video = section(content, "Video script");
     out.push({
       kind: "update", slug, title: post?.data.title ?? slug, link: data.link, file: rel("social", f),
-      networks: data.networks ?? ["facebook"], facebook, x, video, postDraft: drafts.get(slug) ?? true,
+      networks: data.networks ?? ["facebook"], facebook, x, video, youtube, tiktok, videoUrl: data.videoUrl ?? null, postDraft: drafts.get(slug) ?? true,
       publishAt: data.publishAt ? String(data.publishAt instanceof Date ? data.publishAt.toISOString() : data.publishAt) : null,
-      contentHash: sha(JSON.stringify([post?.data.title, data.link, facebook, x, video, data.networks])),
+      contentHash: sha(JSON.stringify([post?.data.title, data.link, facebook, x, video, data.networks, ...(youtube || tiktok || data.videoUrl ? [youtube, tiktok, data.videoUrl] : [])])),
     });
   }
   const seriesDir = path.join(socialDir, "series");
@@ -134,6 +136,7 @@ for (const site of listSites()) {
   if (!apiToken) { console.log(`${site}: no SOCIAL_API_TOKEN_${envName(site)} secret yet, so approvals are not connected. Skipping (see docs/approvals.md).`); continue; }
   const base = (process.env.SOCIAL_API_BASE || config.url).replace(/\/$/, "");
   const fbToken = secret(`FACEBOOK_PAGE_TOKEN_${envName(site)}`);
+  const tiktokPrivacy = config.modules?.social?.tiktokPrivacy ?? "SELF_ONLY"; // public posts need TikTok's app audit
 
   try {
     if (live) {
@@ -152,23 +155,58 @@ for (const site of listSites()) {
         if (removeDraftLine(file)) { undrafted.push(site); console.log(`${name}: approved. Site post published; waiting for the deploy before posting to Facebook.`); }
         continue;
       }
-      if (!q.networks.includes("facebook") || q.facebookPostId) continue;
-      if (!q.facebook) { console.log(`${name}: no Facebook text, skipping.`); continue; }
-      if (!live) { console.log(`${name}: would post to Facebook (${q.facebook.length} characters) with link ${q.link}`); continue; }
-      if (!(await isLive(q.link))) { console.log(`${name}: ${q.link} is not live yet, will try on the next run.`); continue; }
-      if (!fbToken) { console.log(`${name}: no FACEBOOK_PAGE_TOKEN_${envName(site)} set, skipping.`); failed++; continue; }
-      let id;
-      try { id = await postToFacebook(fbToken, q.facebook, q.link); }
-      catch (err) { console.error(`${name}: ${err.message}`); failed++; continue; }
-      console.log(`${name}: posted to Facebook as ${id}.`);
-      posted++;
-      // The post is out. Make sure the database hears about it, or the next run would post it again.
-      let saved = false;
-      for (let i = 0; i < 4 && !saved; i++) {
-        try { await api(base, apiToken, "posted", { slug: q.slug, facebookId: id }); saved = true; }
-        catch (err) { console.error(`${name}: could not record Facebook id ${id} (${err.message}); retrying.`); await new Promise((r) => setTimeout(r, 2000 * (i + 1))); }
+      const wantFb = q.networks.includes("facebook") && !q.facebookPostId;
+      const wantYt = q.networks.includes("youtube") && !q.platformIds?.youtube;
+      const wantTt = q.networks.includes("tiktok") && !q.platformIds?.tiktok;
+      if (!wantFb && !wantYt && !wantTt) continue;
+      if (!live) {
+        if (wantFb) console.log(`${name}: would post to Facebook (${q.facebook.length} characters) with link ${q.link}`);
+        if (wantYt) console.log(`${name}: would upload ${q.videoUrl ?? "(no videoUrl set!)"} to YouTube`);
+        if (wantTt) console.log(`${name}: would upload ${q.videoUrl ?? "(no videoUrl set!)"} to TikTok (${tiktokPrivacy})`);
+        continue;
       }
-      if (!saved) { console.error(`::error::${name} was posted to Facebook as ${id} but not recorded. Mark it posted in /admin/ before the next run.`); failed++; }
+      if (!(await isLive(q.link))) { console.log(`${name}: ${q.link} is not live yet, will try on the next run.`); continue; }
+      // The post is out. Make sure the database hears about it, or the next run would post it again.
+      const record = async (label, body) => {
+        for (let i = 0; i < 4; i++) {
+          try { await api(base, apiToken, "posted", { slug: q.slug, ...body }); return; }
+          catch (err) { console.error(`${name}: could not record ${label} (${err.message}); retrying.`); await new Promise((r) => setTimeout(r, 2000 * (i + 1))); }
+        }
+        console.error(`::error::${name} was posted to ${label} but not recorded. Mark it posted in /admin/ before the next run.`); failed++;
+      };
+      const attempt = async (label, fn) => {
+        try { return await fn(); } catch (err) { console.error(`${name}: ${label}: ${err.message}`); failed++; return null; }
+      };
+      if (wantFb) {
+        if (!q.facebook) console.log(`${name}: no Facebook text, skipping.`);
+        else if (!fbToken) { console.log(`${name}: no FACEBOOK_PAGE_TOKEN_${envName(site)} set, skipping.`); failed++; }
+        else {
+          const id = await attempt("Facebook", () => postToFacebook(fbToken, q.facebook, q.link));
+          if (id) { console.log(`${name}: posted to Facebook as ${id}.`); posted++; await record(`Facebook id ${id}`, { facebookId: id }); }
+        }
+      }
+      let video = null;
+      const needVideo = async () => (video ??= await attempt("video download", () => downloadVideo(q.videoUrl, TIKTOK_MAX_BYTES)));
+      if (wantYt) {
+        const creds = { clientId: secret("YOUTUBE_CLIENT_ID"), clientSecret: secret("YOUTUBE_CLIENT_SECRET"), refreshToken: secret(`YOUTUBE_REFRESH_TOKEN_${envName(site)}`) };
+        if (!Object.values(creds).every(Boolean)) { console.log(`${name}: YouTube secrets not set (YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN_${envName(site)}), skipping.`); }
+        else if (!q.videoUrl) { console.log(`${name}: no videoUrl in the draft, skipping YouTube.`); }
+        else if (await needVideo()) {
+          const text = q.youtube || q.facebook || q.title;
+          const id = await attempt("YouTube", () => postToYouTube({ ...creds, title: `${q.title} #Shorts`, description: `${text}\n\n${q.link}`, video, privacy: config.modules?.social?.youtubePrivacy ?? "public" }));
+          if (id) { console.log(`${name}: uploaded to YouTube as ${id}.`); posted++; await record(`YouTube id ${id}`, { platform: "youtube", id }); }
+        }
+      }
+      if (wantTt) {
+        const creds = { clientKey: secret("TIKTOK_CLIENT_KEY"), clientSecret: secret("TIKTOK_CLIENT_SECRET"), refreshToken: secret(`TIKTOK_REFRESH_TOKEN_${envName(site)}`) };
+        if (!Object.values(creds).every(Boolean)) { console.log(`${name}: TikTok secrets not set (TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN_${envName(site)}), skipping.`); }
+        else if (!q.videoUrl) { console.log(`${name}: no videoUrl in the draft, skipping TikTok.`); }
+        else if (await needVideo()) {
+          const id = await attempt("TikTok", () => postToTikTok({ ...creds, title: q.tiktok || q.facebook || q.title, video, privacy: tiktokPrivacy,
+            onNewRefreshToken: () => console.log(`::warning::TikTok issued a new refresh token; update the TIKTOK_REFRESH_TOKEN_${envName(site)} secret if the next run fails to sign in.`) }));
+          if (id) { console.log(`${name}: sent to TikTok as ${id} (${tiktokPrivacy}).`); posted++; await record(`TikTok id ${id}`, { platform: "tiktok", id }); }
+        }
+      }
     }
   } catch (err) {
     if (err.retryLater) {

@@ -35,3 +35,14 @@ The workflow needs a Page access token that can post to the Page. (Approvals the
 5. In GitHub, go to **Settings → Secrets and variables → Actions** and add a repository secret named `FACEBOOK_PAGE_TOKEN_MILLERESQ` (use the site folder name in capitals for other sites).
 
 Run the workflow by hand from the Actions tab to test it. Without `--live`, `npm run social:publish` only shows what would be posted (it needs `SOCIAL_API_TOKEN_<SITE>` in the environment).
+
+## YouTube Shorts and TikTok (approval-gated)
+
+Add `youtube` and/or `tiktok` to a draft's `networks`, and set `videoUrl` in its front matter to a public mp4 (for example one uploaded to the site's `public/media/`). Optional `## YouTube` and `## TikTok` sections hold the description and caption; both fall back to the Facebook text. Nothing goes out until the post is approved on `/admin/`, the same gate as Facebook. After the post is live, the workflow downloads the video, uploads it, and records the id in the database (`extra` column), so it is never sent twice.
+
+Secrets (repository, never in git):
+
+- YouTube: `YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`, `YOUTUBE_REFRESH_TOKEN_<SITE>`. Create an OAuth client in Google Cloud, enable YouTube Data API v3, and get a refresh token for the channel with the `youtube.upload` scope. An unverified API project can only upload private videos, so run Google's audit before relying on public posts. Uploads use about 1,600 quota units each of the 10,000 daily.
+- TikTok: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN_<SITE>`. Register an app at developers.tiktok.com with the Content Posting API and `video.publish`. Until TikTok audits the app, posts can only be `SELF_ONLY` (private), which is the default; set `modules.social.tiktokPrivacy` in `site.json` to `PUBLIC_TO_EVERYONE` after the audit. TikTok may rotate the refresh token; the workflow warns when it does.
+
+`node scripts/test-social-platforms.mjs` checks both uploaders against a local fake server.
