@@ -1,0 +1,698 @@
+{
+  "$comment": "This day in horror history. One entry per film; month and day pick the calendar date. Seeded 2026-12-25 from the anniversaries collection of the Hyped Horror artifact database, which the weekly dispatch keeps verified.",
+  "events": [
+    {
+      "month": 10,
+      "day": 17,
+      "year": 2025,
+      "title": "Black Phone 2",
+      "text": "The Grabber dials back in from beyond the grave."
+    },
+    {
+      "month": 10,
+      "day": 18,
+      "year": 2002,
+      "title": "The Ring",
+      "text": "Seven days. One tape. America never looked at VHS the same way."
+    },
+    {
+      "month": 10,
+      "day": 18,
+      "year": 2019,
+      "title": "The Lighthouse",
+      "text": "Two keepers, one rock, a lot of booze, and something in the light."
+    },
+    {
+      "month": 10,
+      "day": 18,
+      "year": 2024,
+      "title": "Smile 2",
+      "text": "The curse goes on world tour with a pop star."
+    },
+    {
+      "month": 10,
+      "day": 19,
+      "year": 1990,
+      "title": "Night of the Living Dead",
+      "text": "Tom Savini remakes his mentor's classic, and Barbara finally fights back."
+    },
+    {
+      "month": 10,
+      "day": 19,
+      "year": 2018,
+      "title": "Halloween",
+      "text": "Laurie Strode skips the sequels and loads the shotgun."
+    },
+    {
+      "month": 10,
+      "day": 21,
+      "year": 1988,
+      "title": "Halloween 4: The Return of Michael Myers",
+      "text": "Michael comes home, and Jamie Lloyd inherits the family curse."
+    },
+    {
+      "month": 10,
+      "day": 21,
+      "year": 2011,
+      "title": "Paranormal Activity 3",
+      "text": "Rewind to 1988 and a camcorder on an oscillating fan. Pure dread."
+    },
+    {
+      "month": 10,
+      "day": 21,
+      "year": 2016,
+      "title": "Ouija: Origin of Evil",
+      "text": "Mike Flanagan turns a board-game sequel into a genuine '60s chiller."
+    },
+    {
+      "month": 10,
+      "day": 22,
+      "year": 1982,
+      "title": "Halloween III: Season of the Witch",
+      "text": "No Michael, just killer masks and a jingle you'll never shake."
+    },
+    {
+      "month": 10,
+      "day": 22,
+      "year": 2004,
+      "title": "The Grudge",
+      "text": "That croak. That staircase crawl. J-horror conquers the multiplex."
+    },
+    {
+      "month": 10,
+      "day": 22,
+      "year": 2010,
+      "title": "Paranormal Activity 2",
+      "text": "The pool cleaner was trying to warn us."
+    },
+    {
+      "month": 10,
+      "day": 23,
+      "year": 1987,
+      "title": "Prince of Darkness",
+      "text": "Carpenter puts Satan in a canister and physics on trial."
+    },
+    {
+      "month": 10,
+      "day": 23,
+      "year": 2009,
+      "title": "Saw VI",
+      "text": "Jigsaw takes aim at the health-insurance industry."
+    },
+    {
+      "month": 10,
+      "day": 24,
+      "year": 1986,
+      "title": "Trick or Treat",
+      "text": "Spin a metal record backwards and the dead rocker shreds back."
+    },
+    {
+      "month": 10,
+      "day": 24,
+      "year": 2008,
+      "title": "Let the Right One In",
+      "text": "Sweden's frozen vampire romance melts the festival circuit."
+    },
+    {
+      "month": 10,
+      "day": 24,
+      "year": 2008,
+      "title": "Saw V",
+      "text": "Five strangers, one shared lesson: teamwork beats traps."
+    },
+    {
+      "month": 10,
+      "day": 25,
+      "year": 1996,
+      "title": "Thinner",
+      "text": "One touch from a roadside curse and the pounds just won't stop falling."
+    },
+    {
+      "month": 10,
+      "day": 25,
+      "year": 2002,
+      "title": "Ghost Ship",
+      "text": "That opening deck scene still cuts deep."
+    },
+    {
+      "month": 10,
+      "day": 26,
+      "year": 2001,
+      "title": "Thir13en Ghosts",
+      "text": "A glass house, a dozen angry spirits and goggles you never want to take off."
+    },
+    {
+      "month": 10,
+      "day": 26,
+      "year": 2007,
+      "title": "Saw IV",
+      "text": "Jigsaw's on the slab, but the games keep running."
+    },
+    {
+      "month": 10,
+      "day": 26,
+      "year": 2018,
+      "title": "Suspiria",
+      "text": "Guadagnino swaps Argento's neon for dance-floor witchcraft."
+    },
+    {
+      "month": 10,
+      "day": 27,
+      "year": 1978,
+      "title": "Halloween",
+      "text": "Haddonfield, a white mask, and the birth of the modern slasher."
+    },
+    {
+      "month": 10,
+      "day": 27,
+      "year": 1989,
+      "title": "Shocker",
+      "text": "Wes Craven fries a killer and sends him surfing the TV signal."
+    },
+    {
+      "month": 10,
+      "day": 27,
+      "year": 2006,
+      "title": "Saw III",
+      "text": "Jigsaw's on his deathbed, and the games only get nastier."
+    },
+    {
+      "month": 10,
+      "day": 27,
+      "year": 2023,
+      "title": "Five Nights at Freddy's",
+      "text": "The animatronics clock in, and the night shift gets deadly."
+    },
+    {
+      "month": 10,
+      "day": 28,
+      "year": 2005,
+      "title": "Saw II",
+      "text": "More traps, more players, and a house full of bad choices."
+    },
+    {
+      "month": 10,
+      "day": 29,
+      "year": 1999,
+      "title": "House on Haunted Hill",
+      "text": "Dark Castle's debut: Geoffrey Rush does Vincent Price, the house does the rest."
+    },
+    {
+      "month": 10,
+      "day": 29,
+      "year": 2004,
+      "title": "Saw",
+      "text": "Two men, one bathroom, and a hacksaw that changed horror for a decade."
+    },
+    {
+      "month": 10,
+      "day": 29,
+      "year": 2021,
+      "title": "Antlers",
+      "text": "Scott Cooper takes the wendigo myth to an Oregon mining town."
+    },
+    {
+      "month": 10,
+      "day": 29,
+      "year": 2021,
+      "title": "Last Night in Soho",
+      "text": "Edgar Wright's neon nightmare through 1960s London."
+    },
+    {
+      "month": 10,
+      "day": 30,
+      "year": 1981,
+      "title": "Halloween II",
+      "text": "Same night, same hospital, same Shape. Haddonfield never got a breather."
+    },
+    {
+      "month": 10,
+      "day": 30,
+      "year": 1998,
+      "title": "Vampires",
+      "text": "Carpenter sends James Woods west to stake the undead."
+    },
+    {
+      "month": 10,
+      "day": 31,
+      "year": 2013,
+      "title": "Horns",
+      "text": "Daniel Radcliffe sprouts devil horns and everyone starts confessing."
+    },
+    {
+      "month": 11,
+      "day": 1,
+      "year": 1985,
+      "title": "A Nightmare on Elm Street 2: Freddy's Revenge",
+      "text": "Freddy skips the dreams and moves straight into Jesse's body."
+    },
+    {
+      "month": 11,
+      "day": 1,
+      "year": 1991,
+      "title": "The People Under the Stairs",
+      "text": "Craven turns a slumlord's house into a booby-trapped fun house."
+    },
+    {
+      "month": 11,
+      "day": 2,
+      "year": 1990,
+      "title": "Jacob's Ladder",
+      "text": "Tim Robbins can't tell if he's alive, dead or haunted. Neither can we."
+    },
+    {
+      "month": 11,
+      "day": 3,
+      "year": 1976,
+      "title": "Carrie",
+      "text": "De Palma's prom night ends in pig's blood and telekinetic fury."
+    },
+    {
+      "month": 11,
+      "day": 4,
+      "year": 1988,
+      "title": "They Live",
+      "text": "Carpenter hands out sunglasses and the billboards finally tell the truth."
+    },
+    {
+      "month": 11,
+      "day": 4,
+      "year": 1994,
+      "title": "Mary Shelley's Frankenstein",
+      "text": "Branagh goes full gothic opera and De Niro gets the stitches."
+    },
+    {
+      "month": 11,
+      "day": 5,
+      "year": 1982,
+      "title": "Piranha II: The Spawning",
+      "text": "James Cameron's debut, where the piranhas learn to fly."
+    },
+    {
+      "month": 11,
+      "day": 6,
+      "year": 2009,
+      "title": "The Fourth Kind",
+      "text": "Milla Jovovich and some very shaky 'archival' tape bring the abductions home."
+    },
+    {
+      "month": 11,
+      "day": 7,
+      "year": 2008,
+      "title": "Repo! The Genetic Opera",
+      "text": "Bousman's gothic rock opera, where missed organ payments summon the Repo Man."
+    },
+    {
+      "month": 11,
+      "day": 8,
+      "year": 1978,
+      "title": "Magic",
+      "text": "Anthony Hopkins and a ventriloquist dummy named Fats. Guess who's in charge."
+    },
+    {
+      "month": 11,
+      "day": 8,
+      "year": 2019,
+      "title": "Doctor Sleep",
+      "text": "Flanagan threads King and Kubrick and checks back into the Overlook."
+    },
+    {
+      "month": 11,
+      "day": 8,
+      "year": 2024,
+      "title": "Heretic",
+      "text": "Hugh Grant's chatty theologian turns a missionary visit into a locked-house sermon."
+    },
+    {
+      "month": 11,
+      "day": 9,
+      "year": 1984,
+      "title": "A Nightmare on Elm Street",
+      "text": "Craven's dream demon debuts and Johnny Depp takes the worst nap in movie history."
+    },
+    {
+      "month": 11,
+      "day": 9,
+      "year": 1984,
+      "title": "Silent Night, Deadly Night",
+      "text": "Killer Santa sparks picket lines and gets yanked from theaters within a week."
+    },
+    {
+      "month": 11,
+      "day": 9,
+      "year": 1988,
+      "title": "Child's Play",
+      "text": "A Good Guys doll with a strangler inside. Toy aisles never recovered."
+    },
+    {
+      "month": 11,
+      "day": 9,
+      "year": 1990,
+      "title": "Child's Play 2",
+      "text": "Chucky goes back to the factory and the factory regrets it."
+    },
+    {
+      "month": 11,
+      "day": 10,
+      "year": 2017,
+      "title": "Thelma",
+      "text": "Joachim Trier's Norwegian chiller where first love unlocks something terrifying."
+    },
+    {
+      "month": 11,
+      "day": 11,
+      "year": 1994,
+      "title": "Interview with the Vampire",
+      "text": "Cruise, Pitt and a young Kirsten Dunst make immortality look exhausting."
+    },
+    {
+      "month": 11,
+      "day": 12,
+      "year": 1982,
+      "title": "Creepshow",
+      "text": "King and Romero turn EC Comics into five gooey bedtime stories."
+    },
+    {
+      "month": 11,
+      "day": 12,
+      "year": 2004,
+      "title": "Seed of Chucky",
+      "text": "Chucky and Tiffany become parents, and Jennifer Tilly plays Jennifer Tilly."
+    },
+    {
+      "month": 11,
+      "day": 13,
+      "year": 1992,
+      "title": "Bram Stoker's Dracula",
+      "text": "Coppola does every effect in-camera and the costumes walk off with an Oscar."
+    },
+    {
+      "month": 11,
+      "day": 14,
+      "year": 2025,
+      "title": "Keeper",
+      "text": "Osgood Perkins sends Tatiana Maslany on a cabin getaway that goes very wrong."
+    },
+    {
+      "month": 11,
+      "day": 15,
+      "year": 1925,
+      "title": "The Phantom of the Opera",
+      "text": "Chaney built that skull himself and silent audiences never recovered."
+    },
+    {
+      "month": 11,
+      "day": 15,
+      "year": 1966,
+      "title": "Manos: The Hands of Fate",
+      "text": "A fertilizer salesman's El Paso folly becomes MST3K's gift to the world."
+    },
+    {
+      "month": 11,
+      "day": 15,
+      "year": 1985,
+      "title": "Once Bitten",
+      "text": "Jim Carrey's neck becomes the hottest property in Hollywood."
+    },
+    {
+      "month": 11,
+      "day": 16,
+      "year": 1984,
+      "title": "Night of the Comet",
+      "text": "Valley girls, a mall, and the apocalypse on a very good hair day."
+    },
+    {
+      "month": 11,
+      "day": 17,
+      "year": 2023,
+      "title": "Thanksgiving",
+      "text": "Eli Roth carves a Grindhouse fake trailer into a real holiday."
+    },
+    {
+      "month": 11,
+      "day": 18,
+      "year": 2022,
+      "title": "The Menu",
+      "text": "Fine dining finally gets the horror movie it deserved."
+    },
+    {
+      "month": 11,
+      "day": 19,
+      "year": 1993,
+      "title": "Addams Family Values",
+      "text": "Summer camp, a black widow nanny, and Wednesday's best smile."
+    },
+    {
+      "month": 11,
+      "day": 19,
+      "year": 1999,
+      "title": "Sleepy Hollow",
+      "text": "Burton sends Depp to the fog machine and wins an Oscar for the set."
+    },
+    {
+      "month": 11,
+      "day": 20,
+      "year": 1987,
+      "title": "Flowers in the Attic",
+      "text": "V.C. Andrews' forbidden attic gets the big-screen treatment."
+    },
+    {
+      "month": 11,
+      "day": 21,
+      "year": 1931,
+      "title": "Frankenstein",
+      "text": "Whale, Karloff and Pierce build the face of horror."
+    },
+    {
+      "month": 11,
+      "day": 21,
+      "year": 2003,
+      "title": "Gothika",
+      "text": "Halle Berry wakes up as a patient in the asylum where she worked."
+    },
+    {
+      "month": 11,
+      "day": 21,
+      "year": 2007,
+      "title": "The Mist",
+      "text": "Darabont finds the ending even Stephen King envied."
+    },
+    {
+      "month": 11,
+      "day": 22,
+      "year": 1991,
+      "title": "The Addams Family",
+      "text": "Barry Sonnenfeld's debut makes the creepiest family in America the most functional one."
+    },
+    {
+      "month": 11,
+      "day": 24,
+      "year": 1999,
+      "title": "End of Days",
+      "text": "Arnold versus Satan on the eve of Y2K. Bring a bigger gun."
+    },
+    {
+      "month": 11,
+      "day": 25,
+      "year": 2015,
+      "title": "Victor Frankenstein",
+      "text": "James McAvoy builds the monster while Daniel Radcliffe's Igor does the heavy lifting."
+    },
+    {
+      "month": 11,
+      "day": 26,
+      "year": 1997,
+      "title": "Alien Resurrection",
+      "text": "Jeunet clones Ripley and sends the xenomorphs swimming."
+    },
+    {
+      "month": 11,
+      "day": 26,
+      "year": 2003,
+      "title": "The Haunted Mansion",
+      "text": "Eddie Murphy takes a real-estate call at Disney's most haunted address."
+    },
+    {
+      "month": 11,
+      "day": 27,
+      "year": 1957,
+      "title": "I Was a Teenage Frankenstein",
+      "text": "AIP stitches drive-in teen angst onto the Frankenstein formula."
+    },
+    {
+      "month": 11,
+      "day": 27,
+      "year": 2002,
+      "title": "They",
+      "text": "Wes Craven presents night terrors that come back for you as an adult."
+    },
+    {
+      "month": 11,
+      "day": 28,
+      "year": 2014,
+      "title": "The Babadook",
+      "text": "Jennifer Kent's grief monster pops out of a storybook and never leaves."
+    },
+    {
+      "month": 12,
+      "day": 4,
+      "year": 2015,
+      "title": "Krampus",
+      "text": "Michael Dougherty's holiday creature feature turns one bitter family dinner into a fight for survival."
+    },
+    {
+      "month": 12,
+      "day": 7,
+      "year": 1960,
+      "title": "Village of the Damned",
+      "text": "One English village, a dozen glowing-eyed kids, and a stare that never leaves you."
+    },
+    {
+      "month": 12,
+      "day": 8,
+      "year": 2004,
+      "title": "Blade: Trinity",
+      "text": "Blade drafts a wisecracking vampire sidekick to take on Dracula."
+    },
+    {
+      "month": 12,
+      "day": 9,
+      "year": 1941,
+      "title": "The Wolf Man",
+      "text": "Lon Chaney Jr. gets bitten, Maria Ouspenskaya recites the poem, and Universal finally gets its wolf."
+    },
+    {
+      "month": 12,
+      "day": 9,
+      "year": 1983,
+      "title": "Christine",
+      "text": "Carpenter's killer '58 Plymouth Fury with trust issues and a rock-and-roll ride."
+    },
+    {
+      "month": 12,
+      "day": 12,
+      "year": 1997,
+      "title": "Scream 2",
+      "text": "Campus, sequel rules, and a Ghostface copycat who knows the Stab rules better than anyone."
+    },
+    {
+      "month": 12,
+      "day": 13,
+      "year": 2019,
+      "title": "Black Christmas",
+      "text": "Sorority house, holiday break, and a killer with zero festive spirit."
+    },
+    {
+      "month": 12,
+      "day": 14,
+      "year": 2007,
+      "title": "I Am Legend",
+      "text": "Will Smith chats up mannequins by day, then the neighbors come out after dark."
+    },
+    {
+      "month": 12,
+      "day": 15,
+      "year": 1966,
+      "title": "Gammera the Invincible",
+      "text": "The flying turtle monster crashes into US screens in the retooled Gammera the Invincible cut."
+    },
+    {
+      "month": 12,
+      "day": 16,
+      "year": 1964,
+      "title": "Hush...Hush, Sweet Charlotte",
+      "text": "Bette Davis rules a rotting mansion where the past refuses to stay past."
+    },
+    {
+      "month": 12,
+      "day": 18,
+      "year": 1981,
+      "title": "Ghost Story",
+      "text": "Fred Astaire, Melvyn Douglas and a fireside tale that refuses to stay buried."
+    },
+    {
+      "month": 12,
+      "day": 19,
+      "year": 1986,
+      "title": "Little Shop of Horrors",
+      "text": "A sweet nobody, a skid row flower shop and one very hungry houseplant."
+    },
+    {
+      "month": 12,
+      "day": 20,
+      "year": 1996,
+      "title": "Scream",
+      "text": "Wes Craven and Kevin Williamson rewrite the slasher rulebook, then hand Ghostface the phone."
+    },
+    {
+      "month": 12,
+      "day": 21,
+      "year": 2007,
+      "title": "Sweeney Todd: The Demon Barber of Fleet Street",
+      "text": "Tim Burton gives Fleet Street the closest shave in musical history."
+    },
+    {
+      "month": 12,
+      "day": 22,
+      "year": 1978,
+      "title": "Invasion of the Body Snatchers",
+      "text": "San Francisco dozes off human and wakes up copied."
+    },
+    {
+      "month": 12,
+      "day": 23,
+      "year": 1988,
+      "title": "Hellbound: Hellraiser II",
+      "text": "The box opens again, and this time we tour the basement."
+    },
+    {
+      "month": 12,
+      "day": 24,
+      "year": 1976,
+      "title": "The Town That Dreaded Sundown",
+      "text": "Charles B. Pierce turns a real 1946 mystery into pure drive-in dread."
+    },
+    {
+      "month": 12,
+      "day": 25,
+      "year": 1998,
+      "title": "The Faculty",
+      "text": "Rodriguez turns high school into a body-snatcher party and the teachers are the problem."
+    },
+    {
+      "month": 12,
+      "day": 25,
+      "year": 2005,
+      "title": "Wolf Creek",
+      "text": "Three backpackers, one empty outback, and a very hospitable local."
+    },
+    {
+      "month": 12,
+      "day": 25,
+      "year": 2024,
+      "title": "Nosferatu",
+      "text": "Eggers sends the Count courting, and he brought thousands of rats."
+    },
+    {
+      "month": 12,
+      "day": 26,
+      "year": 1973,
+      "title": "The Exorcist",
+      "text": "The day after Christmas 1973, America lined up to have its head turned."
+    },
+    {
+      "month": 12,
+      "day": 29,
+      "year": 2006,
+      "title": "Pan's Labyrinth",
+      "text": "Del Toro sends a girl down a fairy-tale rabbit hole and the war above ground is scarier than the faun."
+    },
+    {
+      "month": 12,
+      "day": 29,
+      "year": 2007,
+      "title": "Poultrygeist: Night of the Chicken Dead",
+      "text": "Troma's fast-food zombie musical, extra grease on an ancient burial ground."
+    }
+  ]
+}

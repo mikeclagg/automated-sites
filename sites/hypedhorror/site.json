@@ -1,0 +1,95 @@
+{
+  "$comment": "Everything specific to hypedhorror.video lives in this folder. Ported 2026-12-25 from the hand-built page (the Hyped Horror Claude artifact copy that hh_weekly.py uploaded over FTPS). Colors are the live site's CSS variables. Fonts: Anton, Archivo and IBM Plex Mono (SIL Open Font License, from github.com/google/fonts); the live site's White On brush font isn't bundled. Deploys only once the DEPLOY_PATH_HYPEDHORROR secret exists.",
+  "id": "hypedhorror",
+  "layout": "dispatch",
+  "name": "Hyped Horror",
+  "shortName": "Hyped Horror",
+  "domain": "hypedhorror.video",
+  "url": "https://hypedhorror.video",
+  "tagline": "Every day in horror history, celebrated like it deserves",
+  "description": "The fan-run horror feed that never sleeps: horror film industry news, daily release anniversaries and what's coming out.",
+  "shareDescription": "Hyped Horror: horror film news, this day in horror history, and the release calendar.",
+  "locale": "en-US",
+  "timezone": "America/Phoenix",
+  "launched": false,
+  "theme": {
+    "preset": "dispatch",
+    "$palette": "Hyped Horror: tube black, bone, blood red, phosphor green (from the live site's CSS).",
+    "colors": {
+      "ink": "#e8dcc6",
+      "paper": "#0b0b0d",
+      "surface": "#141114",
+      "muted": "#b9ad99",
+      "line": "#5c0f14",
+      "accent": "#e0303a",
+      "accentInk": "#0b0b0d",
+      "accentSoft": "#2a1418",
+      "highlight": "#9fd3c7",
+      "copper": "#b3121d"
+    },
+    "fonts": {
+      "heading": "'Anton', Impact, 'Arial Narrow Bold', sans-serif",
+      "title": "'Anton', Impact, 'Arial Narrow Bold', sans-serif",
+      "sub": "'IBM Plex Mono', ui-monospace, Menlo, monospace",
+      "body": "'Archivo', 'Avenir Next', 'Helvetica Neue', sans-serif"
+    },
+    "fontFaces": [
+      { "family": "Anton", "src": "/fonts/anton.ttf" },
+      { "family": "Archivo", "src": "/fonts/archivo.ttf" },
+      { "family": "IBM Plex Mono", "src": "/fonts/ibm-plex-mono-semibold.ttf" }
+    ],
+    "radius": "0px"
+  },
+  "nav": [
+    { "label": "Daily Dispatch", "href": "/#news" },
+    { "label": "This Day in Blood", "href": "/#history" },
+    { "label": "Archive", "href": "/updates/" }
+  ],
+  "footer": {
+    "blurbHtml": "The fan-run horror feed that never sleeps. Follow <a href=\"https://x.com/HYPEDHORROR\" rel=\"noopener\">@HYPEDHORROR</a> on X.",
+    "columns": []
+  },
+  "cta": { "label": "Back to the tape", "href": "/#top" },
+  "modules": {
+    "feed": {
+      "enabled": true,
+      "title": "Horror film industry news",
+      "eyebrow": "Past dispatches",
+      "intro": "Productions, casting, trailers, box office, festivals and restorations from the week in horror.",
+      "homeCount": 12,
+      "dispatchJson": true,
+      "tags": {
+        "production": "Production",
+        "casting": "Casting",
+        "trailers": "Trailers",
+        "box-office": "Box Office",
+        "streaming": "Streaming",
+        "festivals": "Festivals",
+        "restoration": "Restoration",
+        "exhibition": "Exhibition",
+        "industry": "Industry",
+        "collecting": "Collecting"
+      }
+    },
+    "history": {
+      "enabled": true,
+      "title": "This day in blood",
+      "intro": "Pick a date to find the horror films that premiered on it."
+    },
+    "social": {
+      "enabled": true,
+      "accounts": [ { "network": "x", "label": "X", "url": "https://x.com/HYPEDHORROR" } ]
+    }
+  },
+  "business": {
+    "schemaType": "NewsMediaOrganization",
+    "legalName": "Hyped Horror",
+    "areaServed": ["Worldwide"],
+    "address": { "street": "", "locality": "", "region": "", "postalCode": "" },
+    "phone": "",
+    "email": ""
+  },
+  "legal": {
+    "footerNotice": "Fan-run. News summaries link to their original sources."
+  }
+}
