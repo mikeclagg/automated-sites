@@ -142,9 +142,18 @@ jobs:
         run: |
           # --delete removes pages that no longer exist, but never touches the
           # server's own folders and files listed here.
+          # A site can also list server files to keep in site.json, under deploy.keep
+          # (rsync patterns such as "/news/***"). They are never deleted, though a file
+          # the build makes with the same name still replaces them.
+          keep=()
+          while IFS= read -r p; do
+            [ -n "$p" ] && keep+=(--filter="P $p")
+          done < <(jq -r '.deploy.keep[]? // empty' "sites/$SITE/site.json")
+          [ ${#keep[@]} -eq 0 ] || echo "Keeping on the server: $(jq -r '.deploy.keep | join(" ")' "sites/$SITE/site.json")"
           rsync -rlptz --delete-after --itemize-changes $DRY_RUN \
             --exclude 'cgi-bin/' --exclude '.well-known/' --exclude 'error_log' \
             --exclude '.user.ini' --exclude 'php.ini' --exclude '.htpasswd' --exclude '.ftpquota' --exclude 'admin/.htaccess' \
+            "${keep[@]}" \
             -e "$DEPLOY_SSH" "dist/$SITE/" "$DEPLOY_TARGET"
 
       - name: Check the live site

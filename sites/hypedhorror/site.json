@@ -12,6 +12,10 @@
   "locale": "en-US",
   "timezone": "America/Phoenix",
   "launched": false,
+  "deploy": {
+    "$comment": "Files the hand-built site put on the server that deploys must not delete: hero posters and cards, news preview cards and share pages (X posts link to them), the TikTok app's terms page, and the old share image and icons.",
+    "keep": ["/img/heroes/***", "/img/news/***", "/news/***", "/apps/***", "/heroes.json", "/og-card.jpg", "/favicon.ico", "/favicon.png"]
+  },
   "theme": {
     "preset": "dispatch",
     "$palette": "Hyped Horror: tube black, bone, blood red, phosphor green (from the live site's CSS).",

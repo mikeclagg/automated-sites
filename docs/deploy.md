@@ -48,3 +48,7 @@ After copying, the workflow checks that `https://<domain>/` answers. Until DNS a
 2. In cPanel → SSL/TLS Status, run AutoSSL for the domain.
 3. Merge to `main`, or run the workflow by hand, and open the site.
 4. Set `"launched": true` in `sites/<site>/site.json` and add `FACEBOOK_PAGE_TOKEN_<SITE>` so social posts start (see [social.md](social.md)).
+
+## Keeping server files a deploy shouldn't delete
+
+Each deploy deletes server files that the build didn't make. To keep some, list them in the site's `site.json` under `deploy.keep`, as rsync patterns: `"/news/***"` keeps a folder and everything in it, `"/heroes.json"` one file. A file the build makes with the same name still replaces the server's copy. `sites/hypedhorror` uses this for files its old hand-built site uploaded.
