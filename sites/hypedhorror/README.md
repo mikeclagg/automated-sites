@@ -25,7 +25,7 @@ The hand-built page has parts the dispatch layout doesn't have:
 - the per-story share pages and preview cards (`news/n-*.html`, `img/news/`),
 - the White On brush font, the wordmark and the VCR-style header.
 
-Because each deploy replaces the server's files (`rsync --delete-after`), the first deploy would remove those from hypedhorror.video. Decide what to keep before adding the secret.
+Each deploy replaces the server's files (`rsync --delete-after`), so `deploy.keep` in `site.json` lists the files deploys must leave alone: the hero posters and cards, the news preview cards and share pages (X posts link to them), the TikTok app's terms page in `apps/`, `heroes.json` and the old share image and icons. Everything else from the hand-built page (its `index.html`, stylesheet, brush font and decoration images) is replaced or removed by the first deploy. New share pages and hero cards stop appearing once the PC upload is off, because this layout doesn't make them.
 
 ## Adding news each week
 
