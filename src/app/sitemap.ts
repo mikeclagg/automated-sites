@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const m = getSite().modules;
   const site = getSite();
-  const paths = ["/", ...getCollection("legal").map((e) => `/legal/${e.slug}/`)];
+  const paths = ["/", ...getCollection("legal").map((e) => `/legal/${e.slug}/`), ...getCollection("connect").map((e) => `/connect/${e.slug}/`)];
   if (fs.existsSync(path.join(process.cwd(), "sites", process.env.SITE || site.id, "content/pages/about.md"))) paths.push("/about/");
   if (m.store?.enabled) paths.push("/shop/", ...getProducts().filter((p) => !p.data.href).map((p) => `/shop/${p.slug}/`));
   if (m.tips?.enabled) paths.push("/tips/", ...getTips().map((t) => `/tips/${t.slug}/`));
