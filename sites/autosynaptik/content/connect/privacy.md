@@ -42,13 +42,13 @@ We **never sell, rent, or monetize** your personal data, OAuth tokens, or media 
 Autosynaptik uses strictly necessary, HTTP-only functional cookies solely to:
 
 - Maintain short-lived OAuth 2.0 CSRF `state` and PKCE `code_verifier` parameters (auto-expiring within 15 minutes);
-- Authenticate the administrator inside the [/connect](/connect/) portal.
+- Authenticate the administrator inside the [/connect](https://mcp.autosynaptik.com/connect) portal.
 
 We do not use advertising, analytics tracking, or cross-site profiling cookies.
 
 ## 7. Revoking Access & Deleting Your Data
 
-You can immediately delete stored OAuth tokens inside the [Connect Accounts](/connect/) portal or follow our [Data Deletion Instructions](/connect/data-deletion/). You may also revoke Autosynaptik's permissions directly on each platform at any time:
+You can immediately delete stored OAuth tokens inside the [Connect Accounts](https://mcp.autosynaptik.com/connect) portal or follow our [Data Deletion Instructions](https://mcp.autosynaptik.com/data-deletion). You may also revoke Autosynaptik's permissions directly on each platform at any time:
 
 - **X (Twitter):** [https://x.com/settings/connected_apps](https://x.com/settings/connected_apps)
 - **Facebook Reels:** [https://www.facebook.com/settings?tab=business_tools](https://www.facebook.com/settings?tab=business_tools)

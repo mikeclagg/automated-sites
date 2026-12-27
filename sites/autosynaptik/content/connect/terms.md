@@ -30,7 +30,7 @@ You are solely responsible for ensuring that all media and captions published vi
 
 ## 5. Revocation & Disconnection
 
-You may disconnect any linked social account at any time via the [Connect Accounts](/connect/) portal, follow our [Data Deletion Instructions](/connect/data-deletion/), or revoke Autosynaptik's access directly inside each platform's account security settings. Upon disconnection, scheduled or background uploads to that platform cease immediately.
+You may disconnect any linked social account at any time via the [Connect Accounts](https://mcp.autosynaptik.com/connect) portal, follow our [Data Deletion Instructions](https://mcp.autosynaptik.com/data-deletion), or revoke Autosynaptik's access directly inside each platform's account security settings. Upon disconnection, scheduled or background uploads to that platform cease immediately.
 
 ## 6. Service Availability, Rate Limits & Disclaimers
 
